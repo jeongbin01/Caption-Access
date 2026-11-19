@@ -74,7 +74,7 @@ export function PlayerSettings({
       open={open}
       onOpenChange={onOpenChange}
       title="자막 및 재생 설정"
-      description="자막 모양은 모든 영상에 적용돼요. 위치는 이 영상에만 따로 지정할 수 있어요."
+      description="모양은 모든 영상에, 위치는 영상별로 저장돼요."
       align="end"
       contentClassName="w-[22rem] max-h-[min(36rem,80vh)] overflow-y-auto"
       trigger={trigger}
@@ -93,7 +93,7 @@ export function PlayerSettings({
               <SelectContent>{tracks.map(t => <SelectItem key={t.id} value={t.id}>{t.label}</SelectItem>)}</SelectContent>
             </Select>
           ) : (
-            <p className="text-sm text-muted-foreground">이 영상에는 자막이 없어요. SRT·VTT 파일을 불러올 수 있어요.</p>
+            <p className="text-sm text-muted-foreground">자막이 없어요. 파일을 불러올 수 있어요.</p>
           )}
           {onAddTrack && (
             <>
@@ -139,7 +139,7 @@ export function PlayerSettings({
         <div className="flex items-start justify-between gap-3">
           <div>
             <label htmlFor={perVideoId} className="text-sm font-medium">위치를 이 영상에만 적용</label>
-            <p className="mt-0.5 text-xs text-muted-foreground">켜면 아래 위치 설정이 이 영상에만 저장돼요.</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">이 영상에만 저장돼요.</p>
           </div>
           <Switch id={perVideoId} checked={prefs.placement !== null} onCheckedChange={on => onPrefsChange({ placement: on ? { position: style.position, offset: style.offset } : null })} />
         </div>

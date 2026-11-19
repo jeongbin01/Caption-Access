@@ -76,7 +76,7 @@ export function LivePreview() {
           </div>
         </div>
       </div>
-      <p className="text-xs text-muted-foreground">영상 위 자막 색상은 사이트 테마와 별개로 ‘자막 설정’에서 바꿀 수 있어요.</p>
+      <p className="text-xs text-muted-foreground">자막 색은 ‘자막 설정’에서 따로 바꿔요.</p>
     </figure>
   )
 }

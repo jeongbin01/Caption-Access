@@ -23,7 +23,7 @@ export function StudioStylePanel({ className }: { className?: string }) {
 
   return (
     <section aria-label="자막 스타일" className={cn("flex min-h-0 flex-col gap-4 overflow-y-auto rounded-xl border border-border bg-card p-4", className)}>
-      <p className="text-xs text-muted-foreground">미리보기와 모든 영상에 적용되는 내 자막 스타일이에요. 내보낸 SRT/VTT 파일에는 스타일이 포함되지 않아요.</p>
+      <p className="text-xs text-muted-foreground">모든 영상에 적용돼요. 내보낸 파일에는 포함되지 않아요.</p>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor={styleId}>스타일</Label>
         <Select

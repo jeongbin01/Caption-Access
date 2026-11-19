@@ -17,7 +17,7 @@ export function ResetCard() {
     <Card>
       <CardHeader>
         <CardTitle>기본 설정 복원</CardTitle>
-        <CardDescription>화면 모드와 적용 테마를 처음 상태로 되돌려요. 자막 스타일은 영향을 받지 않아요.</CardDescription>
+        <CardDescription>화면 모드와 테마를 처음 상태로 되돌려요.</CardDescription>
       </CardHeader>
       <CardContent>
         <Dialog open={open} onOpenChange={next => { setOpen(next); if (!next) setRemoveThemes(false) }}>

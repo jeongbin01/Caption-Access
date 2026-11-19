@@ -33,7 +33,7 @@ export function SeedEditor() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><Wand2 className="size-4 text-link" aria-hidden /> 대표 색상</CardTitle>
-          <CardDescription>색상 하나를 고르면 배경, 버튼, 포커스, 타임라인까지 어울리는 팔레트를 만들어요. 버튼 글자 대비는 자동으로 4.5:1 이상을 유지해요.</CardDescription>
+          <CardDescription>색 하나로 전체 팔레트를 만들어요.</CardDescription>
         </CardHeader>
         <CardContent>
           <ColorPicker className="mx-auto max-w-md" label="대표 색상" value={theme.seed} onChange={(hex, meta) => editActions.setSeed(hex, meta)} resetValue={DEFAULT_SEED} resetLabel="기본 바이올렛으로" />
@@ -44,7 +44,7 @@ export function SeedEditor() {
         <Card>
           <CardHeader>
             <CardTitle>빠른 시작 색상</CardTitle>
-            <CardDescription>추천 출발점이에요. 선택한 뒤 대표 색상 선택기에서 원하는 만큼 세밀하게 조정할 수 있어요.</CardDescription>
+            <CardDescription>출발점으로 골라 보세요.</CardDescription>
           </CardHeader>
           <CardContent className="@container">
             <ul className="grid grid-cols-5 gap-2 @xl:grid-cols-10" aria-label="빠른 시작 색상">
@@ -68,7 +68,7 @@ export function SeedEditor() {
         <Card>
           <CardHeader>
             <CardTitle>생성된 팔레트</CardTitle>
-            <CardDescription>{mode === "dark" ? "다크" : "라이트"} 모드 기준이에요. 고급 설정에서 직접 바꾼 항목은 ‘직접 설정’으로 표시돼요.</CardDescription>
+            <CardDescription>{mode === "dark" ? "다크" : "라이트"} 모드 기준이에요.</CardDescription>
           </CardHeader>
           <CardContent className="@container flex flex-col gap-4">
             <ul className="grid grid-cols-1 gap-2 @sm:grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-4">

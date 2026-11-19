@@ -28,7 +28,7 @@ export function ReadabilityPanel() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><ShieldCheck className="size-4 text-link" aria-hidden /> 자막 가독성 검사</CardTitle>
-        <CardDescription>반투명 배경은 영상과 섞여 보이기 때문에 어두운 장면·중간 밝기·밝은 장면을 모두 계산해 가장 어려운 경우를 보여 줘요. 기준은 4.5:1이에요.</CardDescription>
+        <CardDescription>어두운·중간·밝은 장면 중 가장 어려운 경우로 계산해요 (기준 4.5:1).</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <p role="status" aria-live="polite" className="flex items-start gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm">

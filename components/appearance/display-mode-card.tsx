@@ -18,7 +18,7 @@ export function DisplayModeCard() {
     <Card>
       <CardHeader>
         <CardTitle>화면 모드</CardTitle>
-        <CardDescription>다크·라이트는 표시 방식이에요. 각 모드의 색상은 테마마다 따로 편집할 수 있어요.</CardDescription>
+        <CardDescription>모드마다 색을 따로 편집할 수 있어요.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         <SegmentedControl
@@ -38,7 +38,7 @@ export function DisplayModeCard() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <label htmlFor={motionId} className="text-sm font-medium">움직임 줄이기</label>
-            <p id={`${motionId}-desc`} className="mt-1 text-xs text-muted-foreground">전환 애니메이션을 최소화해요. 꺼져 있어도 기기의 ‘동작 줄이기’ 설정은 항상 존중해요.</p>
+            <p id={`${motionId}-desc`} className="mt-1 text-xs text-muted-foreground">전환 애니메이션을 줄여요.</p>
           </div>
           <Switch
             id={motionId}

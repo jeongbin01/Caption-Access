@@ -29,7 +29,7 @@ export function CaptionSettings() {
         <div className="min-w-0">
           <p className="text-xs font-semibold tracking-[0.14em] text-link uppercase">Captions</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">자막 설정</h1>
-          <p className="mt-1 text-sm text-muted-foreground">가장 편안하게 읽히는 자막을 직접 디자인하세요. 사이트 색상 테마와는 따로 저장돼요.</p>
+          <p className="mt-1 text-sm text-muted-foreground">가장 편하게 읽히는 자막을 직접 만드세요.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span role="status" aria-live="polite" className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border px-3 text-xs font-medium">

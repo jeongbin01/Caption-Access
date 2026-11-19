@@ -31,7 +31,7 @@ export function CueInspector({ className }: { className?: string }) {
     return (
       <section aria-label="자막 속성" className={cn("flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border p-6 text-center", className)}>
         <p className="text-sm font-medium">편집할 자막을 선택하세요</p>
-        <p className="text-xs text-muted-foreground">목록이나 타임라인에서 고르거나, 재생 위치에 새 자막을 추가할 수 있어요.</p>
+        <p className="text-xs text-muted-foreground">목록이나 타임라인에서 고르거나 새로 추가하세요.</p>
         <AddCueButtons />
       </section>
     )

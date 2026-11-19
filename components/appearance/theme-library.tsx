@@ -63,7 +63,7 @@ export function ThemeLibrary() {
     <Card>
       <CardHeader>
         <CardTitle>저장한 테마</CardTitle>
-        <CardDescription>테마는 개수 제한 없이 만들 수 있어요. 선택한 테마가 사이트 전체에 적용돼요.</CardDescription>
+        <CardDescription>개수 제한 없이 만들 수 있어요.</CardDescription>
         <CardAction className="flex gap-1.5">
           <Button size="sm" onClick={create}><Plus aria-hidden /> 새 테마</Button>
         </CardAction>

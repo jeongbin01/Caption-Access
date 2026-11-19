@@ -46,7 +46,7 @@ export function TextControls() {
     <Card>
       <CardHeader>
         <CardTitle>글자</CardTitle>
-        <CardDescription>글꼴, 크기, 굵기와 간격. 크기는 플레이어 크기에 맞춰 함께 커지고 작아져요.</CardDescription>
+        <CardDescription>크기는 플레이어에 맞춰 조절돼요.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-5 @2xl:grid-cols-2">
         <div className="flex flex-col gap-1.5">
@@ -86,7 +86,7 @@ export function ColorControls() {
     <Card>
       <CardHeader>
         <CardTitle>글자 색상</CardTitle>
-        <CardDescription>효과음과 음악은 색과 함께 [대괄호]와 ♪ 기호로도 구분돼요. 옆의 수치는 가장 어려운 장면 기준 대비예요.</CardDescription>
+        <CardDescription>수치는 가장 어려운 장면 기준이에요.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <ColorField label="자막 글자색" value={style.textColor} resetValue={DEFAULT_CAPTION_STYLE.textColor} onChange={textColor => update({ textColor })} trailing={<RoleBadge result={byKey("textColor")} />} />
@@ -103,7 +103,7 @@ export function BackgroundControls() {
     <Card>
       <CardHeader>
         <CardTitle>배경과 외곽선</CardTitle>
-        <CardDescription>장면이 밝거나 복잡해도 자막이 묻히지 않도록 배경 패널, 외곽선, 그림자를 조합하세요.</CardDescription>
+        <CardDescription>밝은 장면에서도 잘 보이게 조합하세요.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-5 @2xl:grid-cols-2">
         <ColorField label="자막 배경색" value={style.backgroundColor} resetValue={DEFAULT_CAPTION_STYLE.backgroundColor} onChange={backgroundColor => update({ backgroundColor })} />
@@ -133,7 +133,7 @@ export function LayoutControls() {
     <Card>
       <CardHeader>
         <CardTitle>위치와 정렬</CardTitle>
-        <CardDescription>영상마다 위치를 따로 바꾸고 싶다면 플레이어의 자막 설정에서 ‘이 영상에만 적용’을 사용하세요.</CardDescription>
+        <CardDescription>영상별 위치는 플레이어에서 바꿀 수 있어요.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-5 @2xl:grid-cols-2">
         <SegmentedControl
@@ -194,13 +194,13 @@ export function SpeakerControls() {
     <Card>
       <CardHeader>
         <CardTitle>화자 표시</CardTitle>
-        <CardDescription>화자는 항상 [이름]으로 표시되고, 색상은 보조 수단으로만 쓰여요. 목록에 없는 화자는 기본 화자 색을 사용해요.</CardDescription>
+        <CardDescription>이름은 항상 표시되고, 색은 보조로 쓰여요.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <label htmlFor={switchId} className="text-sm font-medium">화자 이름 표시</label>
-            <p id={`${switchId}-desc`} className="mt-1 text-xs text-muted-foreground">끄면 대사만 표시돼요. 여러 사람이 대화할 때는 켜 두는 것을 권장해요.</p>
+            <p id={`${switchId}-desc`} className="mt-1 text-xs text-muted-foreground">여러 사람이 대화할 때는 켜 두세요.</p>
           </div>
           <Switch id={switchId} aria-describedby={`${switchId}-desc`} checked={style.showSpeaker} onCheckedChange={showSpeaker => update({ showSpeaker })} />
         </div>

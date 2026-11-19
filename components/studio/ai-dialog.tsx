@@ -25,20 +25,20 @@ export function AiRequestDialog({ trigger, open, onOpenChange }: { trigger?: Rea
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2"><Sparkles className="size-4 text-link" aria-hidden /> AI 자막 생성 요청</DialogTitle>
-          <DialogDescription>AI가 만든 결과는 바로 적용되지 않고, 검토 화면에서 직접 확인·수정한 뒤에만 프로젝트에 반영돼요.</DialogDescription>
+          <DialogDescription>AI 결과는 직접 검토한 뒤에만 반영돼요.</DialogDescription>
         </DialogHeader>
 
         <div role="status" className="flex items-start gap-2.5 rounded-lg border border-border bg-surface p-3 text-sm">
           <CircleOff className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
           <div>
             <p className="font-medium">AI 서비스 미연결 · {captionAi.name}</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">이 미리보기에는 음성 인식 서버가 연결되어 있지 않아 요청을 보낼 수 없어요. 처리된 것처럼 보이는 결과도 만들지 않아요. 지금은 직접 입력하거나 SRT·VTT 파일을 가져와 편집할 수 있어요.</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">음성 인식 서버가 아직 연결되지 않아 요청할 수 없어요. 지금은 직접 입력하거나 자막 파일을 가져와 주세요.</p>
           </div>
         </div>
 
         <fieldset className="flex flex-col gap-2" aria-describedby={`${groupId}-hint`}>
           <legend className="mb-1 text-sm font-medium">요청할 작업</legend>
-          <p id={`${groupId}-hint`} className="-mt-1 mb-1 text-xs text-muted-foreground">연결 후 사용할 작업을 미리 골라 둘 수 있어요. 일부 기능은 유료 요금제에서 제공될 예정이에요.</p>
+          <p id={`${groupId}-hint`} className="-mt-1 mb-1 text-xs text-muted-foreground">연결되면 사용할 작업을 골라 두세요.</p>
           {AI_FEATURES.map(feature => {
             const id = `${groupId}-${feature.id}`
             return (

@@ -112,7 +112,7 @@ export function AppearanceSettings() {
             <section aria-labelledby="color-editor-heading" className="flex flex-col gap-4">
               <div>
                 <h2 id="color-editor-heading" className="text-lg font-semibold">색상 편집</h2>
-                <p className="text-sm text-muted-foreground">대표 색상으로 자동 생성하거나, 고급 설정에서 항목별로 직접 지정하세요. 직접 지정한 값이 항상 우선이에요.</p>
+                <p className="text-sm text-muted-foreground">자동 생성하거나 항목별로 직접 지정하세요.</p>
               </div>
               <Tabs defaultValue="auto" className="gap-4">
                 <TabsList className="w-full sm:w-fit">

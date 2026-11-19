@@ -22,7 +22,7 @@ export function ContrastPanel() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><ShieldCheck className="size-4 text-link" aria-hidden /> 접근성 대비 검사</CardTitle>
         <CardDescription>
-          WCAG 2.2 AA 기준 · 일반 텍스트 4.5:1, 포커스 표시와 진행률 같은 UI 요소 3:1. 색상을 바꿀 때마다 다시 계산해요.
+          WCAG 2.2 AA · 텍스트 4.5:1, UI 요소 3:1
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
@@ -39,7 +39,7 @@ export function ContrastPanel() {
               <Sparkles className="size-4" aria-hidden /> 자동 대비 보정
             </label>
             <p id={`${switchId}-desc`} className="mt-1 text-xs text-muted-foreground">
-              부족한 글자·포커스 색을 화면에 표시할 때만 밝기를 조정해요. 직접 고른 원본 색상은 그대로 저장되고, 끄면 원래 색으로 돌아가요.
+              원본은 그대로 두고 화면에서만 보정해요.
             </p>
           </div>
           <Switch id={switchId} aria-describedby={`${switchId}-desc`} checked={theme.autoContrast} onCheckedChange={checked => editActions.setAutoContrast(checked)} />
@@ -83,7 +83,7 @@ export function ContrastPanel() {
           })}
         </ul>
         {baseFailing.length > 0 && !theme.autoContrast && (
-          <p className="text-xs text-muted-foreground">‘추천 색 적용’은 같은 색 계열에서 기준을 통과하는 가장 가까운 밝기로 해당 글자색을 바꿔요. 원본 배경은 바꾸지 않아요.</p>
+          <p className="text-xs text-muted-foreground">추천 색은 같은 계열에서 기준을 넘는 가장 가까운 색이에요.</p>
         )}
       </CardContent>
     </Card>

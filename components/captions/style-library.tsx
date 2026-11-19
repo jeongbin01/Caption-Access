@@ -55,7 +55,7 @@ export function StyleLibrary() {
         <CardTitle>자막 스타일</CardTitle>
         <CardDescription>
           {base ? <>현재 <strong className="text-foreground">{base.name}</strong> 기반{modified && " · 수정됨"}</> : "직접 만든 스타일을 사용 중이에요."}
-          {" "}· 스타일은 개수 제한 없이 이름을 붙여 저장할 수 있어요.
+
         </CardDescription>
         <CardAction>
           <Button size="sm" onClick={() => setDialog({ kind: "save" })}><Save aria-hidden /> 현재 스타일 저장</Button>
@@ -88,7 +88,7 @@ export function StyleLibrary() {
         <section aria-labelledby="saved-heading" className="flex flex-col gap-2">
           <h3 id="saved-heading" className="text-sm font-medium text-muted-foreground">내가 저장한 스타일 {saved.length > 0 && <span className="tabular-nums">({saved.length})</span>}</h3>
           {saved.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground">아직 저장한 스타일이 없어요. 원하는 대로 조정한 뒤 ‘현재 스타일 저장’을 눌러 보세요.</p>
+            <p className="rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground">아직 저장한 스타일이 없어요.</p>
           ) : (
             <ul className="grid gap-2 @xl:grid-cols-2">
               {saved.map(entry => {

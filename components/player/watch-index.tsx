@@ -19,7 +19,7 @@ export function WatchIndex() {
       <header>
         <p className="text-xs font-semibold tracking-[0.14em] text-link uppercase">Watch</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">영상 보기</h1>
-        <p className="mt-1 text-sm text-muted-foreground">내 자막 스타일로 영상을 감상하세요. 화자, 효과음, 음악까지 함께 표시돼요.</p>
+        <p className="mt-1 text-sm text-muted-foreground">내 자막 스타일로 감상하세요.</p>
       </header>
 
       <LocalOpenCard />
@@ -27,7 +27,7 @@ export function WatchIndex() {
       <section aria-labelledby="demo-heading" className="flex flex-col gap-4">
         <div>
           <h2 id="demo-heading" className="text-lg font-semibold">샘플 영상 <Badge variant="outline" className="ml-1 align-middle">DEMO</Badge></h2>
-          <p className="text-sm text-muted-foreground">실제 영상 파일 없이 장면 이미지 위에서 자막 타이밍만 재생하는 체험용 샘플이에요.</p>
+          <p className="text-sm text-muted-foreground">영상 없이 자막 타이밍만 재생하는 체험용이에요.</p>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {DEMO_MEDIA.map(media => (
@@ -91,7 +91,7 @@ function LocalOpenCard() {
         <CardTitle className="flex items-center gap-2"><FileVideo2 className="size-4 text-link" aria-hidden /> 내 기기의 영상 열기</CardTitle>
         <CardDescription id={hintId} className="flex items-start gap-1.5">
           <LockKeyhole className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-          파일은 서버로 업로드되지 않고 이 브라우저 안에서만 재생돼요. 새로고침하면 다시 선택해야 해요.
+          업로드 없이 이 브라우저에서만 재생돼요.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -115,7 +115,7 @@ function LocalOpenCard() {
         <input ref={subRef} type="file" accept={SUBTITLE_ACCEPT} className="sr-only" tabIndex={-1} aria-hidden onChange={event => { void pickSubtitle(event.target.files?.[0]); event.target.value = "" }} />
         <div className="flex flex-wrap items-center gap-3">
           <Button size="lg" disabled={!video} onClick={start} aria-describedby={hintId}><Play aria-hidden className="fill-current" /> 재생하기</Button>
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Captions className="size-3.5" aria-hidden /> AI 자막 생성은 아직 연결되지 않았어요. 지금은 가지고 있는 자막 파일을 불러올 수 있어요.</p>
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Captions className="size-3.5" aria-hidden /> AI 자막 생성은 준비 중이에요.</p>
         </div>
       </CardContent>
     </Card>

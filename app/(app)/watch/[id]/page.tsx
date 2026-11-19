@@ -26,7 +26,7 @@ export default async function WatchMediaPage({ params }: Params) {
     <WatchView
       media={{ id: media.id, title: media.title, poster: media.image, demoDuration: media.demoDuration, tracks: media.tracks }}
       meta={`${media.category} · ${media.year} · 원본 ${media.runtimeLabel}`}
-      badge={{ label: "DEMO", description: "샘플 데이터예요. 실제 영상 대신 장면 이미지 위에서 약 2분 분량의 자막 타이밍을 재생해요." }}
+      badge={{ label: "DEMO", description: "샘플이에요. 실제 영상 없이 약 2분 분량의 자막만 재생해요." }}
     />
   )
 }

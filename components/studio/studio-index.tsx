@@ -28,7 +28,7 @@ export function StudioIndex() {
       <header>
         <p className="text-xs font-semibold tracking-[0.14em] text-link uppercase">AI Caption Studio</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">자막 스튜디오</h1>
-        <p className="mt-1 text-sm text-muted-foreground">대사, 화자, 효과음, 음악까지 담은 CC 자막을 정밀하게 만들고 SRT·VTT로 내보내세요.</p>
+        <p className="mt-1 text-sm text-muted-foreground">CC 자막을 만들고 SRT·VTT로 내보내세요.</p>
       </header>
       {mounted ? <StudioHome /> : <Skeleton className="h-96 rounded-2xl" />}
     </div>
@@ -78,13 +78,13 @@ function StudioHome() {
       <section aria-labelledby="new-heading" className="flex flex-col gap-3">
         <h2 id="new-heading" className="text-lg font-semibold">새 프로젝트</h2>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <StartCard icon={<FileVideo2 aria-hidden />} title="내 영상으로 시작" description="영상은 업로드되지 않고 이 브라우저에서만 재생돼요.">
+          <StartCard icon={<FileVideo2 aria-hidden />} title="내 영상으로 시작" description="업로드 없이 바로 편집해요.">
             <Button className="w-full" onClick={() => videoRef.current?.click()}>영상 선택</Button>
           </StartCard>
-          <StartCard icon={<FileText aria-hidden />} title="자막 파일 가져오기" description="SRT·VTT를 불러오면 화자·효과음·음악을 자동으로 구분해요.">
+          <StartCard icon={<FileText aria-hidden />} title="자막 파일 가져오기" description="화자·효과음을 자동으로 구분해요.">
             <Button variant="outline" className="w-full" onClick={() => subRef.current?.click()}>파일 선택</Button>
           </StartCard>
-          <StartCard icon={<Clapperboard aria-hidden />} title="샘플 영상으로 연습" description="데모 타임라인과 샘플 자막 초안으로 기능을 체험해요.">
+          <StartCard icon={<Clapperboard aria-hidden />} title="샘플 영상으로 연습" description="샘플 초안으로 체험해요.">
             <Label htmlFor={demoSelectId} className="sr-only">샘플 영상</Label>
             <Select items={DEMO_MEDIA.map(m => ({ value: m.id, label: m.title }))} value={demoId} onValueChange={value => value && setDemoId(value)}>
               <SelectTrigger id={demoSelectId} className="h-9 w-full"><SelectValue /></SelectTrigger>
@@ -95,13 +95,13 @@ function StudioHome() {
               <Button variant="ghost" size="sm" onClick={() => fromDemo(false)}>빈 자막</Button>
             </div>
           </StartCard>
-          <StartCard icon={<FilePlus2 aria-hidden />} title="빈 프로젝트" description="영상 없이 자막만 먼저 작성하고, 나중에 영상을 연결할 수 있어요.">
+          <StartCard icon={<FilePlus2 aria-hidden />} title="빈 프로젝트" description="자막부터 쓰고 영상은 나중에 연결해요.">
             <Button variant="outline" className="w-full" onClick={() => open(createProject({ title: "새 자막 프로젝트", media: { kind: "none" } }))}>만들기</Button>
           </StartCard>
         </div>
         <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
           <Sparkles className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-          AI 자막 생성(음성 인식·화자 분리·효과음 설명)은 서버 연결 후 제공돼요. 지금은 직접 입력과 파일 가져오기로 작업할 수 있어요.
+          AI 자막 생성은 서버 연결 후 제공돼요.
         </p>
         <input ref={videoRef} type="file" accept="video/*" className="sr-only" tabIndex={-1} aria-hidden onChange={event => { fromVideo(event.target.files?.[0]); event.target.value = "" }} />
         <input ref={subRef} type="file" accept={SUBTITLE_ACCEPT} className="sr-only" tabIndex={-1} aria-hidden onChange={event => { void fromSubtitle(event.target.files?.[0]); event.target.value = "" }} />
