@@ -1,11 +1,17 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { ThemeRuntime, THEME_BOOT_SCRIPT } from '@/components/theme/theme-runtime'
+import { Toaster } from '@/components/ui/sonner'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'CC Freedom — 모두를 위한 자막 경험',
-  description: '소리가 들리지 않아도, 모든 이야기를 이해할 수 있도록. 나만의 자막으로 영상을 자유롭게 감상하세요.',
-  generator: 'CC Freedom',
+  title: {
+    default: 'Caption Access — 모두를 위한 CC 자막 플랫폼',
+    template: '%s · Caption Access',
+  },
+  description: '소리가 들리지 않아도, 모든 이야기를 이해할 수 있도록. 화자·효과음·음악까지 전달하는 CC 자막을 나에게 맞게 디자인하세요.',
+  generator: 'Caption Access',
   icons: {
     icon: [
       {
@@ -26,8 +32,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#0B1020',
+  colorScheme: 'dark light',
+  themeColor: '#0d0d12',
 }
 
 export default function RootLayout({
@@ -36,9 +42,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ko">
+    // The boot script sets theme classes/variables before hydration.
+    <html lang="ko" className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
       <body className="antialiased">
-        {children}
+        <TooltipProvider>
+          {children}
+        </TooltipProvider>
+        <Toaster position="bottom-right" />
+        <ThemeRuntime />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
