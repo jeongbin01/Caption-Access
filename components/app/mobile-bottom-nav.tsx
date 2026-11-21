@@ -2,11 +2,12 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Captions, Film, Menu, PlayCircle } from "lucide-react"
+import { Captions, Film, LayoutDashboard, Menu, PlayCircle } from "lucide-react"
 import { useSidebar } from "@/components/ui/sidebar"
 import { cn } from "@/lib/utils"
 
 const ITEMS = [
+  { title: "대시보드", href: "/dashboard", icon: LayoutDashboard, ready: true },
   { title: "라이브러리", href: "/library", icon: Film, ready: true },
   { title: "영상 보기", href: "/watch", icon: PlayCircle, ready: true },
   { title: "자막 설정", href: "/settings/captions", icon: Captions, ready: true },

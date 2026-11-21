@@ -53,6 +53,8 @@ export interface CaptionAiProvider {
   readonly connected: boolean
   readonly name: string
   createJob(input: CreateJobInput): Promise<CaptionJob>
+  /** The signed-in user's jobs, as reported by the server. */
+  listJobs(): Promise<CaptionJob[]>
   getJob(id: string): Promise<CaptionJob>
   cancelJob(id: string): Promise<void>
 }
@@ -68,6 +70,7 @@ export const notConnectedProvider: CaptionAiProvider = {
   connected: false,
   name: "미연결",
   createJob: () => Promise.reject(new AiNotConnectedError()),
+  listJobs: () => Promise.reject(new AiNotConnectedError()),
   getJob: () => Promise.reject(new AiNotConnectedError()),
   cancelJob: () => Promise.reject(new AiNotConnectedError()),
 }
