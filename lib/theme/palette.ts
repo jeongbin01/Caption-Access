@@ -78,7 +78,7 @@ export function generatePalette(seedHex: string, mode: DisplayMode): ThemeTokens
     sidebar: n(0.97, 0.6),
     header: n(0.99, 0.3),
     foreground: n(0.22, 1.5),
-    mutedForeground: n(0.47, 1.5),
+    mutedForeground: n(0.45, 1.5),
     border: n(0.89, 1.2),
     input: "#ffffff",
     primary,

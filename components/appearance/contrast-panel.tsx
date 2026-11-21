@@ -56,7 +56,8 @@ export function ContrastPanel() {
                   className="flex h-10 w-full shrink-0 items-center justify-center rounded-md border border-border text-sm font-semibold sm:w-20"
                   style={{ backgroundColor: tokens[result.bg], color: tokens[result.fg] }}
                 >
-                  가 Aa
+                  {/* UI pairs (3:1) are drawn as a shape, text pairs (4.5:1) as text — the sample matches what is measured. */}
+                  {result.required < 4.5 ? <span className="h-1.5 w-12 rounded-full bg-current" /> : "가 Aa"}
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">{result.label}</p>

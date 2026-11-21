@@ -63,7 +63,7 @@ export function StyleLibrary() {
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         <section aria-labelledby="preset-heading" className="flex flex-col gap-2">
-          <h3 id="preset-heading" className="text-sm font-medium text-muted-foreground">기본 제공 프리셋</h3>
+          <h2 id="preset-heading" className="text-sm font-medium text-muted-foreground">기본 제공 프리셋</h2>
           <ul className="grid grid-cols-2 gap-2 @xl:grid-cols-3 @4xl:grid-cols-6">
             {CAPTION_PRESETS.map(preset => {
               const active = baseId === preset.id && !modified
@@ -86,7 +86,7 @@ export function StyleLibrary() {
         </section>
 
         <section aria-labelledby="saved-heading" className="flex flex-col gap-2">
-          <h3 id="saved-heading" className="text-sm font-medium text-muted-foreground">내가 저장한 스타일 {saved.length > 0 && <span className="tabular-nums">({saved.length})</span>}</h3>
+          <h2 id="saved-heading" className="text-sm font-medium text-muted-foreground">내가 저장한 스타일 {saved.length > 0 && <span className="tabular-nums">({saved.length})</span>}</h2>
           {saved.length === 0 ? (
             <p className="rounded-lg border border-dashed border-border px-3 py-4 text-sm text-muted-foreground">아직 저장한 스타일이 없어요.</p>
           ) : (

@@ -137,8 +137,8 @@ export function Timeline({ simple = false, className }: { simple?: boolean; clas
             {lanes.map(lane => <div key={lane.id} className="flex items-center px-2" style={{ height: LANE_HEIGHT }}>{lane.label}</div>)}
           </div>
         )}
-        <div ref={scrollRef} className="relative min-w-0 flex-1 overflow-x-auto overflow-y-hidden" aria-label="자막 타임라인" role="group">
-          <div className="relative" style={{ width, height: simple ? 28 : 24 + LANE_HEIGHT * 2 }}>
+        <div ref={scrollRef} className="relative min-w-0 flex-1 overflow-x-auto overflow-y-hidden" aria-label="자막 타임라인" role="group" tabIndex={0}>
+          <div className="relative" style={{ width, height: simple ? 32 : 24 + LANE_HEIGHT * 2 }}>
             {!simple && (
               <div className="absolute inset-x-0 top-0 h-6 cursor-pointer border-b border-border" onPointerDown={seekFromEvent} aria-hidden>
                 {ticks.map(t => (
@@ -150,7 +150,7 @@ export function Timeline({ simple = false, className }: { simple?: boolean; clas
               <div
                 key={lane.id}
                 className={cn("absolute inset-x-0", !simple && laneIndex === 0 && "border-b border-border/60")}
-                style={simple ? { top: 4, height: 20 } : { top: 24 + laneIndex * LANE_HEIGHT, height: LANE_HEIGHT }}
+                style={simple ? { top: 4, height: 24 } : { top: 24 + laneIndex * LANE_HEIGHT, height: LANE_HEIGHT }}
                 onPointerDown={seekFromEvent}
               >
                 {visible.filter(c => (lane.id === "dialogue") === (c.kind === "dialogue")).map(cue => (

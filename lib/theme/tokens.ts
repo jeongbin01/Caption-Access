@@ -75,6 +75,7 @@ export const CONTRAST_CHECKS: { id: string; fg: TokenKey; bg: TokenKey; level: C
   { id: "text-header", fg: "foreground", bg: "header", level: "text", label: "기본 텍스트 / 헤더" },
   { id: "muted-bg", fg: "mutedForeground", bg: "background", level: "text", label: "보조 텍스트 / 전체 배경" },
   { id: "muted-card", fg: "mutedForeground", bg: "card", level: "text", label: "보조 텍스트 / 카드" },
+  { id: "muted-surface", fg: "mutedForeground", bg: "surface", level: "text", label: "보조 텍스트 / 보조 영역 (탭, 입력 묶음)" },
   { id: "primary", fg: "primaryForeground", bg: "primary", level: "text", label: "기본 버튼 텍스트 / 기본 버튼" },
   { id: "primary-hover", fg: "primaryForeground", bg: "primaryHover", level: "text", label: "기본 버튼 텍스트 / 버튼 호버" },
   { id: "secondary", fg: "secondaryForeground", bg: "secondary", level: "text", label: "보조 버튼 텍스트 / 보조 버튼" },
