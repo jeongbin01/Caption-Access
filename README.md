@@ -57,7 +57,7 @@ Caption Access는 청각장애인, 농인, 난청인, 인공와우 사용자, �
 | UI 테마, 자막 스타일, 대비 검사 | 로그인, 계정 동기화, 클라우드 저장 |
 | 영상별 설정 유지 | 결제, 구독, 서버에서 검증하는 사용량 |
 
-AI 연동 지점은 `lib/ai/types.ts`의 `CaptionAiProvider` 인터페이스입니다. 현재는 모든 요청을 거절하는 `notConnectedProvider`가 연결되어 있어 **처리된 것처럼 보이는 결과를 만들지 않습니다.** 실제 공급자는 서버에서 동작해야 합니다(API 키를 클라이언트에 노출하지 않음).
+AI 연동 지점은 `lib/ai/types.ts`의 `CaptionAiProvider`, 결제는 `lib/billing/plans.ts`의 `BillingProvider`, 인증은 `lib/auth/schema.ts`의 `AuthProvider`입니다. 현재는 모든 요청을 거절하는 `notConnectedProvider`가 연결되어 있어 **처리된 것처럼 보이는 결과를 만들지 않습니다.** 실제 공급자는 서버에서 동작해야 합니다(API 키를 클라이언트에 노출하지 않음).
 
 ---
 
@@ -110,21 +110,28 @@ app/
     settings/captions/      자막 설정
     watch/, watch/[id]/     영상 목록, 플레이어 (id=local은 로컬 파일)
     studio/, studio/[id]/   자막 스튜디오
-  page.tsx                  랜딩
-  login/, signup/           인증 화면 (데모)
-  library/                  기존 라이브러리 (M4에서 앱 셸로 이전 예정)
+    dashboard/, library/    대시보드, 라이브러리 (샘플 + 내 프로젝트)
+    jobs/                   AI 작업 상태
+    account/                계정과 결제, 로컬 데이터 백업·삭제
+  (marketing)/              랜딩(/), 요금제(/pricing) — 사이트 헤더·푸터
+  login/, signup/           인증 화면 (서비스 미연결 상태 표시)
 components/
   ui/                       shadcn/ui 컴포넌트
   app/                      앱 셸
   appearance/ color/ theme/ 테마 편집기, 컬러 피커, 테마 런타임
   captions/ player/         자막 오버레이와 설정, 플레이어
   studio/                   스튜디오 편집기, 타임라인, 목록
+  dashboard/ library/ jobs/ 대시보드, 라이브러리, AI 작업 상태
+  marketing/ pricing/       랜딩, 요금제 카드·비교표
+  auth/ account/            로그인·가입 폼, 계정 화면
 lib/
   color/                    색상 변환, WCAG 대비 계산
   theme/                    토큰 카탈로그, 팔레트 생성, 테마 상태
   captions/                 자막 모델, SRT·VTT 파서, 자막 스타일, 가독성
   studio/                   편집 엔진(실행 취소), 품질 검사, 프로젝트 저장
-  player/ storage/ ai/      영상별 설정, 안전한 localStorage, AI 인터페이스
+  player/ storage/ ai/      영상별 설정, 안전한 localStorage, AI 인터페이스·작업 상태
+  library/                  라이브러리 항목 결합, 검색·정렬
+  billing/ auth/ account/   요금제(임시 가격)·결제 인터페이스, 인증 스키마, 로컬 데이터 내보내기
   demo/media.ts             데모 데이터 (DEMO 표시)
 ```
 
@@ -135,7 +142,7 @@ lib/
 - **UI 토큰:** shadcn 기본 토큰(`--background`, `--primary`, `--ring` 등)에 앱 전용 토큰(`--surface`, `--header`, `--link`, `--timeline`, `--progress`, `--input-background`, `--sidebar-*`)을 더했습니다. 사용자 테마가 `<html>`의 CSS 변수를 직접 바꾸므로 **색을 바꿔도 컴포넌트가 다시 마운트되지 않습니다.**
 - **자막 토큰:** `--caption-text`, `--caption-background`, `--caption-speaker`, `--caption-effect`, `--caption-music`, `--caption-outline`. 자막 오버레이에만 범위가 한정되어 UI 테마와 서로 영향을 주지 않습니다.
 - **깜빡임 방지:** 저장된 테마를 `<head>`의 인라인 스크립트가 React보다 먼저 적용합니다.
-- 기존 랜딩·인증 스타일은 `@layer components`에 두어 Tailwind 유틸리티가 우선하도록 했습니다. M5에서 토큰으로 옮길 예정입니다.
+- 랜딩·요금제·인증 화면도 같은 토큰을 쓰므로 사용자 테마가 모든 화면에 적용됩니다.
 
 ### 저장소 (MVP: localStorage)
 
@@ -172,8 +179,8 @@ lib/
 - [x] **M1** 디자인 토큰, 자유 색상 시스템, 외관 설정
 - [x] **M2** 자막 스타일 시스템, 자막 설정, 영상 플레이어
 - [x] **M3** AI Caption Studio
-- [ ] **M4** 사용자 대시보드, 라이브러리 이전, AI 작업 상태 화면
-- [ ] **M5** 랜딩 리디자인, 요금제, 계정·결제, 인증 화면 정리
-- [ ] **M6** 반응형·접근성 전체 점검, 최종 검증
+- [x] **M4** 사용자 대시보드, 라이브러리 이전, AI 작업 상태 화면
+- [x] **M5** 랜딩 리디자인, 요금제, 계정·결제, 인증 화면 정리
+- [x] **M6** 반응형·접근성 전체 점검, 최종 검증 — [결과 보고](docs/redesign-report.md)
 
 요금제(Free, Starter 9,900원, Creator Pro 24,900원, Team 59,900원)는 출시 검증을 위한 **임시 가격**이며, 실제 결제는 처리 원가를 검증한 뒤에 활성화합니다.
