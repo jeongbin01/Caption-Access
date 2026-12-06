@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Skeleton } from "@/components/ui/skeleton"
 import { summarizeJobs } from "@/lib/ai/jobs"
 import { useCaptionJobs } from "@/lib/ai/use-caption-jobs"
+import { useAuthUser } from "@/lib/auth/use-auth-user"
 import { continueWatching, type ProjectLibraryItem } from "@/lib/library/items"
 
 const QUICK_ACTIONS = [
@@ -21,11 +22,14 @@ const QUICK_ACTIONS = [
 
 export function DashboardView() {
   const mounted = useMounted()
+  const session = useAuthUser()
+  // Signed-in users are greeted by name; no name while the session is still being checked.
+  const greeting = session.status === "signed-in" ? `반가워요, ${session.user.name}님` : session.status === "guest" ? "반가워요, 게스트님" : "반가워요"
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pt-4 pb-28 sm:px-6 lg:px-8 lg:pb-12">
       <header>
         <p className="text-xs font-semibold tracking-[0.14em] text-link uppercase">Dashboard</p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">반가워요, 게스트님</h1>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{greeting}</h1>
         <p className="mt-1 text-sm text-muted-foreground">보던 영상과 작업을 이어서 해 보세요.</p>
       </header>
 
