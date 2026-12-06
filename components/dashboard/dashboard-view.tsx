@@ -114,18 +114,19 @@ function DashboardContent() {
 }
 
 function AiStatusCard() {
-  const { state, provider } = useCaptionJobs()
+  const { state, service } = useCaptionJobs()
+  const connected = service?.available ?? false
   const counts = state.status === "ready" ? summarizeJobs(state.jobs) : null
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-          {provider.connected ? <Sparkles className="size-4 text-link" aria-hidden /> : <CircleOff className="size-4 text-muted-foreground" aria-hidden />}
+          {connected ? <Sparkles className="size-4 text-link" aria-hidden /> : <CircleOff className="size-4 text-muted-foreground" aria-hidden />}
           AI 작업
-          <Badge variant={provider.connected ? "default" : "outline"}>{provider.connected ? "연결됨" : "미연결"}</Badge>
+          <Badge variant={connected ? "default" : "outline"}>{connected ? "연결됨" : "준비 중"}</Badge>
         </CardTitle>
         <CardDescription>
-          {state.status === "not-connected" && "AI 자막 서비스가 아직 연결되지 않았어요."}
+          {state.status === "not-connected" && "로그인하면 AI 작업 상태를 볼 수 있어요."}
           {state.status === "loading" && "작업을 불러오는 중이에요."}
           {state.status === "error" && "작업 목록을 불러오지 못했어요."}
           {counts && `진행 중 ${counts.active} · 검토 필요 ${counts.review}`}

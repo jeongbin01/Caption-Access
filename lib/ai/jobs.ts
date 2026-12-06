@@ -26,6 +26,13 @@ export function jobProgressLabel(job: Pick<CaptionJob, "status" | "progress">) {
   return JOB_STATUS_LABEL[job.status]
 }
 
+/** "3분 20초" style duration for usage reported by the server. */
+export function formatSeconds(total: number) {
+  const s = Math.max(0, Math.round(total))
+  const m = Math.floor(s / 60)
+  return m ? `${m}분${s % 60 ? ` ${s % 60}초` : ""}` : `${s}초`
+}
+
 export const featureLabels = (job: Pick<CaptionJob, "features">) => job.features.map(id => AI_FEATURES.find(f => f.id === id)?.label ?? id)
 
 /** Jobs that need the user's attention first, then newest. */
