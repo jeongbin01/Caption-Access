@@ -1,0 +1,8 @@
+# int-constraints 시작 2026-12-05T16:55:34Z timeout=1500s args=tests/db/test_constraints.py
+.......................                                                  [100%]
+============================= slowest 5 durations ==============================
+0.36s setup    tests/db/test_constraints.py::test_invalid_cues_are_rejected[values0]
+0.02s call     tests/db/test_constraints.py::test_consent_records_are_immutable
+0.01s call     tests/db/test_constraints.py::test_ai_job_rules
+0.01s call     tests/db/test_constraints.py::test_media_rules
+0.01s call     tests/db/test_constraints.py::test_usage_cannot_be_reserved_twice_for_a_job

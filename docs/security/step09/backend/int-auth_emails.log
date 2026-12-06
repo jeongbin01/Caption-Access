@@ -1,0 +1,8 @@
+# int-auth_emails 시작 2026-12-05T16:56:47Z timeout=1500s args=tests/db/test_auth_emails.py
+......                                                                   [100%]
+============================= slowest 5 durations ==============================
+0.54s call     tests/db/test_auth_emails.py::test_password_reset_and_change_send_notices
+0.40s call     tests/db/test_auth_emails.py::test_refresh_token_reuse_sends_security_alert
+0.40s call     tests/db/test_auth_emails.py::test_english_profile_gets_english_email
+0.35s call     tests/db/test_auth_emails.py::test_account_deletion_sends_farewell
+0.29s setup    tests/db/test_auth_emails.py::test_signup_and_resend_use_their_own_templates

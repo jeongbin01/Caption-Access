@@ -1,0 +1,4 @@
+register 202 {"status":"accepted"}
+link path /auth/verify-email
+verify-email POST statuses: [ 204 ]
+main text: 이메일 인증 가입한 이메일 주소를 확인하고 있어요. 이메일 인증을 마쳤어요. 로그인해 주세요. 로그인 문제가 있나요? 로그인

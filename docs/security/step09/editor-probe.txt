@@ -1,0 +1,7 @@
+PASS add a dialogue and an effect at the play position, edit their text (966ms) :: cues 0 -> 2
+PASS delete with the Delete key, then undo and redo (220ms) :: 2 -> 1 -> undo 2 -> redo 1
+PASS an invalid subtitle file is refused and nothing changes (330ms) :: 읽을 수 있는 자막이 없어요. SRT 또는 WebVTT 파일인지 확인해 주세요.
+PASS WebVTT import (Korean, speaker <v> tag, line break) appended (582ms) :: cues 1 -> 3; speaker kept
+PASS seek from the list (Enter) and the caption shows on the video in sync (1079ms) :: video 21.00s; caption on screen: true
+PASS reload keeps the edits (browser storage) (2179ms) :: 3 cues after reload
+page errors: none

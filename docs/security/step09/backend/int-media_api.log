@@ -1,0 +1,8 @@
+# int-media_api 시작 2026-12-05T16:56:26Z timeout=1500s args=tests/db/test_media_api.py
+.......                                                                  [100%]
+============================= slowest 5 durations ==============================
+0.55s setup    tests/db/test_media_api.py::test_upload_requires_consent
+0.34s call     tests/db/test_media_api.py::test_account_deletion_removes_files
+0.32s call     tests/db/test_media_api.py::test_upload_download_delete
+0.30s call     tests/db/test_media_api.py::test_other_users_cannot_touch_media
+0.22s setup    tests/db/test_media_api.py::test_purge_expired

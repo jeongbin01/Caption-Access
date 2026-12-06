@@ -1,0 +1,47 @@
+{"event": "start", "baseline": 2, "t": "11:31:53"}
+{"t": 13.8, "peer": "tcp:172.20.0.1:39602", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 14.0, "peer": "tcp:172.20.0.1:39618", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 15.0, "peer": "tcp:172.20.0.1:39622", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 18.2, "peer": "tcp:172.20.0.1:39634", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 135.8, "peer": "tcp:172.20.0.1:44442", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 140.0, "peer": "tcp:172.20.0.1:53090", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 140.0, "peer": "tcp:172.20.0.1:53100", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 140.4, "peer": "tcp:172.20.0.1:53104", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 147.5, "peer": "tcp:172.20.0.1:53108", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 149.6, "peer": "tcp:172.20.0.1:37934", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 183.3, "peer": "tcp:172.20.0.1:48136", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 183.3, "peer": "tcp:172.20.0.1:48130", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 198.4, "peer": "tcp:172.20.0.1:44740", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 198.4, "peer": "tcp:172.20.0.1:44736", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 210.4, "peer": "tcp:172.20.0.1:49496", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 211.0, "peer": "tcp:172.20.0.1:49510", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 214.4, "peer": "tcp:172.20.0.1:49524", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 214.4, "peer": "tcp:172.20.0.1:49520", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 215.0, "peer": "tcp:172.20.0.1:49540", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 216.2, "peer": "tcp:172.20.0.1:49552", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 220.5, "peer": "tcp:172.20.0.1:58086", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 224.1, "peer": "tcp:172.20.0.1:58102", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 230.9, "peer": "tcp:172.20.0.1:40172", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 230.9, "peer": "tcp:172.20.0.1:40156", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 234.9, "peer": "tcp:172.20.0.1:40174", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 243.4, "peer": "tcp:172.20.0.1:48538", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 243.8, "peer": "tcp:172.20.0.1:48552", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 244.9, "peer": "udp:127.0.0.11:53", "kind": "internal", "owner": "?"}
+{"t": 245.1, "peer": "tcp:172.20.0.1:48558", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 291.2, "peer": "tcp:172.20.0.1:60900", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 299.0, "peer": "tcp:172.20.0.1:60916", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 299.4, "peer": "tcp:172.20.0.1:56278", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 307.1, "peer": "tcp:172.20.0.1:56282", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 307.8, "peer": "tcp:172.20.0.1:56286", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 307.9, "peer": "tcp:172.20.0.1:56296", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 310.2, "peer": "tcp:172.20.0.1:57430", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 311.9, "peer": "tcp:172.20.0.1:57434", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 311.9, "peer": "tcp:172.20.0.1:57448", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 313.3, "peer": "tcp:172.20.0.1:57458", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 317.0, "peer": "tcp:172.20.0.1:57468", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 332.9, "peer": "tcp:172.20.0.1:57470", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 333.3, "peer": "tcp:172.20.0.1:57472", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 338.2, "peer": "tcp:172.20.0.1:57488", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 338.8, "peer": "tcp:172.20.0.1:57494", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"t": 342.1, "peer": "tcp:172.20.0.1:56304", "kind": "internal", "owner": "1 /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001 "}
+{"event": "stop", "seconds": 375}

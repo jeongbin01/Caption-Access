@@ -1,0 +1,8 @@
+# int-me_db 시작 2026-12-05T19:03:27Z timeout=1500s args=tests/db/test_me_db.py
+...........                                                              [100%]
+============================= slowest 5 durations ==============================
+2.01s call     tests/db/test_me_db.py::test_signup_consents_count_as_agreed
+1.38s call     tests/db/test_me_db.py::test_outdated_signup_consent_stays_pending
+1.37s call     tests/db/test_me_db.py::test_user_session_runs_as_authenticated_in_every_transaction
+1.32s call     tests/db/test_me_db.py::test_record_consent_and_version_check
+1.28s call     tests/db/test_me_db.py::test_update_profile

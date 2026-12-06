@@ -1,0 +1,32 @@
+# OSV PyPI 조회 2026-12-05T16:55:22Z (worker = api 동일 패키지 85개)
+pip==24.0 | GHSA-4xh5-x5gv-qwph | aliases=CVE-2025-8869,PYSEC-2026-1795 | severity=MODERATE
+    fixed=25.3 | pip's fallback tar extraction doesn't check symbolic links point to extraction directory
+pip==24.0 | GHSA-58qw-9mgm-455v | aliases=CVE-2026-3219,PYSEC-2026-2875 | severity=MODERATE
+    fixed=26.1 | pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files
+pip==24.0 | GHSA-6vgw-5pg2-w6jp | aliases=CVE-2026-1703,PYSEC-2026-1796 | severity=LOW
+    fixed=26.0 | pip Path Traversal vulnerability
+pip==24.0 | GHSA-jp4c-xjxw-mgf9 | aliases=CVE-2026-6357,PYSEC-2026-2876 | severity=MODERATE
+    fixed=26.1 | pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere
+pip==24.0 | GHSA-qwm4-qh6w-59xr | aliases=CVE-2026-13346,PYSEC-2026-3721 | severity=MODERATE
+    fixed=26.2.0 | pip would incorrectly handle doubly-encoded package URLs from indexes
+pip==24.0 | GHSA-wf93-45jw-7689 | aliases=CVE-2026-8643,PYSEC-2026-196 | severity=MODERATE
+    fixed=26.1.2 |  pip: Path traversal in console_scripts/gui_scripts entry point names allows installing scripts outside of target directory
+pip==24.0 | PYSEC-2026-1795 | aliases=CVE-2025-8869,GHSA-4xh5-x5gv-qwph | severity=CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N
+    fixed=25.3 | pip's fallback tar extraction doesn't check symbolic links point to extraction directory
+pip==24.0 | PYSEC-2026-1796 | aliases=CVE-2026-1703,GHSA-6vgw-5pg2-w6jp | severity=CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+    fixed=26.0 | pip Path Traversal vulnerability
+pip==24.0 | PYSEC-2026-196 | aliases=CVE-2026-8643,GHSA-wf93-45jw-7689 | severity=CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N
+    fixed=26.1.2 | 
+pip==24.0 | PYSEC-2026-2875 | aliases=CVE-2026-3219,GHSA-58qw-9mgm-455v | severity=CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+    fixed=26.1 | pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files
+pip==24.0 | PYSEC-2026-2876 | aliases=CVE-2026-6357,GHSA-jp4c-xjxw-mgf9 | severity=CVSS:4.0/AV:L/AC:L/AT:P/PR:H/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
+    fixed=26.1 | pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere
+pip==24.0 | PYSEC-2026-3721 | aliases=CVE-2026-13346,GHSA-qwm4-qh6w-59xr | severity=CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N
+    fixed=26.2 | 
+setuptools==79.0.1 | GHSA-h35f-9h28-mq5c | aliases=BIT-setuptools-2026-59890,CVE-2026-59890,PYSEC-2026-3447 | severity=MODERATE
+    fixed=83.0.0 | setuptools: MANIFEST.in exclusion bypass in sdist via Unicode normalization collision (NFC/NFD) on macOS APFS/HFS+
+setuptools==79.0.1 | GHSA-xmj3-9gf7-h52w | aliases= | severity=LOW
+    fixed=84.1.0 | setuptools: Windows path escape via namespace_packages.txt during legacy wheel installation  Description
+setuptools==79.0.1 | PYSEC-2026-3447 | aliases=BIT-setuptools-2026-59890,CVE-2026-59890,GHSA-h35f-9h28-mq5c | severity=CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N
+    fixed=83.0.0 | 
+# 조회 85개 패키지, 취약점 15건

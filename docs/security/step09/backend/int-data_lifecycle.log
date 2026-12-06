@@ -1,0 +1,8 @@
+# int-data_lifecycle 시작 2026-12-05T16:57:52Z timeout=1500s args=tests/db/test_data_lifecycle.py
+..                                                                       [100%]
+============================= slowest 5 durations ==============================
+0.87s setup    tests/db/test_data_lifecycle.py::test_signed_links_are_bound_to_media_and_expiry
+0.61s call     tests/db/test_data_lifecycle.py::test_account_deletion_leaves_no_user_rows
+0.31s setup    tests/db/test_data_lifecycle.py::test_account_deletion_leaves_no_user_rows
+0.12s call     tests/db/test_data_lifecycle.py::test_signed_links_are_bound_to_media_and_expiry
+0.02s teardown tests/db/test_data_lifecycle.py::test_signed_links_are_bound_to_media_and_expiry

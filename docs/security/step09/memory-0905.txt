@@ -1,0 +1,44 @@
+# 메모리 점검 2026-12-06T03:00:46Z
+host free MB: 623 / total MB: 7991
+Memory Compression               516 MB
+vmmemWSL                         434 MB
+chrome                           395 MB
+claude                           321 MB
+Code                             312 MB
+MsMpEng                          256 MB
+Code                             154 MB
+com.docker.backend               123 MB
+explorer                         120 MB
+Code                             115 MB
+chrome                           114 MB
+chrome                            97 MB
+## docker
+caption-access-api-1 128MiB / 3.726GiB 7.20%
+caption-access-worker-1 128.8MiB / 2.5GiB 0.25%
+caption-access-beat-1 114.2MiB / 3.726GiB 0.00%
+ca-pw 688.5MiB / 2.5GiB 0.45%
+caption-access-mailpit-1 45.63MiB / 3.726GiB 7.49%
+caption-access-postgres-1 80.77MiB / 3.726GiB 0.00%
+caption-access-redis-1 15.21MiB / 3.726GiB 1.07%
+## node 프로세스
+정규식 패턴 .{0,0}C:\Users\[^\]+이(가) 잘못되었습니다.
+위치 줄:1 문자:76
++ ... ch-Object { '{0} {1} MB {2}' -f $_.ProcessId, [int]($_.WorkingSetSize ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (.{0,0}C:\Users\[^\]+:String) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidRegularExpression
+ 
+정규식 패턴 .{0,0}C:\Users\[^\]+이(가) 잘못되었습니다.
+위치 줄:1 문자:76
++ ... ch-Object { '{0} {1} MB {2}' -f $_.ProcessId, [int]($_.WorkingSetSize ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (.{0,0}C:\Users\[^\]+:String) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidRegularExpression
+ 
+정규식 패턴 .{0,0}C:\Users\[^\]+이(가) 잘못되었습니다.
+위치 줄:1 문자:76
++ ... ch-Object { '{0} {1} MB {2}' -f $_.ProcessId, [int]($_.WorkingSetSize ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (.{0,0}C:\Users\[^\]+:String) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidRegularExpression
+ 

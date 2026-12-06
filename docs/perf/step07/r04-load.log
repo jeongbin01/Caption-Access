@@ -1,0 +1,28 @@
+=== users1 16:35:45
+m0010.m4a needs-review queue=0.4s job=32.5s request=318.4ms poll_median=37.5ms poll_max=88.7ms other_result=None usage_ok=True
+=== end 16:36:27
+=== users2 16:36:28
+m0010.m4a needs-review queue=18.5s job=17.2s request=355.5ms poll_median=37.0ms poll_max=145.7ms other_result=404 usage_ok=True
+m0010.m4a needs-review queue=0.2s job=18.3s request=323.9ms poll_median=41.4ms poll_max=144.3ms other_result=404 usage_ok=True
+=== end 16:37:13
+=== users3 16:37:13
+m0010.m4a needs-review queue=0.1s job=18.2s request=4080.5ms poll_median=34.7ms poll_max=69.3ms other_result=404 usage_ok=True
+m0010.m4a needs-review queue=36.0s job=17.4s request=4110.9ms poll_median=40.5ms poll_max=118.0ms other_result=404 usage_ok=True
+m0010.m4a needs-review queue=18.4s job=17.6s request=4092.4ms poll_median=45.9ms poll_max=129.8ms other_result=404 usage_ok=True
+=== end 16:38:15
+=== users5 16:38:15
+m0010.m4a needs-review queue=37.0s job=27.3s request=434.1ms poll_median=45.3ms poll_max=259.8ms other_result=404 usage_ok=True
+m0010.m4a needs-review queue=64.4s job=15.8s request=435.3ms poll_median=39.2ms poll_max=259.5ms other_result=404 usage_ok=True
+m0010.m4a needs-review queue=80.2s job=17.7s request=444.9ms poll_median=37.6ms poll_max=223.2ms other_result=404 usage_ok=True
+m0010.m4a needs-review queue=18.4s job=18.5s request=423.8ms poll_median=48.8ms poll_max=270.3ms other_result=404 usage_ok=True
+m0010.m4a needs-review queue=0.3s job=18.1s request=412.9ms poll_median=42.6ms poll_max=256.6ms other_result=404 usage_ok=True
+=== end 16:40:02
+=== mixed 16:40:02
+m0060.m4a needs-review queue=33.4s job=84.7s request=712.8ms poll_median=37.1ms poll_max=1267.9ms other_result=404 usage_ok=True
+m0010.m4a needs-review queue=1.1s job=32.2s request=693.7ms poll_median=40.0ms poll_max=242.0ms other_result=404 usage_ok=True
+m0010.m4a needs-review queue=118.2s job=20.0s request=692.5ms poll_median=35.6ms poll_max=143.4ms other_result=404 usage_ok=True
+=== end 16:44:32
+=== dupes 16:44:32
+first=201 same_key=200 same_job=True new_key=409 code=job_already_active
+status=needs-review jobs_in_project=1 usage=[('diarization', 'settled', 10), ('music-description', 'settled', 10), ('sound-description', 'settled', 10), ('transcription', 'settled', 10)]
+=== end 16:44:55

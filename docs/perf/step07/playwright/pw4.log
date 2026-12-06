@@ -1,0 +1,126 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium] › e2e\errors.spec.ts:99:3 › errors and recovery › an expired session shows the signed-out state
+[chromium] › e2e\errors.spec.ts:99:3 › errors and recovery › an expired session shows the signed-out state
+console/network log (17):
+failed: GET /css2 net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+failed: GET /_next/static/chunks/1rrtp8hvbyx8m.js net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+failed: GET /_next/static/chunks/008dhbi4bjp9g.js net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+failed: GET /_next/static/chunks/1jssxf40jk1j5.js net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5CgmG0X7t.woff2 net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.115.woff2 net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.119.woff2 net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+
+fixtures: e2e\.fixtures
+
+  1) [chromium] › e2e\errors.spec.ts:99:3 › errors and recovery › an expired session shows the signed-out state 
+
+    "beforeAll" hook timeout of 480000ms exceeded.
+
+      16 |   let projectId = ""
+      17 |
+    > 18 |   test.beforeAll(async ({ browser }) => {
+         |        ^
+      19 |     context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "ko-KR" })
+      20 |     page = await context.newPage()
+      21 |     log = watch(page)
+        at C:\Caption-Access\e2e\errors.spec.ts:18:8
+
+    Error: page.waitForURL: Target page, context or browser has been closed
+    =========================== logs ===========================
+    waiting for navigation to "**/dashboard" until "load"
+      navigated to "http://localhost:3100/login?email=e2e-ai-pw-2bbc4c7f%40example.com&password=***
+    ============================================================
+
+       at helpers.ts:30
+
+      28 |   await page.getByLabel("비밀번호", { exact: true }).fill(PASSWORD)
+      29 |   await page.getByRole("button", { name: "로그인", exact: true }).click()
+    > 30 |   await page.waitForURL("**/dashboard")
+         |              ^
+      31 | }
+      32 |
+      33 | /** New project from a local video (the file stays in the browser until it is uploaded). */
+        at login (C:\Caption-Access\e2e\helpers.ts:30:14)
+        at C:\Caption-Access\e2e\errors.spec.ts:22:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\errors-errors-and-recovery-a35dd--shows-the-signed-out-state-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\errors-errors-and-recovery-a35dd--shows-the-signed-out-state-chromium\error-context.md
+
+    Error Context: test-results\errors-errors-and-recovery-a35dd--shows-the-signed-out-state-chromium\error-context.md
+
+    Error Context: test-results\errors-errors-and-recovery-a35dd--shows-the-signed-out-state-chromium\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\errors-errors-and-recovery-a35dd--shows-the-signed-out-state-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\errors-errors-and-recovery-a35dd--shows-the-signed-out-state-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[2/2] [chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked
+[chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked
+
+
+fixtures: e2e\.fixtures
+
+  2) [chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked ─────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog', { name: 'AI 자막 생성 요청' }).getByText('이번 달 AI 사용 가능 시간을 모두 썼어요.')
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog', { name: 'AI 자막 생성 요청' }).getByText('이번 달 AI 사용 가능 시간을 모두 썼어요.') with timeout 15000ms
+      - waiting for getByRole('dialog', { name: 'AI 자막 생성 요청' }).getByText('이번 달 AI 사용 가능 시간을 모두 썼어요.')
+
+
+      139 |   await panel.getByRole("button", { name: "AI 분석" }).click()
+      140 |   const dialog = page.getByRole("dialog", { name: "AI 자막 생성 요청" })
+    > 141 |   await expect(dialog.getByText("이번 달 AI 사용 가능 시간을 모두 썼어요.")).toBeVisible()
+          |                                                               ^
+      142 |   await expect(dialog.getByRole("button", { name: "요청하기" })).toBeDisabled()
+      143 |   await expect(dialog.getByText(/남은 시간 0초/)).toBeVisible()
+      144 |   // The server-side limit (job fails with quota_exceeded, nothing charged) is covered by backend/tests/db/test_ai_jobs.py.
+        at C:\Caption-Access\e2e\errors.spec.ts:141:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\error-context.md
+
+    Error Context: test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+{"deleted": 5}
+  2 failed
+    [chromium] › e2e\errors.spec.ts:99:3 › errors and recovery › an expired session shows the signed-out state 
+    [chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked ──────────

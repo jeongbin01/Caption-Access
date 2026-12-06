@@ -1,0 +1,8 @@
+# int-settings_api 시작 2026-12-05T16:56:03Z timeout=1500s args=tests/db/test_settings_api.py
+........                                                                 [100%]
+============================= slowest 5 durations ==============================
+0.82s call     tests/db/test_settings_api.py::test_saved_styles_and_themes_upsert_by_local_id
+0.61s setup    tests/db/test_settings_api.py::test_defaults_before_anything_is_saved
+0.38s call     tests/db/test_settings_api.py::test_settings_are_private
+0.21s call     tests/db/test_settings_api.py::test_first_save_then_revisioned_updates
+0.16s call     tests/db/test_settings_api.py::test_defaults_before_anything_is_saved

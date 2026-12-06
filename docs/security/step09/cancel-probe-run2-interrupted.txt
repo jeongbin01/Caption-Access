@@ -1,0 +1,12 @@
+--- 프로세스 시작 전: 전체 5, 좀비 0
+         1 ppid=0      S /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001
+        11 ppid=1      S /usr/local/bin/python3.11 /usr/local/bin/celery -A app.workers.celery_app worker --loglevel=INFO --concurrency
+       109 ppid=11     S /usr/local/bin/python3.11 /usr/local/bin/celery -A app.workers.celery_app worker --loglevel=INFO --concurrency
+     10873 ppid=0      S sh -c export DATABASE_URL="$(printf %s "$DATABASE_URL" | sed "s#/[^/]*\$#/caption_access_test#")"; cd /app && 
+     10882 ppid=10873  S timeout 1500 python /tmp/cancel_probe.py
+PASS  login e2e-ai-pw-s09c… (200)
+PASS  [transcription] 해당 단계에서 실행 중  (status=processing stage=transcription progress=0.1)
+PASS  [transcription] 취소 요청 200·canceled  (200)
+PASS  [transcription] 취소 후 AI 자식 프로세스 0  (0.0s 뒤, 남음 0)
+PASS  [transcription] 워커가 실행 중 취소를 감지(로그)
+PASS  [transcription] 작업 임시 폴더 정리됨(/tmp/ai-d7e23d67…)

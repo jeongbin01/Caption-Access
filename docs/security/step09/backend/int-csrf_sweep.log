@@ -1,0 +1,8 @@
+# int-csrf_sweep 시작 2026-12-05T16:57:43Z timeout=1500s args=tests/db/test_csrf_sweep.py
+..                                                                       [100%]
+============================= slowest 5 durations ==============================
+1.94s call     tests/db/test_csrf_sweep.py::test_every_unsafe_route_needs_the_csrf_token
+1.13s call     tests/db/test_csrf_sweep.py::test_pre_session_routes_refuse_foreign_origins
+0.31s setup    tests/db/test_csrf_sweep.py::test_every_unsafe_route_needs_the_csrf_token
+0.02s teardown tests/db/test_csrf_sweep.py::test_every_unsafe_route_needs_the_csrf_token
+0.01s setup    tests/db/test_csrf_sweep.py::test_pre_session_routes_refuse_foreign_origins

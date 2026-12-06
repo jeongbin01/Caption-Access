@@ -1,0 +1,24 @@
+# Supabase references in runnable code/config (excluding docs, migrations kept as history)
+  backend/alembic/versions/20261129_0001_initial_schema.py
+  backend/alembic/versions/20261130_0003_self_hosted_auth.py
+  backend/db/local-init/00_supabase_stub.sql
+  backend/tests/db/conftest.py
+  backend/tests/db/test_migration_safety.py
+  backend/tests/db/test_schema.py
+  backend/tests/test_security.py
+package.json deps:
+0
+lockfile entries:
+0
+backend requirements:
+0
+env names in containers:
+0
+0
+
+# XSS: dangerouslySetInnerHTML / innerHTML uses
+app/layout.tsx:48:        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+
+# SQL built with f-strings / format in app code (parameters must be bound)
+backend/app/models/ai.py:89:            postgresql_where=text(f"status in ({_active_sql})"),
+backend/app/services/usage.py:60:    db.execute(select(func.pg_advisory_xact_lock(func.hashtext(f"usage:{owner_id}"))))

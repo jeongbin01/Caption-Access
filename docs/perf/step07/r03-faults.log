@@ -1,0 +1,22 @@
+PASS  login e2e-ai-fault-2… (200)
+finished: status=needs-review code=None attempts=1 progress=1.0 billed=60 usage=[('diarization', 'settled', 60), ('music-description', 'settled', 60), ('sound-description', 'settled', 60), ('transcription', 'settled', 60)] results=1
+PASS  login e2e-ai-fault-7… (200)
+progress before restart: 0.32896557
+after worker restart (before recovery): status=processing code=None attempts=1 progress=0.32896557 billed=None usage=[('diarization', 'reserved', 300), ('music-description', 'reserved', 300), ('sound-description', 'reserved', 300), ('transcription', 'reserved', 300)] results=0
+after recovery: status=processing code=None attempts=2 progress=0.0 billed=None usage=[('diarization', 'released', 300), ('music-description', 'released', 300), ('sound-description', 'released', 300), ('transcription', 'released', 300)] results=0
+finished: status=needs-review code=None attempts=2 progress=1.0 billed=300 usage=[('diarization', 'settled', 300), ('music-description', 'settled', 300), ('sound-description', 'settled', 300), ('transcription', 'settled', 300)] results=1
+PASS  login e2e-ai-fault-0… (200)
+PASS  login e2e-ai-fault-2… (200)
+waiting job before outage: queued
+ready while Redis down -> 503 in 4084 ms
+request while Redis down -> 503 in 20058 ms
+ready after restart -> 200
+job that was running during the outage: status=needs-review code=None attempts=1 progress=1.0 billed=300 usage=[('diarization', 'settled', 300), ('music-description', 'settled', 300), ('sound-description', 'settled', 300), ('transcription', 'settled', 300)] results=1
+waiting job (message lost) 30 s after the worker is free: status=queued code=None attempts=0 progress=None billed=None usage=[] results=0
+waiting job after recover_stale: status=queued code=None attempts=0 progress=None billed=None usage=[] results=0
+PASS  login e2e-ai-fault-a… (200)
+job with unreadable file: status=failed code=media_unreadable attempts=1 progress=None billed=None usage=[] results=0
+PASS  login e2e-ai-fault-4… (200)
+job over the time limit: status=failed code=ai_timeout attempts=1 progress=None billed=None usage=[('diarization', 'released', 300), ('music-description', 'released', 300), ('sound-description', 'released', 300), ('transcription', 'released', 300)] results=0
+PASS  login e2e-ai-fault-6… (200)
+job over the time limit: status=failed code=ai_timeout attempts=1 progress=None billed=None usage=[('diarization', 'released', 300), ('music-description', 'released', 300), ('sound-description', 'released', 300), ('transcription', 'released', 300)] results=0

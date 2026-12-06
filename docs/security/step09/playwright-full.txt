@@ -1,0 +1,209 @@
+11:31:55
+
+Running 14 tests using 1 worker
+
+stages shown: 대기 중처리 순서를 기다리고 있어요. → 분석 요청 준비 → 오디오 추출 중 → 음성 인식 중 → 화자 분리 중 → 검토 필요
+progress shown: 0, 2, 10, 67, 68, 70, 74, 81, 84, 86
+summary: {"음성":6,"화자":1,"효과음":2,"음악":2}
+  ✓   1 [chromium] › e2e\ai-studio.spec.ts:37:3 › AI CC in the studio › A. full AI analysis from the browser (2.1m)
+  ✓   2 [chromium] › e2e\ai-studio.spec.ts:75:3 › AI CC in the studio › B. review, edit, apply, duplicate guard, undo/redo (8.4s)
+console/network log (42):
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /dashboard net::ERR_ABORTED
+failed: GET /settings/captions net::ERR_ABORTED
+failed: GET / net::ERR_ABORTED
+failed: GET / net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /api/v1/projects net::ERR_ABORTED
+failed: GET /library net::ERR_ABORTED
+failed: GET /watch net::ERR_ABORTED
+failed: GET /studio net::ERR_ABORTED
+failed: GET /jobs net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.109.woff2 net::ERR_CONNECTION_ABORTED
+console: Failed to load resource: net::ERR_CONNECTION_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.109.woff2 net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /watch net::ERR_ABORTED
+failed: GET /login net::ERR_ABORTED
+failed: GET /studio/dc4793b9-1b90-46d1-b766-0cfe81e70ae8 net::ERR_ABORTED
+failed: GET /jobs net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /api/v1/ai/jobs net::ERR_ABORTED
+failed: GET /studio/dc4793b9-1b90-46d1-b766-0cfe81e70ae8 net::ERR_ABORTED
+failed: GET /settings/appearance net::ERR_ABORTED
+failed: GET /settings/captions net::ERR_ABORTED
+failed: GET /account net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+  ✓   3 [chromium] › e2e\ai-studio.spec.ts:154:3 › AI CC in the studio › C. save, reload, sign out/in, export and re-import (13.0s)
+  ✓   4 [chromium] › e2e\auth.spec.ts:78:3 › accounts and email › sign-up validation, verification email, resend and link reuse (47.1s)
+  ✓   5 [chromium] › e2e\auth.spec.ts:137:3 › accounts and email › login errors, session restore with token rotation, logout (7.1s)
+  ✓   6 [chromium] › e2e\auth.spec.ts:168:3 › accounts and email › password reset ends every session and the link works once (11.0s)
+console/network log (118):
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.116.woff2 net::ERR_CONNECTION_ABORTED
+console: Failed to load resource: net::ERR_CONNECTION_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.118.woff2 net::ERR_CONNECTION_ABORTED
+console: Failed to load resource: net::ERR_CONNECTION_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5CgmG0X7t.woff2 net::ERR_CONNECTION_ABORTED
+console: Failed to load resource: net::ERR_CONNECTION_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.112.woff2 net::ERR_CONNECTION_ABORTED
+console: Failed to load resource: net::ERR_CONNECTION_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.109.woff2 net::ERR_CONNECTION_ABORTED
+console: Failed to load resource: net::ERR_CONNECTION_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.115.woff2 net::ERR_CONNECTION_ABORTED
+console: Failed to load resource: net::ERR_CONNECTION_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.119.woff2 net::ERR_CONNECTION_ABORTED
+console: Failed to load resource: net::ERR_CONNECTION_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.117.woff2 net::ERR_CONNECTION_ABORTED
+console: Failed to load resource: net::ERR_CONNECTION_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.111.woff2 net::ERR_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.114.woff2 net::ERR_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.113.woff2 net::ERR_ABORTED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.110.woff2 net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 403 (Forbidden)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 400 (Bad Request)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 400 (Bad Request)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /library net::ERR_ABORTED
+failed: GET /watch net::ERR_ABORTED
+failed: GET /studio net::ERR_ABORTED
+failed: GET /jobs net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET / net::ERR_ABORTED
+failed: GET /library net::ERR_ABORTED
+failed: GET /watch net::ERR_ABORTED
+failed: GET /studio net::ERR_ABORTED
+failed: GET /api/v1/ai/status net::ERR_ABORTED
+failed: GET /api/v1/ai/jobs net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /settings/appearance net::ERR_ABORTED
+failed: GET /settings/captions net::ERR_ABORTED
+failed: GET /pricing net::ERR_ABORTED
+failed: GET / net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /account net::ERR_ABORTED
+failed: GET /dashboard net::ERR_ABORTED
+failed: GET /library net::ERR_ABORTED
+failed: GET /login net::ERR_ABORTED
+failed: GET /signup net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 400 (Bad Request)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /library net::ERR_ABORTED
+failed: GET /watch net::ERR_ABORTED
+failed: GET /studio net::ERR_ABORTED
+failed: GET /jobs net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 400 (Bad Request)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  ✓   7 [chromium] › e2e\auth.spec.ts:209:3 › accounts and email › profile name is saved; account deletion needs the email and password (4.9s)
+  ✓   8 [chromium] › e2e\errors.spec.ts:31:3 › errors and recovery › duplicate request, dropped connection, cancel and retry (55.7s)
+  ✓   9 [chromium] › e2e\errors.spec.ts:60:3 › errors and recovery › a failing save keeps the existing captions (678ms)
+  ✓  10 [chromium] › e2e\errors.spec.ts:72:3 › errors and recovery › an expired signed link is renewed (1.5s)
+  ✓  11 [chromium] › e2e\errors.spec.ts:86:3 › errors and recovery › another user cannot open the project or its AI result (16.7s)
+console/network log (19):
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /library net::ERR_ABORTED
+failed: GET /watch net::ERR_ABORTED
+failed: GET /studio net::ERR_ABORTED
+failed: GET /jobs net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 409 (Conflict)
+HTTP 500 PUT /api/v1/tracks/09f47c94-c34a-4260-b965-a1dbbd15dbe6/cues
+console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+console: Failed to load resource: the server responded with a status of 403 (Forbidden)
+console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+  ✓  12 [chromium] › e2e\errors.spec.ts:99:3 › errors and recovery › an expired session shows the signed-out state (792ms)
+damaged media log: console: Failed to load resource: the server responded with a status of 404 (Not Found) | console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled. | failed: GET /_vercel/insights/script.js net::ERR_ABORTED | failed: GET /api/v1/projects net::ERR_ABORTED | failed: GET /studio net::ERR_ABORTED | failed: GET /jobs net::ERR_ABORTED | failed: GET /settings/appearance net::ERR_ABORTED | failed: GET /settings/captions net::ERR_ABORTED | console: Failed to load resource: the server responded with a status of 404 (Not Found) | console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled. | failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+  ✓  13 [chromium] › e2e\errors.spec.ts:107:1 › damaged media fails clearly (12.0s)
+fixtures: e2e\.fixtures
+  ✓  14 [chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked (20.7s)
+
+  14 passed (5.8m)
+exit=0
+11:37:43

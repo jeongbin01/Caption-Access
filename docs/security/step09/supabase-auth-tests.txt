@@ -1,0 +1,8 @@
+# Supabase Auth 이메일 재연동 테스트 2026-12-05T18:12:18Z (모의 GoTrue, 실제 Supabase 호출 없음)
+## ruff
+All checks passed!
+133 files already formatted
+## 단위 전체
+243 passed, 177 skipped, 1 warning in 641.96s (0:10:41)
+## 통합(테스트 DB): Supabase 13 + 인증·이메일·계정·프로젝트·CSRF·IDOR·데이터 수명주기
+92 passed in 103.48s (0:01:43)

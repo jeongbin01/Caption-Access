@@ -1,0 +1,26 @@
+# 환경 복구 2026-12-05T16:51:31Z
+원인: 2026-12-05 13:18Z 시작 메뉴로 절전 진입 -> 16:38Z 깨어남 -> 16:40Z 시스템 재부팅(Kernel-Power 577). 예기치 않은 종료(41/6008) 없음. 컨테이너 exit 255는 재부팅 때문.
+백엔드 통합 pytest(12:42Z 시작)는 절전 전 약 36분 실행 후 결과 없이 소실(로그가 컨테이너 /tmp에만 있었음).
+조치: docker compose start + docker start mailpit (삭제·재빌드 없음)
+api Up About a minute
+beat Up About a minute
+mailpit Up 11 seconds (healthy)
+postgres Up About a minute (healthy)
+redis Up About a minute (healthy)
+worker Up About a minute
+http://127.0.0.1:8000/api/v1/health -> 200/nhttp://127.0.0.1:8000/api/v1/health/ready -> 200/npg_isready: ok
+PONG
+ModuleNotFoundError: No module named 'app.worker'
+
+beat-1  | [2026-12-05 16:50:44,822: INFO/MainProcess] beat: Starting...
+beat-1  | [2026-12-05 16:50:44,874: INFO/MainProcess] Scheduler: Sending due task media-purge-expired (media.purge_expired)
+beat-1  | [2026-12-05 16:50:44,900: INFO/MainProcess] Scheduler: Sending due task ai-recover-stale (ai.recover_stale)
+caption-access_app-data
+caption-access_model-cache
+caption-access_postgres-data
+caption-access_redis-data
+
+1 node online.
+worker-1  | [2026-12-05 16:50:46,057: INFO/MainProcess] celery@19f077e39987 ready.
+worker-1  | [2026-12-05 16:50:46,343: INFO/ForkPoolWorker-1] Task media.purge_expired[ffccd341-ebfe-4ee9-8e26-d7e9b7f3ce72] succeeded in 0.27884069300000647s: {'skipped': False, 'purged': 0, 'failed': 0, 'protected': 0, 'batches': 1}
+worker-1  | [2026-12-05 16:50:46,368: INFO/ForkPoolWorker-1] Task ai.recover_stale[1ffded48-02be-4dd7-a1e0-18ad8d4f0218] succeeded in 0.02122524899994005s: {'skipped': False, 'requeued': 0, 'failed': 0, 'resent': 0}

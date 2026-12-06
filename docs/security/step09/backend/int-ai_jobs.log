@@ -1,0 +1,8 @@
+# int-ai_jobs 시작 2026-12-05T16:57:02Z timeout=1500s args=tests/db/test_ai_jobs.py
+.................................                                        [100%]
+============================= slowest 5 durations ==============================
+1.49s setup    tests/db/test_ai_jobs.py::test_status_reports_unavailable_without_a_provider
+1.13s call     tests/db/test_ai_jobs.py::test_transient_errors_retry_then_fail_and_quota_is_enforced
+0.89s call     tests/db/test_ai_jobs.py::test_claim_waits_for_a_briefly_locked_job
+0.66s call     tests/db/test_ai_jobs.py::test_review_decisions_validate_ids_owner_and_body
+0.64s call     tests/db/test_ai_jobs.py::test_recover_stale_resends_only_jobs_whose_message_was_lost

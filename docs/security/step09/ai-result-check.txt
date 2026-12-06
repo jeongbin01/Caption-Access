@@ -1,0 +1,34 @@
+job 79adcabb status=completed media_seconds=24 kind=cues lang=ko items=9 provider=whisper model=faster-whisper-small
+  cues=9 kinds={'dialogue': 6, 'music': 1, 'effect': 2} speakers={'SPEAKER_01': 6}
+  invalid start/end=0 beyond media=0 empty=0 sorted=True duplicates=0 same-speaker/same-track overlaps=0
+  span 0.00s .. 19.97s
+     0.00-  0.78 dialogue  SPEAKER_01 안녕하세요.
+     1.72-  3.12 dialogue  SPEAKER_01 캡션 악세스 입니다.
+     1.75- 17.75 music                음악이 흐름
+     4.12-  8.72 dialogue  SPEAKER_01 누구나 영상 콘텐츠를 즐길 수 있도록 자막을 쉽게 만들어드립니다.
+     5.75-  7.25 effect               박수 소리
+     9.68- 12.78 dialogue  SPEAKER_01 오늘은 인공지는 자막 기능을 시험해 보겠습니다.
+    13.75- 14.25 effect               웃음소리
+    13.88- 18.64 dialogue  SPEAKER_01 음성 인식이 끝나면 편집기에서 자막을 검토하고 수정할 수 있습니다.
+    19.69- 19.97 dialogue  SPEAKER_01 감사합니다.
+job 0fb1219d status=needs-review media_seconds=24 kind=cues lang=ko items=9 provider=whisper model=faster-whisper-small
+  cues=9 kinds={'dialogue': 6, 'music': 1, 'effect': 2} speakers={'SPEAKER_01': 6}
+  invalid start/end=0 beyond media=0 empty=0 sorted=True duplicates=0 same-speaker/same-track overlaps=0
+  span 0.00s .. 19.97s
+     0.00-  0.78 dialogue  SPEAKER_01 안녕하세요.
+     1.72-  3.12 dialogue  SPEAKER_01 캡션 악세스 입니다.
+     1.75- 17.75 music                음악이 흐름
+     4.12-  8.72 dialogue  SPEAKER_01 누구나 영상 콘텐츠를 즐길 수 있도록 자막을 쉽게 만들어드립니다.
+     5.75-  7.25 effect               박수 소리
+     9.68- 12.78 dialogue  SPEAKER_01 오늘은 인공지는 자막 기능을 시험해 보겠습니다.
+    13.75- 14.25 effect               웃음소리
+    13.88- 18.64 dialogue  SPEAKER_01 음성 인식이 끝나면 편집기에서 자막을 검토하고 수정할 수 있습니다.
+    19.69- 19.97 dialogue  SPEAKER_01 감사합니다.
+usage 0fb1219d diarization 24 settled
+usage 0fb1219d music-description 24 settled
+usage 0fb1219d sound-description 24 settled
+usage 0fb1219d transcription 24 settled
+usage 79adcabb diarization 24 settled
+usage 79adcabb music-description 24 settled
+usage 79adcabb sound-description 24 settled
+usage 79adcabb transcription 24 settled

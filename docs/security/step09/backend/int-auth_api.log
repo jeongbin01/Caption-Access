@@ -1,0 +1,8 @@
+# int-auth_api 시작 2026-12-05T16:56:35Z timeout=1500s args=tests/db/test_auth_api.py
+..............                                                           [100%]
+============================= slowest 5 durations ==============================
+1.35s call     tests/db/test_auth_api.py::test_login_rate_limit
+0.62s call     tests/db/test_auth_api.py::test_delete_account
+0.61s call     tests/db/test_auth_api.py::test_change_password_keeps_this_session_only
+0.60s call     tests/db/test_auth_api.py::test_full_lifecycle
+0.57s call     tests/db/test_auth_api.py::test_forgot_and_reset_password

@@ -1,0 +1,30 @@
+# Mailjet 변경 원복 후 회귀 2026-12-05T17:35:29Z
+## ruff
+error: Failed to initialize cache at /app/.ruff_cache: Permission denied (os error 13)
+ruff failed
+  Cause: Failed to create temporary file
+  Cause: No such file or directory (os error 2) at path "/app/.ruff_cache/0.17.6/.tmpjc7BME"
+exit=2
+## 단위: 메일·설정·로그·보안·요청 제한
+  /usr/local/lib/python3.11/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 51 bytes long, which is below the minimum recommended length of 64 bytes for SHA512. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+exit=0
+## ruff (캐시 끔)
+All checks passed!
+129 files already formatted
+exit=0
+## 단위 결과 개수
+96 passed, 1 warning in 7.40s
+## 단위 전체(통합 전용 건너뜀)
+217 passed, 164 skipped, 1 warning in 228.16s (0:03:48)
+## 통합: 인증·이메일·계정·프로젝트 (테스트 DB caption_access_test, Redis DB 5)
+67 passed in 56.17s
+## 개발 서비스
+api/v1/health -> 200
+api/v1/health/ready -> 200
+프로젝트 목록(로그인 없이) -> 401 (401 정상)
+localhost:3000 -> 200
+1 node online.
+API 재로드 오류(최근 20분): 0

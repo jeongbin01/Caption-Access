@@ -1,0 +1,43 @@
+# 모델 SHA-256 (읽기 전용, dev worker /models, 심볼릭 링크 따라감) 2026-12-05T16:53:48Z
+f1ee61be04000b50392a63442e5dd9feaea7e81dddd494d3647cf1c3d88a1498  ./diarization/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx
+14d7016ad68e7394d6e6b78d96cc2ae431c905287b89674cfdf021e79e62b8ba  ./diarization/sherpa-onnx-pyannote-segmentation-3-0/LICENSE
+0380ed76a50efcc421dc62f251ed06e8349688466beac3177bee6e00dc336bfc  ./diarization/sherpa-onnx-pyannote-segmentation-3-0/README.md
+21df426fc6ca2ad54b5c9e114729990e0a669d602ea4e052f38287f99d32c0b0  ./diarization/sherpa-onnx-pyannote-segmentation-3-0/export-onnx.py
+d582f4b4c6b48205de7e0643c57df0df5615a3c176189be3fc461e9d18827b5d  ./diarization/sherpa-onnx-pyannote-segmentation-3-0/model.int8.onnx
+220ad67ca923bef2fa91f2390c786097bf305bceb5e261d4af67b38e938e1079  ./diarization/sherpa-onnx-pyannote-segmentation-3-0/model.onnx
+5844c56ec90b29d0f01056f81e3f66f84ed4ef598bfc8705f86cd290d73138b3  ./diarization/sherpa-onnx-pyannote-segmentation-3-0/run.sh
+ace74dd3749e345cfac03a2d869830a99e7425ebc100545d7e8b2b95568ee575  ./diarization/sherpa-onnx-pyannote-segmentation-3-0/show-onnx.py
+51e301c2d02c87351a22582e51e883d4f18e4755d193587e69e1fd7f357132e7  ./diarization/sherpa-onnx-pyannote-segmentation-3-0/speaker-diarization-onnx.py
+72f9fa5dd9f4966869acf79ef3b1328398434c70373f462d373895757aa0fae7  ./diarization/sherpa-onnx-pyannote-segmentation-3-0/speaker-diarization-torch.py
+4fbd5d74faf7bb34133f3268d1f184f9a43bfa3e3220acf1dbec7e9bef41e848  ./diarization/sherpa-onnx-pyannote-segmentation-3-0/vad-onnx.py
+ecd6d40be0229624b7a312a1e2a3cffddeaf432706395df26c76fe588bf8dc66  ./diarization/sherpa-onnx-pyannote-segmentation-3-0/vad-torch.py
+e9848563da86f263117134dfd7ad63c92355b37de492b55e325400c9d9c39012  ./diarization/wespeaker_en_voxceleb_resnet34_LM.onnx
+a8468222b4a3ca1cb7fcaf14c31d7e11b7b2660ef44aadf411f9f9fd9672987b  ./sound/sherpa-onnx-ced-mini-audio-tagging-2024-04-19/README.md
+cdd1049833c4b86127c2773ac0d14a2754b6a6d0d1798002ed5c66e699708429  ./sound/sherpa-onnx-ced-mini-audio-tagging-2024-04-19/class_labels_indices.csv
+ff29f39f9fbe637f72535160e9d006d61d872fdab0fce838672265b9b38cf946  ./sound/sherpa-onnx-ced-mini-audio-tagging-2024-04-19/model.int8.onnx
+d420f8b05b7850d9b5cdbffd944d5fff6dad5c9942c6be232a3230db42d757b8  ./sound/sherpa-onnx-ced-mini-audio-tagging-2024-04-19/model.onnx
+a8468222b4a3ca1cb7fcaf14c31d7e11b7b2660ef44aadf411f9f9fd9672987b  ./sound/sherpa-onnx-ced-tiny-audio-tagging-2024-04-19/README.md
+cdd1049833c4b86127c2773ac0d14a2754b6a6d0d1798002ed5c66e699708429  ./sound/sherpa-onnx-ced-tiny-audio-tagging-2024-04-19/class_labels_indices.csv
+73aa22e783115f6a4ae169b36089907e07d0fd44795595eddea9c1bfc74cc945  ./sound/sherpa-onnx-ced-tiny-audio-tagging-2024-04-19/model.int8.onnx
+afe72c1243ec84157d12231e4ea15152a7b438273f6eb06d260fac3e4dd2a4df  ./sound/sherpa-onnx-ced-tiny-audio-tagging-2024-04-19/model.onnx
+4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf  ./sound/yamnet.tflite
+cdf24d193e196d9e95912a2667051ae203e92a2ba09449218ccb40ef787c6df2  ./sound/yamnet_class_map.csv
+f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d  ./whisper/CACHEDIR.TAG
+8d5d066ac370fbf2b2921929949086f12e8466dacb5269c2d4bef92de48844c9  ./whisper/models--Systran--faster-whisper-small/refs/main
+b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828  ./whisper/models--Systran--faster-whisper-small/snapshots/536b0662742c02347bc0e980a01041f333bce120/config.json
+3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671  ./whisper/models--Systran--faster-whisper-small/snapshots/536b0662742c02347bc0e980a01041f333bce120/model.bin
+fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab  ./whisper/models--Systran--faster-whisper-small/snapshots/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json
+34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913  ./whisper/models--Systran--faster-whisper-small/snapshots/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt
+
+# 크기
+71M	/models/diarization
+86M	/models/sound
+464M	/models/whisper
+config.json 2370B sha256=b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828 blob=e5047537059bd8f182d9ca64c470201585015187 -> git-blob(sha1명, 비교 불가)
+model.bin 483546902B sha256=3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671 blob=3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671 -> MATCH
+tokenizer.json 2203239B sha256=fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab blob=7818adb6de9fa3064d3ff81226fdd675be1f6344 -> git-blob(sha1명, 비교 불가)
+vocabulary.txt 459861B sha256=34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913 blob=c9074644d9d1205686f16d411564729461324b75 -> git-blob(sha1명, 비교 불가)
+config.json git-blob sha1 e5047537059bd8f182d9ca64c470201585015187 MATCH
+tokenizer.json git-blob sha1 7818adb6de9fa3064d3ff81226fdd675be1f6344 MATCH
+vocabulary.txt git-blob sha1 c9074644d9d1205686f16d411564729461324b75 MATCH
+판정: 사용 모델 4종 해시가 infra.txt(2026-12-05 11:15Z) 기록과 일치, Whisper 파일 4개 모두 HF 내용 주소와 일치 -> 무결성 PASS. 모델·설정 변경 없음.

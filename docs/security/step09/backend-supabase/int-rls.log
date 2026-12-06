@@ -1,0 +1,8 @@
+# int-rls 시작 2026-12-05T19:02:20Z timeout=1500s args=tests/db/test_rls.py
+..........                                                               [100%]
+============================= slowest 5 durations ==============================
+0.66s setup    tests/db/test_rls.py::test_owner_sees_exactly_their_rows
+0.09s setup    tests/db/test_rls.py::test_profile_only_name_and_locale_are_editable
+0.07s call     tests/db/test_rls.py::test_owner_sees_exactly_their_rows
+0.07s setup    tests/db/test_rls.py::test_other_user_cannot_insert_rows_owned_by_a
+0.06s setup    tests/db/test_rls.py::test_other_user_sees_nothing_of_a

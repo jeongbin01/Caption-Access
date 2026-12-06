@@ -1,0 +1,26 @@
+[
+ {
+  "file": "m0010.m4a",
+  "rep": 0,
+  "status": "needs-review",
+  "media_s": 10,
+  "queue_s": 4.89,
+  "job_s": 90.35,
+  "download": 1.74,
+  "extract": 1.03,
+  "transcription": 81.713,
+  "diarization": 3.028,
+  "tagging": 2.81,
+  "captions": 3,
+  "save": 0.147,
+  "total": 90.586,
+  "rtf": 9.059,
+  "poll_ms_median": 18.7,
+  "poll_ms_max": 411.1,
+  "cg_peak_mib": 1135.84,
+  "rss_peak_mib": 967.77,
+  "rss_avg_mib": 624.09,
+  "rss_child_peak_mib": 859.75,
+  "cpu_cores_avg": 1.35
+ }
+]

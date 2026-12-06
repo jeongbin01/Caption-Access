@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<title>[Caption Access] 이메일 주소를 확인해 주세요</title>
+<style>
+  @media (max-width: 620px) {
+    .container { width: 100% !important; }
+    .card { padding: 26px 20px !important; border-radius: 0 !important; }
+    .btn-table { width: 100% !important; }
+    .btn { display: block !important; text-align: center !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f4f3fb;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">버튼을 눌러 가입을 마쳐 주세요.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f3fb">
+<tr><td align="center" style="padding:28px 12px">
+<table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px">
+<tr><td style="padding:0 4px 18px">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td bgcolor="#6d4fe0" width="34" height="34" align="center" style="width:34px;height:34px;border-radius:9px;color:#ffffff;font:700 13px/34px Arial,sans-serif" aria-hidden="true">CC</td>
+    <td style="padding-left:10px;font:16px/1.2 -apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;color:#1a1a22">Caption <strong>Access</strong></td>
+  </tr></table>
+</td></tr>
+<tr><td class="card" style="background:#ffffff;border:1px solid #e4e2ef;border-radius:14px;padding:36px 36px 28px;font-family:-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif">
+  <h1 style="margin:0 0 18px;font-size:22px;line-height:1.35;font-weight:700;color:#1a1a22">이메일 주소 확인</h1>
+  <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:#1a1a22">Caption Access 요청을 계속하려면 이메일 주소 확인이 필요해요.</p><p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:#1a1a22">아래 버튼을 누르면 가입 인증 또는 요청하신 비밀번호 재설정을 이어서 진행해요.</p><table role="presentation" cellpadding="0" cellspacing="0" border="0" class="btn-table" style="margin:26px 0 8px"><tr><td align="center" bgcolor="#6d4fe0" style="border-radius:10px"><a href="{{ .ConfirmationURL }}" target="_blank" rel="noopener" class="btn" style="display:inline-block;padding:14px 28px;font-size:16px;font-weight:700;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:10px;background:#6d4fe0;border:1px solid #532cbe">이메일 주소 확인하기</a></td></tr></table><p style="margin:14px 0 4px;font-size:13px;line-height:1.6;color:#55555f">버튼이 동작하지 않으면 아래 주소를 브라우저에 붙여 넣으세요.</p><p style="margin:0 0 16px;font-size:13px;line-height:1.6;word-break:break-all"><a href="{{ .ConfirmationURL }}" style="color:#532cbe;text-decoration:underline">{{ .ConfirmationURL }}</a></p><div style="margin-top:18px;padding-top:18px;border-top:1px solid #e4e2ef"><p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#55555f">이 링크는 1시간 동안 한 번만 사용할 수 있어요.</p><p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#55555f">직접 요청하지 않았다면 이 메일을 무시해 주세요. 계정에는 아무 변화도 없어요.</p></div>
+</td></tr>
+<tr><td style="padding:20px 8px 0;font-family:-apple-system,'Segoe UI','Malgun Gothic',Arial,sans-serif;font-size:12px;line-height:1.7;color:#55555f;text-align:center">
+  이 메일은 발신 전용이에요. 회신하셔도 답변을 받을 수 없어요.<br>Caption Access 계정 안내를 위해 보낸 메일입니다.<br>© 2026 Caption Access
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,634 @@
+ 
+ -------------- perf@a3e57724b49b v5.7.0 (collider)
+--- ***** ----- 
+-- ******* ---- Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41 2026-12-03 11:52:08
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         caption_access:0x7053b7390790
+- ** ---------- .> transport:   redis://:**@redis:6379/5
+- ** ---------- .> results:     redis://redis:6379/5
+- *** --- * --- .> concurrency: 1 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . ai.process_job
+  . ai.recover_stale
+  . mail.send_auth
+  . media.purge_expired
+
+[2026-12-03 11:52:09,586: INFO/MainProcess] Connected to redis://:**@redis:6379/5
+[2026-12-03 11:52:09,601: INFO/MainProcess] mingle: searching for neighbors
+[2026-12-03 11:52:10,738: INFO/MainProcess] mingle: all alone
+[2026-12-03 11:52:11,863: INFO/MainProcess] perf@a3e57724b49b ready.
+[2026-12-03 11:53:43,337: INFO/MainProcess] Task ai.process_job[663bb72b-673c-4985-8381-d852775a9711] received
+[2026-12-03 11:54:54,301: INFO/ForkPoolWorker-1] Loaded faster-whisper-small (cpu/int8) in 66.0s
+[2026-12-03 11:55:00,820: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 11:55:02,106: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 11:55:06,941: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 11:55:12,048: INFO/ForkPoolWorker-1] Loaded diarization pyannote-segmentation-3.0+3dspeaker-eres2net-base in 1.9s
+[2026-12-03 11:55:12,995: INFO/ForkPoolWorker-1] AI job id=0682a9e8-86e2-41f0-b81b-205a778581a5 diarization: 3 turns, 2 speakers in 2.9s
+[2026-12-03 11:55:14,612: INFO/ForkPoolWorker-1] Loaded audio tagging ced-tiny-int8 in 0.5s
+[2026-12-03 11:55:15,548: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 1.7s
+[2026-12-03 11:55:15,551: INFO/ForkPoolWorker-1] AI job id=0682a9e8-86e2-41f0-b81b-205a778581a5 sound detection: 0 events
+[2026-12-03 11:55:15,552: INFO/ForkPoolWorker-1] AI job id=0682a9e8-86e2-41f0-b81b-205a778581a5 music detection: 0 segments
+[2026-12-03 11:55:15,723: INFO/ForkPoolWorker-1] AI job id=0682a9e8-86e2-41f0-b81b-205a778581a5 timings download=1.74 extract=1.03 reserve=0.095 transcription=81.713 diarization=3.028 tagging=2.81 captions=0.023 save=0.147 total=90.586
+[2026-12-03 11:55:15,723: INFO/ForkPoolWorker-1] AI job id=0682a9e8-86e2-41f0-b81b-205a778581a5 done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 11:55:15,760: INFO/ForkPoolWorker-1] Task ai.process_job[663bb72b-673c-4985-8381-d852775a9711] succeeded in 92.38270780600033s: 'needs-review'
+[2026-12-03 11:55:33,438: INFO/MainProcess] Task ai.process_job[dc6f7e93-36ad-48c5-a4c5-acabd28fb2d2] received
+[2026-12-03 11:55:35,207: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 11:55:35,322: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 11:55:46,295: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 11:55:50,989: INFO/ForkPoolWorker-1] AI job id=974834fb-20d1-4f99-84de-46c035423858 diarization: 3 turns, 2 speakers in 1.3s
+[2026-12-03 11:55:52,154: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 0.7s
+[2026-12-03 11:55:52,157: INFO/ForkPoolWorker-1] AI job id=974834fb-20d1-4f99-84de-46c035423858 sound detection: 0 events
+[2026-12-03 11:55:52,158: INFO/ForkPoolWorker-1] AI job id=974834fb-20d1-4f99-84de-46c035423858 music detection: 0 segments
+[2026-12-03 11:55:52,759: INFO/ForkPoolWorker-1] AI job id=974834fb-20d1-4f99-84de-46c035423858 timings download=0.025 extract=0.444 reserve=0.056 transcription=15.609 diarization=1.311 tagging=1.168 captions=0.03 save=0.572 total=19.214
+[2026-12-03 11:55:52,760: INFO/ForkPoolWorker-1] AI job id=974834fb-20d1-4f99-84de-46c035423858 done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 11:55:53,109: INFO/ForkPoolWorker-1] Task ai.process_job[dc6f7e93-36ad-48c5-a4c5-acabd28fb2d2] succeeded in 19.590763919000892s: 'needs-review'
+[2026-12-03 11:55:54,921: INFO/MainProcess] Task ai.process_job[1dbaa21c-283c-4567-a734-ae1201070466] received
+[2026-12-03 11:55:55,707: INFO/ForkPoolWorker-1] Processing audio with duration 00:30.016
+[2026-12-03 11:55:57,916: INFO/ForkPoolWorker-1] VAD filter removed 00:01.488 of audio
+[2026-12-03 11:56:01,562: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.79
+[2026-12-03 11:56:39,027: INFO/ForkPoolWorker-1] AI job id=b74ad0cb-09c8-483d-9269-5561d8d0228a diarization: 12 turns, 3 speakers in 9.8s
+[2026-12-03 11:56:40,154: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 57 windows in 0.7s
+[2026-12-03 11:56:40,161: INFO/ForkPoolWorker-1] AI job id=b74ad0cb-09c8-483d-9269-5561d8d0228a sound detection: 0 events
+[2026-12-03 11:56:40,162: INFO/ForkPoolWorker-1] AI job id=b74ad0cb-09c8-483d-9269-5561d8d0228a music detection: 0 segments
+[2026-12-03 11:56:40,247: INFO/ForkPoolWorker-1] AI job id=b74ad0cb-09c8-483d-9269-5561d8d0228a timings download=0.018 extract=0.212 reserve=0.031 transcription=34.041 diarization=9.772 tagging=1.132 captions=0.005 save=0.08 total=45.292
+[2026-12-03 11:56:40,248: INFO/ForkPoolWorker-1] AI job id=b74ad0cb-09c8-483d-9269-5561d8d0228a done (30 s audio, 17 cues, lang=ko, faster-whisper-small)
+[2026-12-03 11:56:40,279: INFO/ForkPoolWorker-1] Task ai.process_job[1dbaa21c-283c-4567-a734-ae1201070466] succeeded in 45.34415295300096s: 'needs-review'
+[2026-12-03 11:56:40,769: INFO/MainProcess] Task ai.process_job[ace172b1-8a24-4140-930e-cd4153fd5857] received
+[2026-12-03 11:56:41,881: INFO/ForkPoolWorker-1] Processing audio with duration 01:00.032
+[2026-12-03 11:56:42,187: INFO/ForkPoolWorker-1] VAD filter removed 00:02.880 of audio
+[2026-12-03 11:56:45,099: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.61
+[2026-12-03 11:57:17,507: INFO/ForkPoolWorker-1] AI job id=c9b55fd0-4836-4299-a564-55400cd2a351 diarization: 22 turns, 4 speakers in 20.6s
+[2026-12-03 11:57:19,105: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 117 windows in 1.4s
+[2026-12-03 11:57:19,115: INFO/ForkPoolWorker-1] AI job id=c9b55fd0-4836-4299-a564-55400cd2a351 sound detection: 0 events
+[2026-12-03 11:57:19,116: INFO/ForkPoolWorker-1] AI job id=c9b55fd0-4836-4299-a564-55400cd2a351 music detection: 0 segments
+[2026-12-03 11:57:19,173: INFO/ForkPoolWorker-1] AI job id=c9b55fd0-4836-4299-a564-55400cd2a351 timings download=0.033 extract=0.22 reserve=0.038 transcription=15.788 diarization=20.628 tagging=1.609 captions=0.003 save=0.054 total=38.373
+[2026-12-03 11:57:19,173: INFO/ForkPoolWorker-1] AI job id=c9b55fd0-4836-4299-a564-55400cd2a351 done (60 s audio, 31 cues, lang=ko, faster-whisper-small)
+[2026-12-03 11:57:19,187: INFO/ForkPoolWorker-1] Task ai.process_job[ace172b1-8a24-4140-930e-cd4153fd5857] succeeded in 38.40721480499997s: 'needs-review'
+[2026-12-03 11:57:20,140: INFO/MainProcess] Task ai.process_job[3a718994-f687-4f0a-9181-3bb6dc71810b] received
+[2026-12-03 11:57:21,697: INFO/ForkPoolWorker-1] Processing audio with duration 05:00.032
+[2026-12-03 11:57:23,410: INFO/ForkPoolWorker-1] VAD filter removed 01:00.240 of audio
+[2026-12-03 11:57:36,776: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 12:01:25,667: INFO/ForkPoolWorker-1] AI job id=6a50f3bc-fe87-421a-b999-3309fee081bc diarization: 70 turns, 7 speakers in 115.8s
+[2026-12-03 12:01:37,780: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 597 windows in 8.5s
+[2026-12-03 12:01:37,816: INFO/ForkPoolWorker-1] AI job id=6a50f3bc-fe87-421a-b999-3309fee081bc sound detection: 2 events
+[2026-12-03 12:01:37,817: INFO/ForkPoolWorker-1] AI job id=6a50f3bc-fe87-421a-b999-3309fee081bc music detection: 2 segments
+[2026-12-03 12:01:37,946: INFO/ForkPoolWorker-1] AI job id=6a50f3bc-fe87-421a-b999-3309fee081bc timings download=0.084 extract=0.603 reserve=0.111 transcription=128.963 diarization=115.782 tagging=12.143 captions=0.014 save=0.114 total=257.814
+[2026-12-03 12:01:37,948: INFO/ForkPoolWorker-1] AI job id=6a50f3bc-fe87-421a-b999-3309fee081bc done (300 s audio, 121 cues, lang=ko, faster-whisper-small)
+[2026-12-03 12:01:38,024: INFO/ForkPoolWorker-1] Task ai.process_job[3a718994-f687-4f0a-9181-3bb6dc71810b] succeeded in 257.9132511099997s: 'needs-review'
+[2026-12-03 12:01:40,278: INFO/MainProcess] Task ai.process_job[74a51494-a952-48be-bedb-6a760735d972] received
+[2026-12-03 12:01:49,631: INFO/ForkPoolWorker-1] Processing audio with duration 10:00.000
+[2026-12-03 12:01:56,184: INFO/ForkPoolWorker-1] VAD filter removed 04:51.648 of audio
+[2026-12-03 12:02:15,914: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 12:07:03,365: INFO/ForkPoolWorker-1] AI job id=d140bde6-9bc2-4be8-a068-b33466ce9a0a diarization: 105 turns, 7 speakers in 169.4s
+[2026-12-03 12:07:20,636: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 1197 windows in 15.4s
+[2026-12-03 12:07:20,715: INFO/ForkPoolWorker-1] AI job id=d140bde6-9bc2-4be8-a068-b33466ce9a0a sound detection: 16 events
+[2026-12-03 12:07:20,730: INFO/ForkPoolWorker-1] AI job id=d140bde6-9bc2-4be8-a068-b33466ce9a0a music detection: 5 segments
+[2026-12-03 12:07:21,018: INFO/ForkPoolWorker-1] AI job id=d140bde6-9bc2-4be8-a068-b33466ce9a0a timings download=0.08 extract=0.784 reserve=0.144 transcription=152.714 diarization=169.379 tagging=17.356 captions=0.156 save=0.131 total=340.745
+[2026-12-03 12:07:21,018: INFO/ForkPoolWorker-1] AI job id=d140bde6-9bc2-4be8-a068-b33466ce9a0a done (600 s audio, 140 cues, lang=ko, faster-whisper-small)
+[2026-12-03 12:07:21,438: INFO/ForkPoolWorker-1] Task ai.process_job[74a51494-a952-48be-bedb-6a760735d972] succeeded in 341.1947475399993s: 'needs-review'
+[2026-12-03 12:07:21,830: INFO/MainProcess] Task ai.process_job[788eabb7-615e-45fa-96fd-914264a927f4] received
+[2026-12-03 12:07:24,467: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 12:07:24,523: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 12:07:28,936: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 12:07:34,248: INFO/ForkPoolWorker-1] AI job id=340821ad-1793-487c-94fb-beafc9e866fc diarization: 3 turns, 2 speakers in 1.4s
+[2026-12-03 12:07:34,941: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 0.2s
+[2026-12-03 12:07:34,944: INFO/ForkPoolWorker-1] AI job id=340821ad-1793-487c-94fb-beafc9e866fc sound detection: 0 events
+[2026-12-03 12:07:34,944: INFO/ForkPoolWorker-1] AI job id=340821ad-1793-487c-94fb-beafc9e866fc music detection: 0 segments
+[2026-12-03 12:07:34,998: INFO/ForkPoolWorker-1] AI job id=340821ad-1793-487c-94fb-beafc9e866fc timings download=0.043 extract=0.272 reserve=0.089 transcription=10.617 diarization=1.354 tagging=0.695 captions=0.004 save=0.05 total=13.124
+[2026-12-03 12:07:34,999: INFO/ForkPoolWorker-1] AI job id=340821ad-1793-487c-94fb-beafc9e866fc done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 12:07:35,023: INFO/ForkPoolWorker-1] Task ai.process_job[788eabb7-615e-45fa-96fd-914264a927f4] succeeded in 13.170736465999653s: 'needs-review'
+[2026-12-03 12:07:35,619: INFO/MainProcess] Task ai.process_job[2a56eb7a-eeaf-4a12-9159-b7626334d515] received
+[2026-12-03 12:07:36,636: INFO/ForkPoolWorker-1] Processing audio with duration 00:30.016
+[2026-12-03 12:07:36,817: INFO/ForkPoolWorker-1] VAD filter removed 00:01.488 of audio
+[2026-12-03 12:07:39,146: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.79
+[2026-12-03 12:08:17,141: INFO/ForkPoolWorker-1] AI job id=c491b705-f9c8-47a3-8b49-99078f6c1709 diarization: 12 turns, 3 speakers in 10.6s
+[2026-12-03 12:08:18,753: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 57 windows in 1.1s
+[2026-12-03 12:08:18,758: INFO/ForkPoolWorker-1] AI job id=c491b705-f9c8-47a3-8b49-99078f6c1709 sound detection: 0 events
+[2026-12-03 12:08:18,758: INFO/ForkPoolWorker-1] AI job id=c491b705-f9c8-47a3-8b49-99078f6c1709 music detection: 0 segments
+[2026-12-03 12:08:18,882: INFO/ForkPoolWorker-1] AI job id=c491b705-f9c8-47a3-8b49-99078f6c1709 timings download=0.022 extract=0.179 reserve=0.036 transcription=30.626 diarization=10.649 tagging=1.613 captions=0.005 save=0.119 total=43.248
+[2026-12-03 12:08:18,882: INFO/ForkPoolWorker-1] AI job id=c491b705-f9c8-47a3-8b49-99078f6c1709 done (30 s audio, 17 cues, lang=ko, faster-whisper-small)
+[2026-12-03 12:08:18,924: INFO/ForkPoolWorker-1] Task ai.process_job[2a56eb7a-eeaf-4a12-9159-b7626334d515] succeeded in 43.306279410999196s: 'needs-review'
+[2026-12-03 12:08:20,793: INFO/MainProcess] Task ai.process_job[2573a5ed-aec9-4bab-b397-1594c5beb5d2] received
+[2026-12-03 12:08:21,959: INFO/ForkPoolWorker-1] Processing audio with duration 01:00.032
+[2026-12-03 12:08:22,456: INFO/ForkPoolWorker-1] VAD filter removed 00:02.880 of audio
+[2026-12-03 12:08:27,742: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.61
+[2026-12-03 12:09:06,875: INFO/ForkPoolWorker-1] AI job id=8c8d5081-74b6-4ab7-bf44-bd8a5d846b8f diarization: 22 turns, 4 speakers in 27.5s
+[2026-12-03 12:09:09,019: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 117 windows in 1.6s
+[2026-12-03 12:09:09,027: INFO/ForkPoolWorker-1] AI job id=8c8d5081-74b6-4ab7-bf44-bd8a5d846b8f sound detection: 0 events
+[2026-12-03 12:09:09,028: INFO/ForkPoolWorker-1] AI job id=8c8d5081-74b6-4ab7-bf44-bd8a5d846b8f music detection: 0 segments
+[2026-12-03 12:09:09,087: INFO/ForkPoolWorker-1] AI job id=8c8d5081-74b6-4ab7-bf44-bd8a5d846b8f timings download=0.032 extract=0.262 reserve=0.038 transcription=18.222 diarization=27.508 tagging=2.148 captions=0.004 save=0.055 total=48.27
+[2026-12-03 12:09:09,088: INFO/ForkPoolWorker-1] AI job id=8c8d5081-74b6-4ab7-bf44-bd8a5d846b8f done (60 s audio, 31 cues, lang=ko, faster-whisper-small)
+[2026-12-03 12:09:09,108: INFO/ForkPoolWorker-1] Task ai.process_job[2573a5ed-aec9-4bab-b397-1594c5beb5d2] succeeded in 48.31021863500064s: 'needs-review'
+[2026-12-03 12:09:09,819: INFO/MainProcess] Task ai.process_job[7790a996-f341-46f9-88b3-a7e767e997fa] received
+[2026-12-03 12:09:11,555: INFO/ForkPoolWorker-1] Processing audio with duration 05:00.032
+[2026-12-03 12:09:13,121: INFO/ForkPoolWorker-1] VAD filter removed 01:00.240 of audio
+[2026-12-03 12:09:20,537: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 12:13:05,672: INFO/ForkPoolWorker-1] AI job id=1731d1df-c088-4422-9011-fdfdba9d261e diarization: 70 turns, 7 speakers in 102.7s
+[2026-12-03 12:13:14,532: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 597 windows in 7.8s
+[2026-12-03 12:13:14,558: INFO/ForkPoolWorker-1] AI job id=1731d1df-c088-4422-9011-fdfdba9d261e sound detection: 2 events
+[2026-12-03 12:13:14,560: INFO/ForkPoolWorker-1] AI job id=1731d1df-c088-4422-9011-fdfdba9d261e music detection: 2 segments
+[2026-12-03 12:13:14,656: INFO/ForkPoolWorker-1] AI job id=1731d1df-c088-4422-9011-fdfdba9d261e timings download=0.06 extract=0.501 reserve=0.054 transcription=132.504 diarization=102.742 tagging=8.882 captions=0.008 save=0.088 total=244.839
+[2026-12-03 12:13:14,656: INFO/ForkPoolWorker-1] AI job id=1731d1df-c088-4422-9011-fdfdba9d261e done (300 s audio, 118 cues, lang=ko, faster-whisper-small)
+[2026-12-03 12:13:14,693: INFO/ForkPoolWorker-1] Task ai.process_job[7790a996-f341-46f9-88b3-a7e767e997fa] succeeded in 244.8977723729986s: 'needs-review'
+[2026-12-03 12:19:10,995: INFO/MainProcess] Task ai.process_job[8eb6df6c-d140-45b3-bb72-82d0989b592d] received
+[2026-12-03 12:19:16,250: INFO/ForkPoolWorker-1] Processing audio with duration 10:00.000
+[2026-12-03 12:19:19,077: INFO/ForkPoolWorker-1] VAD filter removed 04:51.648 of audio
+[2026-12-03 12:19:28,683: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 12:24:43,777: INFO/ForkPoolWorker-1] AI job id=dbcc4eac-8cc6-45f4-8734-91a69eaebd5f diarization: 105 turns, 7 speakers in 189.8s
+[2026-12-03 12:25:01,985: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 1197 windows in 14.3s
+[2026-12-03 12:25:02,055: INFO/ForkPoolWorker-1] AI job id=dbcc4eac-8cc6-45f4-8734-91a69eaebd5f sound detection: 16 events
+[2026-12-03 12:25:02,063: INFO/ForkPoolWorker-1] AI job id=dbcc4eac-8cc6-45f4-8734-91a69eaebd5f music detection: 5 segments
+[2026-12-03 12:25:02,264: INFO/ForkPoolWorker-1] AI job id=dbcc4eac-8cc6-45f4-8734-91a69eaebd5f timings download=0.111 extract=1.365 reserve=0.061 transcription=141.342 diarization=189.814 tagging=18.272 captions=0.018 save=0.184 total=351.166
+[2026-12-03 12:25:02,265: INFO/ForkPoolWorker-1] AI job id=dbcc4eac-8cc6-45f4-8734-91a69eaebd5f done (600 s audio, 147 cues, lang=ko, faster-whisper-small)
+[2026-12-03 12:25:02,357: INFO/ForkPoolWorker-1] Task ai.process_job[8eb6df6c-d140-45b3-bb72-82d0989b592d] succeeded in 351.37656178399993s: 'needs-review'
+[2026-12-03 12:25:03,095: INFO/MainProcess] Task ai.process_job[d80473b9-8fcd-4ba3-832a-6bc22f89fa94] received
+[2026-12-03 12:25:05,404: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 12:25:05,504: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 12:25:14,961: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 12:25:20,290: INFO/ForkPoolWorker-1] AI job id=2e2d9396-aafc-4725-97e8-2df390baa124 diarization: 3 turns, 2 speakers in 1.8s
+[2026-12-03 12:25:20,759: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 0.2s
+[2026-12-03 12:25:20,761: INFO/ForkPoolWorker-1] AI job id=2e2d9396-aafc-4725-97e8-2df390baa124 sound detection: 0 events
+[2026-12-03 12:25:20,761: INFO/ForkPoolWorker-1] AI job id=2e2d9396-aafc-4725-97e8-2df390baa124 music detection: 0 segments
+[2026-12-03 12:25:20,804: INFO/ForkPoolWorker-1] AI job id=2e2d9396-aafc-4725-97e8-2df390baa124 timings download=0.04 extract=0.39 reserve=0.061 transcription=14.836 diarization=1.831 tagging=0.471 captions=0.001 save=0.041 total=17.671
+[2026-12-03 12:25:20,804: INFO/ForkPoolWorker-1] AI job id=2e2d9396-aafc-4725-97e8-2df390baa124 done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 12:25:20,811: INFO/ForkPoolWorker-1] Task ai.process_job[d80473b9-8fcd-4ba3-832a-6bc22f89fa94] succeeded in 17.698377392998736s: 'needs-review'
+[2026-12-03 12:25:21,247: INFO/MainProcess] Task ai.process_job[62757485-2055-4e56-864d-667a1e9dd569] received
+[2026-12-03 12:25:22,203: INFO/ForkPoolWorker-1] Processing audio with duration 00:30.016
+[2026-12-03 12:25:22,466: INFO/ForkPoolWorker-1] VAD filter removed 00:01.488 of audio
+[2026-12-03 12:25:25,208: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.79
+[2026-12-03 12:25:52,337: INFO/ForkPoolWorker-1] AI job id=d7151358-98e4-40d8-bf6c-7c763073deeb diarization: 12 turns, 3 speakers in 9.5s
+[2026-12-03 12:25:53,466: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 57 windows in 0.7s
+[2026-12-03 12:25:53,469: INFO/ForkPoolWorker-1] AI job id=d7151358-98e4-40d8-bf6c-7c763073deeb sound detection: 0 events
+[2026-12-03 12:25:53,470: INFO/ForkPoolWorker-1] AI job id=d7151358-98e4-40d8-bf6c-7c763073deeb music detection: 0 segments
+[2026-12-03 12:25:53,522: INFO/ForkPoolWorker-1] AI job id=d7151358-98e4-40d8-bf6c-7c763073deeb timings download=0.031 extract=0.291 reserve=0.195 transcription=21.008 diarization=9.538 tagging=1.13 captions=0.003 save=0.049 total=32.246
+[2026-12-03 12:25:53,523: INFO/ForkPoolWorker-1] AI job id=d7151358-98e4-40d8-bf6c-7c763073deeb done (30 s audio, 17 cues, lang=ko, faster-whisper-small)
+[2026-12-03 12:25:53,543: INFO/ForkPoolWorker-1] Task ai.process_job[62757485-2055-4e56-864d-667a1e9dd569] succeeded in 32.29158373899918s: 'needs-review'
+[2026-12-03 12:25:54,362: INFO/MainProcess] Task ai.process_job[978ec94b-8c7c-4323-aed6-341940c88d46] received
+[2026-12-03 12:25:55,509: INFO/ForkPoolWorker-1] Processing audio with duration 01:00.032
+[2026-12-03 12:25:56,108: INFO/ForkPoolWorker-1] VAD filter removed 00:02.880 of audio
+[2026-12-03 12:25:59,656: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.61
+[2026-12-03 12:26:29,836: INFO/ForkPoolWorker-1] AI job id=c5a6dfa5-8e2b-485b-a470-f28c51dce092 diarization: 22 turns, 4 speakers in 18.6s
+[2026-12-03 12:26:31,409: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 117 windows in 1.4s
+[2026-12-03 12:26:31,414: INFO/ForkPoolWorker-1] AI job id=c5a6dfa5-8e2b-485b-a470-f28c51dce092 sound detection: 0 events
+[2026-12-03 12:26:31,414: INFO/ForkPoolWorker-1] AI job id=c5a6dfa5-8e2b-485b-a470-f28c51dce092 music detection: 0 segments
+[2026-12-03 12:26:31,449: INFO/ForkPoolWorker-1] AI job id=c5a6dfa5-8e2b-485b-a470-f28c51dce092 timings download=0.042 extract=0.242 reserve=0.032 transcription=16.496 diarization=18.638 tagging=1.578 captions=0.001 save=0.034 total=37.064
+[2026-12-03 12:26:31,449: INFO/ForkPoolWorker-1] AI job id=c5a6dfa5-8e2b-485b-a470-f28c51dce092 done (60 s audio, 31 cues, lang=ko, faster-whisper-small)
+[2026-12-03 12:26:31,452: INFO/ForkPoolWorker-1] Task ai.process_job[978ec94b-8c7c-4323-aed6-341940c88d46] succeeded in 37.08623729200008s: 'needs-review'
+[2026-12-03 12:26:31,958: INFO/MainProcess] Task ai.process_job[a418e295-48a4-40ee-815f-95bc17798684] received
+[2026-12-03 12:26:32,616: INFO/ForkPoolWorker-1] Processing audio with duration 05:00.032
+[2026-12-03 12:26:33,420: INFO/ForkPoolWorker-1] VAD filter removed 01:00.240 of audio
+[2026-12-03 12:26:37,554: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 12:30:17,481: INFO/ForkPoolWorker-1] AI job id=ccc2311a-1701-4de5-8c9c-b88e9a487395 diarization: 70 turns, 7 speakers in 110.7s
+[2026-12-03 12:30:27,790: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 597 windows in 8.0s
+[2026-12-03 12:30:27,831: INFO/ForkPoolWorker-1] AI job id=ccc2311a-1701-4de5-8c9c-b88e9a487395 sound detection: 2 events
+[2026-12-03 12:30:27,834: INFO/ForkPoolWorker-1] AI job id=ccc2311a-1701-4de5-8c9c-b88e9a487395 music detection: 2 segments
+[2026-12-03 12:30:27,994: INFO/ForkPoolWorker-1] AI job id=ccc2311a-1701-4de5-8c9c-b88e9a487395 timings download=0.036 extract=0.441 reserve=0.024 transcription=114.354 diarization=110.677 tagging=10.342 captions=0.011 save=0.148 total=236.034
+[2026-12-03 12:30:27,994: INFO/ForkPoolWorker-1] AI job id=ccc2311a-1701-4de5-8c9c-b88e9a487395 done (300 s audio, 117 cues, lang=ko, faster-whisper-small)
+[2026-12-03 12:30:28,202: INFO/ForkPoolWorker-1] Task ai.process_job[a418e295-48a4-40ee-815f-95bc17798684] succeeded in 236.23347323599955s: 'needs-review'
+[2026-12-03 12:30:29,105: INFO/MainProcess] Task ai.process_job[a062d5f9-9fb4-4115-8c23-a9860e1f6957] received
+[2026-12-03 12:30:31,716: INFO/ForkPoolWorker-1] Processing audio with duration 10:00.000
+[2026-12-03 12:30:35,775: INFO/ForkPoolWorker-1] VAD filter removed 04:51.648 of audio
+[2026-12-03 12:30:45,748: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 12:36:32,480: INFO/ForkPoolWorker-1] AI job id=da022953-7328-41c4-9869-3778925f28b0 diarization: 105 turns, 7 speakers in 227.9s
+[2026-12-03 12:36:52,621: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 1197 windows in 17.9s
+[2026-12-03 12:36:52,797: INFO/ForkPoolWorker-1] AI job id=da022953-7328-41c4-9869-3778925f28b0 sound detection: 16 events
+[2026-12-03 12:36:52,802: INFO/ForkPoolWorker-1] AI job id=da022953-7328-41c4-9869-3778925f28b0 music detection: 5 segments
+[2026-12-03 12:36:52,933: INFO/ForkPoolWorker-1] AI job id=da022953-7328-41c4-9869-3778925f28b0 timings download=0.099 extract=1.345 reserve=0.038 transcription=134.047 diarization=227.897 tagging=20.312 captions=0.011 save=0.12 total=383.869
+[2026-12-03 12:36:52,933: INFO/ForkPoolWorker-1] AI job id=da022953-7328-41c4-9869-3778925f28b0 done (600 s audio, 148 cues, lang=ko, faster-whisper-small)
+[2026-12-03 12:36:53,022: INFO/ForkPoolWorker-1] Task ai.process_job[a062d5f9-9fb4-4115-8c23-a9860e1f6957] succeeded in 383.97982435799895s: 'needs-review'
+ 
+ -------------- perf@a3e57724b49b v5.7.0 (collider)
+--- ***** ----- 
+-- ******* ---- Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41 2026-12-03 13:12:39
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         caption_access:0x7fe1cc35c490
+- ** ---------- .> transport:   redis://:**@redis:6379/5
+- ** ---------- .> results:     redis://redis:6379/5
+- *** --- * --- .> concurrency: 1 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . ai.process_job
+  . ai.recover_stale
+  . mail.send_auth
+  . media.purge_expired
+
+[2026-12-03 13:12:39,340: INFO/MainProcess] Connected to redis://:**@redis:6379/5
+[2026-12-03 13:12:39,345: INFO/MainProcess] mingle: searching for neighbors
+[2026-12-03 13:12:40,361: INFO/MainProcess] mingle: sync with 1 nodes
+[2026-12-03 13:12:40,361: INFO/MainProcess] mingle: sync complete
+[2026-12-03 13:12:40,383: INFO/MainProcess] perf@a3e57724b49b ready.
+[2026-12-03 13:13:50,403: INFO/MainProcess] missed heartbeat from pw@104c69ceaba6
+
+worker: Warm shutdown (MainProcess)
+ 
+ -------------- perf@a3e57724b49b v5.7.0 (collider)
+--- ***** ----- 
+-- ******* ---- Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41 2026-12-03 13:26:49
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         caption_access:0x706525eebe90
+- ** ---------- .> transport:   redis://:**@redis:6379/5
+- ** ---------- .> results:     redis://redis:6379/5
+- *** --- * --- .> concurrency: 1 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . ai.process_job
+  . ai.recover_stale
+  . mail.send_auth
+  . media.purge_expired
+
+[2026-12-03 13:26:49,190: INFO/MainProcess] Connected to redis://:**@redis:6379/5
+[2026-12-03 13:26:49,204: INFO/MainProcess] mingle: searching for neighbors
+[2026-12-03 13:26:50,240: INFO/MainProcess] mingle: all alone
+[2026-12-03 13:26:50,270: INFO/MainProcess] perf@a3e57724b49b ready.
+[2026-12-03 13:27:10,655: INFO/MainProcess] Task ai.process_job[c3137492-21ea-473c-ae6c-12504e97dc3b] received
+[2026-12-03 13:27:13,176: INFO/ForkPoolWorker-1] Loaded diarization pyannote-segmentation-3.0+3dspeaker-eres2net-base in 1.3s
+[2026-12-03 13:27:22,845: INFO/ForkPoolWorker-1] Loaded faster-whisper-small (cpu/int8) in 9.7s
+[2026-12-03 13:27:27,657: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 13:27:30,784: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 13:27:36,848: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 13:27:49,163: INFO/ForkPoolWorker-1] AI job id=a0d785a4-fb3a-4ae0-94d8-d9358e4af238 diarization: 3 turns, 2 speakers in 3.0s
+[2026-12-03 13:27:49,652: INFO/ForkPoolWorker-1] Loaded audio tagging ced-tiny-int8 in 0.5s
+[2026-12-03 13:27:49,862: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 0.7s
+[2026-12-03 13:27:49,865: INFO/ForkPoolWorker-1] AI job id=a0d785a4-fb3a-4ae0-94d8-d9358e4af238 sound detection: 0 events
+[2026-12-03 13:27:49,865: INFO/ForkPoolWorker-1] AI job id=a0d785a4-fb3a-4ae0-94d8-d9358e4af238 music detection: 0 segments
+[2026-12-03 13:27:49,964: INFO/ForkPoolWorker-1] AI job id=a0d785a4-fb3a-4ae0-94d8-d9358e4af238 timings download=0.452 extract=0.46 reserve=0.04 transcription+diarization=37.356 diarization=0.0 tagging=0.698 captions=0.006 save=0.092 total=39.104
+[2026-12-03 13:27:49,965: INFO/ForkPoolWorker-1] AI job id=a0d785a4-fb3a-4ae0-94d8-d9358e4af238 done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 13:27:50,020: INFO/ForkPoolWorker-1] Task ai.process_job[c3137492-21ea-473c-ae6c-12504e97dc3b] succeeded in 39.37912108599994s: 'needs-review'
+[2026-12-03 13:27:55,977: INFO/MainProcess] Task ai.process_job[ebaaa3c9-c480-4e73-b6e8-83086db10f4e] received
+[2026-12-03 13:28:01,471: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 13:28:01,568: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 13:28:10,311: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 13:28:27,483: INFO/ForkPoolWorker-1] AI job id=afc9d609-3a61-43c7-8326-1f07fd96fdbc diarization: 3 turns, 2 speakers in 4.1s
+[2026-12-03 13:28:28,083: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 0.6s
+[2026-12-03 13:28:28,086: INFO/ForkPoolWorker-1] AI job id=afc9d609-3a61-43c7-8326-1f07fd96fdbc sound detection: 0 events
+[2026-12-03 13:28:28,087: INFO/ForkPoolWorker-1] AI job id=afc9d609-3a61-43c7-8326-1f07fd96fdbc music detection: 0 segments
+[2026-12-03 13:28:28,528: INFO/ForkPoolWorker-1] AI job id=afc9d609-3a61-43c7-8326-1f07fd96fdbc timings download=0.032 extract=1.315 reserve=0.036 transcription+diarization=30.104 diarization=0.0 tagging=0.594 captions=0.005 save=0.435 total=32.521
+[2026-12-03 13:28:28,529: INFO/ForkPoolWorker-1] AI job id=afc9d609-3a61-43c7-8326-1f07fd96fdbc done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 13:28:28,627: INFO/ForkPoolWorker-1] Task ai.process_job[ebaaa3c9-c480-4e73-b6e8-83086db10f4e] succeeded in 32.645319211000015s: 'needs-review'
+[2026-12-03 13:28:31,222: INFO/MainProcess] Task ai.process_job[d07ec2d2-f6c8-4a0b-bd76-94fb786cf766] received
+[2026-12-03 13:28:37,016: INFO/ForkPoolWorker-1] Processing audio with duration 00:30.016
+[2026-12-03 13:28:37,760: INFO/ForkPoolWorker-1] VAD filter removed 00:01.488 of audio
+[2026-12-03 13:28:44,203: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.79
+[2026-12-03 13:29:15,917: INFO/ForkPoolWorker-1] AI job id=dfe8979e-2455-43e8-af93-a6b061ff6b78 diarization: 12 turns, 3 speakers in 18.7s
+[2026-12-03 13:29:16,730: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 57 windows in 0.8s
+[2026-12-03 13:29:16,736: INFO/ForkPoolWorker-1] AI job id=dfe8979e-2455-43e8-af93-a6b061ff6b78 sound detection: 0 events
+[2026-12-03 13:29:16,737: INFO/ForkPoolWorker-1] AI job id=dfe8979e-2455-43e8-af93-a6b061ff6b78 music detection: 0 segments
+[2026-12-03 13:29:16,821: INFO/ForkPoolWorker-1] AI job id=dfe8979e-2455-43e8-af93-a6b061ff6b78 timings download=0.03 extract=0.518 reserve=0.053 transcription+diarization=44.082 diarization=0.0 tagging=0.81 captions=0.007 save=0.076 total=45.576
+[2026-12-03 13:29:16,821: INFO/ForkPoolWorker-1] AI job id=dfe8979e-2455-43e8-af93-a6b061ff6b78 done (30 s audio, 17 cues, lang=ko, faster-whisper-small)
+[2026-12-03 13:29:16,859: INFO/ForkPoolWorker-1] Task ai.process_job[d07ec2d2-f6c8-4a0b-bd76-94fb786cf766] succeeded in 45.630296402s: 'needs-review'
+[2026-12-03 13:29:17,775: INFO/MainProcess] Task ai.process_job[8c289bae-1d5f-442e-bfb5-d44902dbe432] received
+[2026-12-03 13:29:24,969: INFO/ForkPoolWorker-1] Processing audio with duration 01:00.032
+[2026-12-03 13:29:26,846: INFO/ForkPoolWorker-1] VAD filter removed 00:02.880 of audio
+[2026-12-03 13:29:33,658: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.61
+[2026-12-03 13:29:56,181: INFO/ForkPoolWorker-1] AI job id=22b819eb-06cd-42d5-b90e-2377876eb1d6 diarization: 22 turns, 4 speakers in 34.9s
+[2026-12-03 13:29:57,789: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 117 windows in 1.5s
+[2026-12-03 13:29:57,796: INFO/ForkPoolWorker-1] AI job id=22b819eb-06cd-42d5-b90e-2377876eb1d6 sound detection: 0 events
+[2026-12-03 13:29:57,797: INFO/ForkPoolWorker-1] AI job id=22b819eb-06cd-42d5-b90e-2377876eb1d6 music detection: 0 segments
+[2026-12-03 13:29:57,885: INFO/ForkPoolWorker-1] AI job id=22b819eb-06cd-42d5-b90e-2377876eb1d6 timings download=0.031 extract=0.573 reserve=0.039 transcription+diarization=37.735 diarization=0.0 tagging=1.612 captions=0.006 save=0.082 total=40.079
+[2026-12-03 13:29:57,886: INFO/ForkPoolWorker-1] AI job id=22b819eb-06cd-42d5-b90e-2377876eb1d6 done (60 s audio, 31 cues, lang=ko, faster-whisper-small)
+[2026-12-03 13:29:57,919: INFO/ForkPoolWorker-1] Task ai.process_job[8c289bae-1d5f-442e-bfb5-d44902dbe432] succeeded in 40.129943221000076s: 'needs-review'
+[2026-12-03 13:29:58,762: INFO/MainProcess] Task ai.process_job[baa624f9-2d48-4c1d-a629-0b4869133dfb] received
+[2026-12-03 13:30:17,437: INFO/ForkPoolWorker-1] Processing audio with duration 05:00.032
+[2026-12-03 13:30:23,537: INFO/ForkPoolWorker-1] VAD filter removed 01:00.240 of audio
+[2026-12-03 13:30:34,918: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 13:33:58,142: INFO/ForkPoolWorker-1] AI job id=cd1bbe26-58ae-442e-8396-94c901a82815 diarization: 70 turns, 7 speakers in 160.8s
+[2026-12-03 13:34:09,104: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 597 windows in 10.6s
+[2026-12-03 13:34:09,195: INFO/ForkPoolWorker-1] AI job id=cd1bbe26-58ae-442e-8396-94c901a82815 sound detection: 2 events
+[2026-12-03 13:34:09,199: INFO/ForkPoolWorker-1] AI job id=cd1bbe26-58ae-442e-8396-94c901a82815 music detection: 2 segments
+[2026-12-03 13:34:09,460: INFO/ForkPoolWorker-1] AI job id=cd1bbe26-58ae-442e-8396-94c901a82815 timings download=0.046 extract=1.322 reserve=0.177 transcription+diarization=237.868 diarization=0.0 tagging=11.045 captions=0.039 save=0.222 total=250.719
+[2026-12-03 13:34:09,460: INFO/ForkPoolWorker-1] AI job id=cd1bbe26-58ae-442e-8396-94c901a82815 done (300 s audio, 117 cues, lang=ko, faster-whisper-small)
+[2026-12-03 13:34:09,643: INFO/ForkPoolWorker-1] Task ai.process_job[baa624f9-2d48-4c1d-a629-0b4869133dfb] succeeded in 250.92295153500004s: 'needs-review'
+[2026-12-03 13:34:10,866: INFO/MainProcess] Task ai.process_job[170a1d16-8e78-47c3-b927-28c7ae3fc66f] received
+[2026-12-03 13:34:57,668: INFO/ForkPoolWorker-1] Processing audio with duration 10:00.000
+[2026-12-03 13:35:20,894: INFO/ForkPoolWorker-1] VAD filter removed 04:51.648 of audio
+[2026-12-03 13:35:41,580: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 13:44:25,417: INFO/ForkPoolWorker-1] AI job id=2326d7b8-11c9-4291-83ea-da7397f0a389 diarization: 105 turns, 7 speakers in 378.4s
+[2026-12-03 13:44:45,303: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 1197 windows in 19.2s
+[2026-12-03 13:44:45,404: INFO/ForkPoolWorker-1] AI job id=2326d7b8-11c9-4291-83ea-da7397f0a389 sound detection: 16 events
+[2026-12-03 13:44:45,412: INFO/ForkPoolWorker-1] AI job id=2326d7b8-11c9-4291-83ea-da7397f0a389 music detection: 5 segments
+[2026-12-03 13:44:45,694: INFO/ForkPoolWorker-1] AI job id=2326d7b8-11c9-4291-83ea-da7397f0a389 timings download=0.12 extract=2.269 reserve=0.088 transcription+diarization=612.324 diarization=0.0 tagging=19.99 captions=0.03 save=0.252 total=635.073
+[2026-12-03 13:44:45,697: INFO/ForkPoolWorker-1] AI job id=2326d7b8-11c9-4291-83ea-da7397f0a389 done (600 s audio, 151 cues, lang=ko, faster-whisper-small)
+[2026-12-03 13:44:45,978: INFO/ForkPoolWorker-1] Task ai.process_job[170a1d16-8e78-47c3-b927-28c7ae3fc66f] succeeded in 635.3925284700001s: 'needs-review'
+
+worker: Warm shutdown (MainProcess)
+ 
+ -------------- perf@a3e57724b49b v5.7.0 (collider)
+--- ***** ----- 
+-- ******* ---- Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41 2026-12-03 13:51:44
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         caption_access:0x787d708fe150
+- ** ---------- .> transport:   redis://:**@redis:6379/5
+- ** ---------- .> results:     redis://redis:6379/5
+- *** --- * --- .> concurrency: 1 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . ai.process_job
+  . ai.recover_stale
+  . mail.send_auth
+  . media.purge_expired
+
+[2026-12-03 13:51:45,308: INFO/MainProcess] Connected to redis://:**@redis:6379/5
+[2026-12-03 13:51:45,331: INFO/MainProcess] mingle: searching for neighbors
+[2026-12-03 13:51:46,381: INFO/MainProcess] mingle: all alone
+[2026-12-03 13:51:46,424: INFO/MainProcess] perf@a3e57724b49b ready.
+[2026-12-03 13:52:02,813: INFO/MainProcess] Task ai.process_job[ffb11c25-512d-4652-9f0a-c56a4398db4c] received
+[2026-12-03 13:52:40,935: INFO/ForkPoolWorker-1] Loaded faster-whisper-small (cpu/int8) in 30.6s
+[2026-12-03 13:52:44,297: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 13:52:44,798: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 13:52:56,233: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 13:53:06,195: INFO/ForkPoolWorker-1] Loaded diarization pyannote-segmentation-3.0+3dspeaker-eres2net-base in 2.0s
+[2026-12-03 13:53:08,378: INFO/ForkPoolWorker-1] AI job id=43e8a876-db29-462d-9b79-783d8d602907 diarization: 3 turns, 2 speakers in 4.4s
+[2026-12-03 13:53:09,524: INFO/ForkPoolWorker-1] Loaded audio tagging ced-tiny-int8 in 1.1s
+[2026-12-03 13:53:10,269: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 1.8s
+[2026-12-03 13:53:10,274: INFO/ForkPoolWorker-1] AI job id=43e8a876-db29-462d-9b79-783d8d602907 sound detection: 0 events
+[2026-12-03 13:53:10,275: INFO/ForkPoolWorker-1] AI job id=43e8a876-db29-462d-9b79-783d8d602907 music detection: 0 segments
+[2026-12-03 13:53:11,049: INFO/ForkPoolWorker-1] AI job id=43e8a876-db29-462d-9b79-783d8d602907 timings download=2.643 extract=1.198 reserve=0.072 transcription=53.324 diarization=4.787 tagging=1.897 captions=0.287 save=0.487 total=64.696
+[2026-12-03 13:53:11,050: INFO/ForkPoolWorker-1] AI job id=43e8a876-db29-462d-9b79-783d8d602907 done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 13:53:11,108: INFO/ForkPoolWorker-1] Task ai.process_job[ffb11c25-512d-4652-9f0a-c56a4398db4c] succeeded in 68.2683058319999s: 'needs-review'
+[2026-12-03 13:53:28,565: INFO/MainProcess] Task ai.process_job[b38f1e49-e5d7-4cf6-b7fb-b8e43de3595f] received
+[2026-12-03 13:53:31,045: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 13:53:31,135: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 13:53:38,215: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 13:53:46,731: INFO/ForkPoolWorker-1] AI job id=25379694-6856-45ca-bcca-d3065482c580 diarization: 3 turns, 2 speakers in 1.7s
+[2026-12-03 13:53:47,216: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 0.5s
+[2026-12-03 13:53:47,221: INFO/ForkPoolWorker-1] AI job id=25379694-6856-45ca-bcca-d3065482c580 sound detection: 0 events
+[2026-12-03 13:53:47,223: INFO/ForkPoolWorker-1] AI job id=25379694-6856-45ca-bcca-d3065482c580 music detection: 0 segments
+[2026-12-03 13:53:47,342: INFO/ForkPoolWorker-1] AI job id=25379694-6856-45ca-bcca-d3065482c580 timings download=0.041 extract=1.074 reserve=0.072 transcription=15.176 diarization=1.692 tagging=0.491 captions=0.012 save=0.105 total=18.664
+[2026-12-03 13:53:47,343: INFO/ForkPoolWorker-1] AI job id=25379694-6856-45ca-bcca-d3065482c580 done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 13:53:47,413: INFO/ForkPoolWorker-1] Task ai.process_job[b38f1e49-e5d7-4cf6-b7fb-b8e43de3595f] succeeded in 18.808767485000317s: 'needs-review'
+[2026-12-03 13:53:49,111: INFO/MainProcess] Task ai.process_job[c715d234-8d32-467b-b47d-5cfc9554c441] received
+[2026-12-03 13:53:51,018: INFO/ForkPoolWorker-1] Processing audio with duration 00:30.016
+[2026-12-03 13:53:52,746: INFO/ForkPoolWorker-1] VAD filter removed 00:01.488 of audio
+[2026-12-03 13:53:57,227: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.79
+[2026-12-03 13:54:47,721: INFO/ForkPoolWorker-1] AI job id=4516e888-e345-45e6-ab46-33afc6165970 diarization: 12 turns, 3 speakers in 14.0s
+[2026-12-03 13:54:49,081: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 57 windows in 1.3s
+[2026-12-03 13:54:49,090: INFO/ForkPoolWorker-1] AI job id=4516e888-e345-45e6-ab46-33afc6165970 sound detection: 0 events
+[2026-12-03 13:54:49,092: INFO/ForkPoolWorker-1] AI job id=4516e888-e345-45e6-ab46-33afc6165970 music detection: 0 segments
+[2026-12-03 13:54:49,220: INFO/ForkPoolWorker-1] AI job id=4516e888-e345-45e6-ab46-33afc6165970 timings download=0.021 extract=0.584 reserve=0.048 transcription=43.903 diarization=14.037 tagging=1.365 captions=0.01 save=0.118 total=60.087
+[2026-12-03 13:54:49,220: INFO/ForkPoolWorker-1] AI job id=4516e888-e345-45e6-ab46-33afc6165970 done (30 s audio, 17 cues, lang=ko, faster-whisper-small)
+[2026-12-03 13:54:49,290: INFO/ForkPoolWorker-1] Task ai.process_job[c715d234-8d32-467b-b47d-5cfc9554c441] succeeded in 60.18012935300021s: 'needs-review'
+[2026-12-03 13:54:49,930: INFO/MainProcess] Task ai.process_job[32f5b5c3-601c-4e6c-9034-a383af8086af] received
+[2026-12-03 13:54:52,193: INFO/ForkPoolWorker-1] Processing audio with duration 01:00.032
+[2026-12-03 13:54:52,694: INFO/ForkPoolWorker-1] VAD filter removed 00:02.880 of audio
+[2026-12-03 13:54:58,535: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.61
+[2026-12-03 13:55:59,982: INFO/ForkPoolWorker-1] AI job id=a09ae4c5-e73e-4193-aca0-0b8a32c55b21 diarization: 22 turns, 4 speakers in 37.6s
+[2026-12-03 13:56:02,939: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 117 windows in 2.8s
+[2026-12-03 13:56:03,028: INFO/ForkPoolWorker-1] AI job id=a09ae4c5-e73e-4193-aca0-0b8a32c55b21 sound detection: 0 events
+[2026-12-03 13:56:03,112: INFO/ForkPoolWorker-1] AI job id=a09ae4c5-e73e-4193-aca0-0b8a32c55b21 music detection: 0 segments
+[2026-12-03 13:56:03,260: INFO/ForkPoolWorker-1] AI job id=a09ae4c5-e73e-4193-aca0-0b8a32c55b21 timings download=0.242 extract=1.04 reserve=0.035 transcription=30.929 diarization=37.664 tagging=3.116 captions=0.016 save=0.131 total=73.172
+[2026-12-03 13:56:03,260: INFO/ForkPoolWorker-1] AI job id=a09ae4c5-e73e-4193-aca0-0b8a32c55b21 done (60 s audio, 31 cues, lang=ko, faster-whisper-small)
+[2026-12-03 13:56:03,388: INFO/ForkPoolWorker-1] Task ai.process_job[32f5b5c3-601c-4e6c-9034-a383af8086af] succeeded in 73.41580448499963s: 'needs-review'
+[2026-12-03 13:56:08,022: INFO/MainProcess] Task ai.process_job[b5da6231-38bc-4de4-b11d-b997239f9775] received
+[2026-12-03 13:56:12,914: INFO/ForkPoolWorker-1] Processing audio with duration 05:00.032
+[2026-12-03 13:56:15,442: INFO/ForkPoolWorker-1] VAD filter removed 01:00.240 of audio
+[2026-12-03 13:56:24,383: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 14:02:18,399: INFO/ForkPoolWorker-1] AI job id=4f80ef33-6afd-4214-8762-a8a081eb7d8e diarization: 70 turns, 7 speakers in 128.3s
+[2026-12-03 14:02:28,207: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 597 windows in 9.5s
+[2026-12-03 14:02:28,260: INFO/ForkPoolWorker-1] AI job id=4f80ef33-6afd-4214-8762-a8a081eb7d8e sound detection: 2 events
+[2026-12-03 14:02:28,266: INFO/ForkPoolWorker-1] AI job id=4f80ef33-6afd-4214-8762-a8a081eb7d8e music detection: 2 segments
+[2026-12-03 14:02:28,542: INFO/ForkPoolWorker-1] AI job id=4f80ef33-6afd-4214-8762-a8a081eb7d8e timings download=0.174 extract=1.117 reserve=0.091 transcription=240.706 diarization=128.316 tagging=9.845 captions=0.03 save=0.246 total=380.524
+[2026-12-03 14:02:28,543: INFO/ForkPoolWorker-1] AI job id=4f80ef33-6afd-4214-8762-a8a081eb7d8e done (300 s audio, 93 cues, lang=ko, faster-whisper-small)
+[2026-12-03 14:02:28,918: INFO/ForkPoolWorker-1] Task ai.process_job[b5da6231-38bc-4de4-b11d-b997239f9775] succeeded in 380.9343799510002s: 'needs-review'
+[2026-12-03 14:02:31,001: INFO/MainProcess] Task ai.process_job[70adc60e-207c-4007-be0a-b5a287b39c6e] received
+[2026-12-03 14:02:38,264: INFO/ForkPoolWorker-1] Processing audio with duration 10:00.000
+[2026-12-03 14:02:44,013: INFO/ForkPoolWorker-1] VAD filter removed 04:51.648 of audio
+[2026-12-03 14:02:56,151: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 14:11:08,358: INFO/ForkPoolWorker-1] AI job id=3403b734-c4be-4a58-b019-612a2aa1984f diarization: 105 turns, 7 speakers in 299.4s
+[2026-12-03 14:11:49,573: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 1197 windows in 37.2s
+[2026-12-03 14:11:49,854: INFO/ForkPoolWorker-1] AI job id=3403b734-c4be-4a58-b019-612a2aa1984f sound detection: 16 events
+[2026-12-03 14:11:49,936: INFO/ForkPoolWorker-1] AI job id=3403b734-c4be-4a58-b019-612a2aa1984f music detection: 5 segments
+[2026-12-03 14:11:51,178: INFO/ForkPoolWorker-1] AI job id=3403b734-c4be-4a58-b019-612a2aa1984f timings download=0.515 extract=2.666 reserve=0.074 transcription=217.367 diarization=299.5 tagging=41.909 captions=0.925 save=0.316 total=563.273
+[2026-12-03 14:11:51,179: INFO/ForkPoolWorker-1] AI job id=3403b734-c4be-4a58-b019-612a2aa1984f done (600 s audio, 143 cues, lang=ko, faster-whisper-small)
+[2026-12-03 14:11:51,454: INFO/ForkPoolWorker-1] Task ai.process_job[70adc60e-207c-4007-be0a-b5a287b39c6e] succeeded in 563.6092200759999s: 'needs-review'
+[2026-12-03 14:11:52,460: INFO/MainProcess] Task ai.process_job[ad0e4c50-ab26-4cf4-b55f-6ece5c09c42d] received
+[2026-12-03 14:12:01,195: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 14:12:01,403: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 14:12:22,290: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 14:12:47,579: INFO/ForkPoolWorker-1] AI job id=0ff0287e-dc26-4d76-9807-2416c38df581 diarization: 3 turns, 2 speakers in 6.9s
+[2026-12-03 14:12:48,260: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 0.6s
+[2026-12-03 14:12:48,270: INFO/ForkPoolWorker-1] AI job id=0ff0287e-dc26-4d76-9807-2416c38df581 sound detection: 0 events
+[2026-12-03 14:12:48,271: INFO/ForkPoolWorker-1] AI job id=0ff0287e-dc26-4d76-9807-2416c38df581 music detection: 0 segments
+[2026-12-03 14:12:48,421: INFO/ForkPoolWorker-1] AI job id=0ff0287e-dc26-4d76-9807-2416c38df581 timings download=0.095 extract=2.41 reserve=0.348 transcription=45.366 diarization=6.963 tagging=0.683 captions=0.017 save=0.133 total=56.014
+[2026-12-03 14:12:48,421: INFO/ForkPoolWorker-1] AI job id=0ff0287e-dc26-4d76-9807-2416c38df581 done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 14:12:48,652: INFO/ForkPoolWorker-1] Task ai.process_job[ad0e4c50-ab26-4cf4-b55f-6ece5c09c42d] succeeded in 56.270624749000035s: 'needs-review'
+[2026-12-03 14:12:51,527: INFO/MainProcess] Task ai.process_job[4d5bcccb-fa76-4799-a190-f2283c0ba2c9] received
+[2026-12-03 14:12:57,241: INFO/ForkPoolWorker-1] Processing audio with duration 00:30.016
+[2026-12-03 14:12:57,682: INFO/ForkPoolWorker-1] VAD filter removed 00:01.488 of audio
+[2026-12-03 14:13:08,689: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.79
+[2026-12-03 14:14:34,821: INFO/ForkPoolWorker-1] AI job id=db061f4e-cf57-40f7-ae06-f012f52bd3ff diarization: 12 turns, 3 speakers in 23.9s
+[2026-12-03 14:14:36,742: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 57 windows in 1.8s
+[2026-12-03 14:14:36,764: INFO/ForkPoolWorker-1] AI job id=db061f4e-cf57-40f7-ae06-f012f52bd3ff sound detection: 0 events
+[2026-12-03 14:14:36,768: INFO/ForkPoolWorker-1] AI job id=db061f4e-cf57-40f7-ae06-f012f52bd3ff music detection: 0 segments
+[2026-12-03 14:14:38,506: INFO/ForkPoolWorker-1] AI job id=db061f4e-cf57-40f7-ae06-f012f52bd3ff timings download=0.075 extract=1.839 reserve=0.117 transcription=77.352 diarization=23.927 tagging=1.933 captions=0.053 save=1.681 total=106.977
+[2026-12-03 14:14:38,513: INFO/ForkPoolWorker-1] AI job id=db061f4e-cf57-40f7-ae06-f012f52bd3ff done (30 s audio, 17 cues, lang=ko, faster-whisper-small)
+[2026-12-03 14:14:38,862: INFO/ForkPoolWorker-1] Task ai.process_job[4d5bcccb-fa76-4799-a190-f2283c0ba2c9] succeeded in 107.37114820899978s: 'needs-review'
+[2026-12-03 14:14:40,111: INFO/MainProcess] Task ai.process_job[98df7b60-cfb1-4e09-8ff4-a21098f8a56d] received
+[2026-12-03 14:14:43,871: INFO/ForkPoolWorker-1] Processing audio with duration 01:00.032
+[2026-12-03 14:14:46,281: INFO/ForkPoolWorker-1] VAD filter removed 00:02.880 of audio
+[2026-12-03 14:14:56,454: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.61
+[2026-12-03 14:16:10,480: INFO/ForkPoolWorker-1] AI job id=4897498a-8f27-40c6-b0b2-01ac3d3181c6 diarization: 22 turns, 4 speakers in 40.8s
+[2026-12-03 14:16:12,836: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 117 windows in 2.3s
+[2026-12-03 14:16:12,849: INFO/ForkPoolWorker-1] AI job id=4897498a-8f27-40c6-b0b2-01ac3d3181c6 sound detection: 0 events
+[2026-12-03 14:16:12,851: INFO/ForkPoolWorker-1] AI job id=4897498a-8f27-40c6-b0b2-01ac3d3181c6 music detection: 0 segments
+[2026-12-03 14:16:13,025: INFO/ForkPoolWorker-1] AI job id=4897498a-8f27-40c6-b0b2-01ac3d3181c6 timings download=0.154 extract=1.411 reserve=0.077 transcription=47.913 diarization=40.87 tagging=2.359 captions=0.018 save=0.156 total=92.958
+[2026-12-03 14:16:13,026: INFO/ForkPoolWorker-1] AI job id=4897498a-8f27-40c6-b0b2-01ac3d3181c6 done (60 s audio, 31 cues, lang=ko, faster-whisper-small)
+[2026-12-03 14:16:13,132: INFO/ForkPoolWorker-1] Task ai.process_job[98df7b60-cfb1-4e09-8ff4-a21098f8a56d] succeeded in 93.11690763000024s: 'needs-review'
+[2026-12-03 14:16:14,165: INFO/MainProcess] Task ai.process_job[4b2896d7-8d87-4d74-bf20-802113a42306] received
+[2026-12-03 14:16:18,742: INFO/ForkPoolWorker-1] Processing audio with duration 05:00.032
+[2026-12-03 14:16:24,438: INFO/ForkPoolWorker-1] VAD filter removed 01:00.240 of audio
+[2026-12-03 14:16:43,073: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 14:23:47,125: INFO/ForkPoolWorker-1] AI job id=d549c5ca-ceec-41f4-aeed-e6d7d414d180 diarization: 70 turns, 7 speakers in 144.4s
+[2026-12-03 14:23:56,494: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 597 windows in 9.0s
+[2026-12-03 14:23:56,540: INFO/ForkPoolWorker-1] AI job id=d549c5ca-ceec-41f4-aeed-e6d7d414d180 sound detection: 2 events
+[2026-12-03 14:23:56,543: INFO/ForkPoolWorker-1] AI job id=d549c5ca-ceec-41f4-aeed-e6d7d414d180 music detection: 2 segments
+[2026-12-03 14:23:56,830: INFO/ForkPoolWorker-1] AI job id=d549c5ca-ceec-41f4-aeed-e6d7d414d180 timings download=0.143 extract=1.455 reserve=0.082 transcription=307.497 diarization=144.433 tagging=9.398 captions=0.03 save=0.256 total=463.294
+[2026-12-03 14:23:56,831: INFO/ForkPoolWorker-1] AI job id=d549c5ca-ceec-41f4-aeed-e6d7d414d180 done (300 s audio, 135 cues, lang=ko, faster-whisper-small)
+[2026-12-03 14:23:56,942: INFO/ForkPoolWorker-1] Task ai.process_job[4b2896d7-8d87-4d74-bf20-802113a42306] succeeded in 463.43914730100005s: 'needs-review'
+
+worker: Warm shutdown (MainProcess)
+ 
+ -------------- perf@a3e57724b49b v5.7.0 (collider)
+--- ***** ----- 
+-- ******* ---- Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41 2026-12-03 14:52:14
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         caption_access:0x78bba51c3e90
+- ** ---------- .> transport:   redis://:**@redis:6379/5
+- ** ---------- .> results:     redis://redis:6379/5
+- *** --- * --- .> concurrency: 1 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . ai.process_job
+  . ai.recover_stale
+  . mail.send_auth
+  . media.purge_expired
+
+[2026-12-03 14:52:15,023: INFO/MainProcess] Connected to redis://:**@redis:6379/5
+[2026-12-03 14:52:15,049: INFO/MainProcess] mingle: searching for neighbors
+[2026-12-03 14:52:16,104: INFO/MainProcess] mingle: all alone
+[2026-12-03 14:52:16,136: INFO/MainProcess] perf@a3e57724b49b ready.
+[2026-12-03 14:52:30,340: INFO/MainProcess] Task ai.process_job[6caec550-f9a1-41d8-b2db-b9e1dc9fd8dd] received
+[2026-12-03 14:53:09,563: INFO/ForkPoolWorker-1] Loaded faster-whisper-small (cpu/int8) in 33.0s
+[2026-12-03 14:53:14,963: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 14:53:16,473: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 14:53:19,817: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 14:53:27,055: INFO/ForkPoolWorker-1] Loaded diarization pyannote-segmentation-3.0+3dspeaker-eres2net-base in 2.1s
+[2026-12-03 14:53:28,523: INFO/ForkPoolWorker-1] AI job id=07070a63-9982-4c90-af85-a446ceee96c5 diarization: 3 turns, 2 speakers in 3.6s
+[2026-12-03 14:53:28,746: INFO/ForkPoolWorker-1] Loaded audio tagging ced-tiny-int8 in 0.2s
+[2026-12-03 14:53:29,069: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 0.5s
+[2026-12-03 14:53:29,072: INFO/ForkPoolWorker-1] AI job id=07070a63-9982-4c90-af85-a446ceee96c5 sound detection: 0 events
+[2026-12-03 14:53:29,072: INFO/ForkPoolWorker-1] AI job id=07070a63-9982-4c90-af85-a446ceee96c5 music detection: 0 segments
+[2026-12-03 14:53:29,192: INFO/ForkPoolWorker-1] AI job id=07070a63-9982-4c90-af85-a446ceee96c5 timings download=3.829 extract=1.718 reserve=0.059 transcription=48.275 diarization=3.699 tagging=0.549 captions=0.019 save=0.1 total=58.249
+[2026-12-03 14:53:29,193: INFO/ForkPoolWorker-1] AI job id=07070a63-9982-4c90-af85-a446ceee96c5 done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 14:53:29,234: INFO/ForkPoolWorker-1] Task ai.process_job[6caec550-f9a1-41d8-b2db-b9e1dc9fd8dd] succeeded in 58.899578405000284s: 'needs-review'
+[2026-12-03 14:53:37,280: INFO/MainProcess] Task ai.process_job[ef364f6e-d700-45a5-9963-8ad9749d3ad4] received
+[2026-12-03 14:53:38,680: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 14:53:38,735: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 14:53:42,763: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 14:53:49,457: INFO/ForkPoolWorker-1] AI job id=fb49f688-a276-4e55-bf49-f876b69e0788 diarization: 3 turns, 2 speakers in 2.4s
+[2026-12-03 14:53:50,531: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 1.0s
+[2026-12-03 14:53:50,536: INFO/ForkPoolWorker-1] AI job id=fb49f688-a276-4e55-bf49-f876b69e0788 sound detection: 0 events
+[2026-12-03 14:53:50,537: INFO/ForkPoolWorker-1] AI job id=fb49f688-a276-4e55-bf49-f876b69e0788 music detection: 0 segments
+[2026-12-03 14:53:50,636: INFO/ForkPoolWorker-1] AI job id=fb49f688-a276-4e55-bf49-f876b69e0788 timings download=0.021 extract=0.647 reserve=0.041 transcription=9.054 diarization=2.39 tagging=1.068 captions=0.005 save=0.094 total=13.319
+[2026-12-03 14:53:50,637: INFO/ForkPoolWorker-1] AI job id=fb49f688-a276-4e55-bf49-f876b69e0788 done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 14:53:50,681: INFO/ForkPoolWorker-1] Task ai.process_job[ef364f6e-d700-45a5-9963-8ad9749d3ad4] succeeded in 13.386651937000352s: 'needs-review'
+[2026-12-03 14:53:51,305: INFO/MainProcess] Task ai.process_job[c626817c-7e8d-4dab-8a1c-2e95c965c4aa] received
+[2026-12-03 14:53:54,436: INFO/ForkPoolWorker-1] Processing audio with duration 01:00.032
+[2026-12-03 14:53:55,076: INFO/ForkPoolWorker-1] VAD filter removed 00:02.880 of audio
+[2026-12-03 14:54:00,226: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.61
+[2026-12-03 14:54:48,525: INFO/ForkPoolWorker-1] AI job id=5506b016-92dc-49b5-a2d2-e70ac3352a2e diarization: 22 turns, 4 speakers in 30.8s
+[2026-12-03 14:54:49,967: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 117 windows in 1.4s
+[2026-12-03 14:54:49,978: INFO/ForkPoolWorker-1] AI job id=5506b016-92dc-49b5-a2d2-e70ac3352a2e sound detection: 0 events
+[2026-12-03 14:54:49,980: INFO/ForkPoolWorker-1] AI job id=5506b016-92dc-49b5-a2d2-e70ac3352a2e music detection: 0 segments
+[2026-12-03 14:54:50,068: INFO/ForkPoolWorker-1] AI job id=5506b016-92dc-49b5-a2d2-e70ac3352a2e timings download=0.092 extract=1.199 reserve=0.038 transcription=24.901 diarization=30.955 tagging=1.449 captions=0.006 save=0.082 total=58.722
+[2026-12-03 14:54:50,069: INFO/ForkPoolWorker-1] AI job id=5506b016-92dc-49b5-a2d2-e70ac3352a2e done (60 s audio, 31 cues, lang=ko, faster-whisper-small)
+[2026-12-03 14:54:50,112: INFO/ForkPoolWorker-1] Task ai.process_job[c626817c-7e8d-4dab-8a1c-2e95c965c4aa] succeeded in 58.7943102750005s: 'needs-review'
+[2026-12-03 14:54:51,110: INFO/MainProcess] Task ai.process_job[1397f426-fa10-42fd-9cd8-729df4fbe6d5] received
+[2026-12-03 14:54:57,646: INFO/ForkPoolWorker-1] Processing audio with duration 10:00.000
+[2026-12-03 14:55:01,930: INFO/ForkPoolWorker-1] VAD filter removed 04:51.648 of audio
+[2026-12-03 14:55:26,426: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 15:01:47,400: INFO/ForkPoolWorker-1] AI job id=de7015af-bfdb-4ed3-98ad-bb346ebeecfb diarization: 105 turns, 7 speakers in 195.4s
+[2026-12-03 15:02:05,693: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 1197 windows in 16.5s
+[2026-12-03 15:02:05,861: INFO/ForkPoolWorker-1] AI job id=de7015af-bfdb-4ed3-98ad-bb346ebeecfb sound detection: 16 events
+[2026-12-03 15:02:05,871: INFO/ForkPoolWorker-1] AI job id=de7015af-bfdb-4ed3-98ad-bb346ebeecfb music detection: 5 segments
+[2026-12-03 15:02:06,082: INFO/ForkPoolWorker-1] AI job id=de7015af-bfdb-4ed3-98ad-bb346ebeecfb timings download=0.151 extract=1.813 reserve=0.058 transcription=218.869 diarization=195.649 tagging=18.452 captions=0.028 save=0.182 total=435.203
+[2026-12-03 15:02:06,083: INFO/ForkPoolWorker-1] AI job id=de7015af-bfdb-4ed3-98ad-bb346ebeecfb done (600 s audio, 143 cues, lang=ko, faster-whisper-small)
+[2026-12-03 15:02:06,189: INFO/ForkPoolWorker-1] Task ai.process_job[1397f426-fa10-42fd-9cd8-729df4fbe6d5] succeeded in 435.3516487830002s: 'needs-review'
+[2026-12-03 15:02:06,939: INFO/MainProcess] Task ai.process_job[add286f4-01df-4ddd-adc2-95c30e90a7f7] received
+[2026-12-03 15:02:12,370: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 15:02:12,483: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 15:02:20,834: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 15:02:29,345: INFO/ForkPoolWorker-1] AI job id=7b65d0a5-f3d9-46da-a65e-6b3804034a26 diarization: 3 turns, 2 speakers in 2.6s
+[2026-12-03 15:02:29,739: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 0.4s
+[2026-12-03 15:02:29,742: INFO/ForkPoolWorker-1] AI job id=7b65d0a5-f3d9-46da-a65e-6b3804034a26 sound detection: 0 events
+[2026-12-03 15:02:29,743: INFO/ForkPoolWorker-1] AI job id=7b65d0a5-f3d9-46da-a65e-6b3804034a26 music detection: 0 segments
+[2026-12-03 15:02:29,895: INFO/ForkPoolWorker-1] AI job id=7b65d0a5-f3d9-46da-a65e-6b3804034a26 timings download=0.076 extract=2.271 reserve=0.072 transcription=17.272 diarization=2.663 tagging=0.397 captions=0.004 save=0.148 total=22.903
+[2026-12-03 15:02:29,896: INFO/ForkPoolWorker-1] AI job id=7b65d0a5-f3d9-46da-a65e-6b3804034a26 done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 15:02:29,956: INFO/ForkPoolWorker-1] Task ai.process_job[add286f4-01df-4ddd-adc2-95c30e90a7f7] succeeded in 22.99868608900033s: 'needs-review'
+[2026-12-03 15:02:31,020: INFO/MainProcess] Task ai.process_job[e5b78fd8-0880-4bdb-a382-7f254c1b2cc3] received
+[2026-12-03 15:02:32,901: INFO/ForkPoolWorker-1] Processing audio with duration 01:00.032
+[2026-12-03 15:02:33,076: INFO/ForkPoolWorker-1] VAD filter removed 00:02.880 of audio
+[2026-12-03 15:02:36,703: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.61
+[2026-12-03 15:03:49,022: INFO/ForkPoolWorker-1] AI job id=47a98ce1-e009-4bc4-a857-fab1b1b09f34 diarization: 22 turns, 4 speakers in 47.9s
+[2026-12-03 15:03:51,192: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 117 windows in 1.9s
+[2026-12-03 15:03:51,206: INFO/ForkPoolWorker-1] AI job id=47a98ce1-e009-4bc4-a857-fab1b1b09f34 sound detection: 0 events
+[2026-12-03 15:03:51,207: INFO/ForkPoolWorker-1] AI job id=47a98ce1-e009-4bc4-a857-fab1b1b09f34 music detection: 0 segments
+[2026-12-03 15:03:51,340: INFO/ForkPoolWorker-1] AI job id=47a98ce1-e009-4bc4-a857-fab1b1b09f34 timings download=0.024 extract=0.744 reserve=0.044 transcription=29.125 diarization=48.125 tagging=2.171 captions=0.012 save=0.12 total=80.364
+[2026-12-03 15:03:51,341: INFO/ForkPoolWorker-1] AI job id=47a98ce1-e009-4bc4-a857-fab1b1b09f34 done (60 s audio, 31 cues, lang=ko, faster-whisper-small)
+[2026-12-03 15:03:51,431: INFO/ForkPoolWorker-1] Task ai.process_job[e5b78fd8-0880-4bdb-a382-7f254c1b2cc3] succeeded in 80.47573891999946s: 'needs-review'
+[2026-12-03 15:03:52,523: INFO/MainProcess] Task ai.process_job[3d393a35-e3a3-4ecd-849a-fa18bfb0b4f6] received
+[2026-12-03 15:03:55,902: INFO/ForkPoolWorker-1] Processing audio with duration 10:00.000
+[2026-12-03 15:04:00,182: INFO/ForkPoolWorker-1] VAD filter removed 04:51.648 of audio
+[2026-12-03 15:04:10,689: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 15:09:59,037: INFO/ForkPoolWorker-1] AI job id=8c417146-8eae-44ee-a1f9-6466e90cfe8e diarization: 105 turns, 7 speakers in 177.3s
+[2026-12-03 15:10:16,601: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 1197 windows in 17.1s
+[2026-12-03 15:10:16,668: INFO/ForkPoolWorker-1] AI job id=8c417146-8eae-44ee-a1f9-6466e90cfe8e sound detection: 16 events
+[2026-12-03 15:10:16,674: INFO/ForkPoolWorker-1] AI job id=8c417146-8eae-44ee-a1f9-6466e90cfe8e music detection: 5 segments
+[2026-12-03 15:10:16,922: INFO/ForkPoolWorker-1] AI job id=8c417146-8eae-44ee-a1f9-6466e90cfe8e timings download=0.132 extract=1.225 reserve=0.064 transcription=187.666 diarization=177.559 tagging=17.618 captions=0.03 save=0.217 total=384.512
+[2026-12-03 15:10:16,923: INFO/ForkPoolWorker-1] AI job id=8c417146-8eae-44ee-a1f9-6466e90cfe8e done (600 s audio, 145 cues, lang=ko, faster-whisper-small)
+[2026-12-03 15:10:17,112: INFO/ForkPoolWorker-1] Task ai.process_job[3d393a35-e3a3-4ecd-849a-fa18bfb0b4f6] succeeded in 384.7315292559997s: 'needs-review'
+[2026-12-03 15:10:18,066: INFO/MainProcess] Task ai.process_job[1c69d9b6-a4f7-4940-b4af-f303d5133ecf] received
+[2026-12-03 15:10:21,249: INFO/ForkPoolWorker-1] Processing audio with duration 00:10.048
+[2026-12-03 15:10:21,325: INFO/ForkPoolWorker-1] VAD filter removed 00:00.784 of audio
+[2026-12-03 15:10:30,431: INFO/ForkPoolWorker-1] Detected language 'en' with probability 0.99
+[2026-12-03 15:10:39,919: INFO/ForkPoolWorker-1] AI job id=ad669951-f527-416a-a5d7-5503c495b299 diarization: 3 turns, 2 speakers in 2.5s
+[2026-12-03 15:10:40,334: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 17 windows in 0.4s
+[2026-12-03 15:10:40,337: INFO/ForkPoolWorker-1] AI job id=ad669951-f527-416a-a5d7-5503c495b299 sound detection: 0 events
+[2026-12-03 15:10:40,338: INFO/ForkPoolWorker-1] AI job id=ad669951-f527-416a-a5d7-5503c495b299 music detection: 0 segments
+[2026-12-03 15:10:40,409: INFO/ForkPoolWorker-1] AI job id=ad669951-f527-416a-a5d7-5503c495b299 timings download=0.101 extract=0.926 reserve=0.068 transcription=18.173 diarization=2.531 tagging=0.418 captions=0.005 save=0.066 total=22.287
+[2026-12-03 15:10:40,411: INFO/ForkPoolWorker-1] AI job id=ad669951-f527-416a-a5d7-5503c495b299 done (10 s audio, 3 cues, lang=en, faster-whisper-small)
+[2026-12-03 15:10:40,448: INFO/ForkPoolWorker-1] Task ai.process_job[1c69d9b6-a4f7-4940-b4af-f303d5133ecf] succeeded in 22.362093152999478s: 'needs-review'
+[2026-12-03 15:10:41,235: INFO/MainProcess] Task ai.process_job[6c633d66-4628-4eda-bb8d-8eb363f69093] received
+[2026-12-03 15:10:42,807: INFO/ForkPoolWorker-1] Processing audio with duration 01:00.032
+[2026-12-03 15:10:43,041: INFO/ForkPoolWorker-1] VAD filter removed 00:02.880 of audio
+[2026-12-03 15:10:49,581: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.61
+[2026-12-03 15:11:58,951: INFO/ForkPoolWorker-1] AI job id=56964c5f-6a81-411e-8e00-7003ad1060d4 diarization: 22 turns, 4 speakers in 29.1s
+[2026-12-03 15:12:00,869: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 117 windows in 1.8s
+[2026-12-03 15:12:00,888: INFO/ForkPoolWorker-1] AI job id=56964c5f-6a81-411e-8e00-7003ad1060d4 sound detection: 0 events
+[2026-12-03 15:12:00,890: INFO/ForkPoolWorker-1] AI job id=56964c5f-6a81-411e-8e00-7003ad1060d4 music detection: 0 segments
+[2026-12-03 15:12:01,026: INFO/ForkPoolWorker-1] AI job id=56964c5f-6a81-411e-8e00-7003ad1060d4 timings download=0.048 extract=0.574 reserve=0.034 transcription=47.62 diarization=29.514 tagging=1.932 captions=0.015 save=0.118 total=79.854
+[2026-12-03 15:12:01,027: INFO/ForkPoolWorker-1] AI job id=56964c5f-6a81-411e-8e00-7003ad1060d4 done (60 s audio, 31 cues, lang=ko, faster-whisper-small)
+[2026-12-03 15:12:01,160: INFO/ForkPoolWorker-1] Task ai.process_job[6c633d66-4628-4eda-bb8d-8eb363f69093] succeeded in 80.01298643299924s: 'needs-review'
+[2026-12-03 15:12:02,431: INFO/MainProcess] Task ai.process_job[cc2ed360-31e1-41ca-8b96-cf5413f69466] received
+[2026-12-03 15:12:05,594: INFO/ForkPoolWorker-1] Processing audio with duration 10:00.000
+[2026-12-03 15:12:10,475: INFO/ForkPoolWorker-1] VAD filter removed 04:51.648 of audio
+[2026-12-03 15:12:19,239: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.66
+[2026-12-03 15:17:37,698: INFO/ForkPoolWorker-1] AI job id=ce09a2cd-64e0-4907-af94-d5a7fbfa9c58 diarization: 105 turns, 7 speakers in 177.5s
+[2026-12-03 15:17:55,091: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 1197 windows in 16.8s
+[2026-12-03 15:17:55,194: INFO/ForkPoolWorker-1] AI job id=ce09a2cd-64e0-4907-af94-d5a7fbfa9c58 sound detection: 16 events
+[2026-12-03 15:17:55,199: INFO/ForkPoolWorker-1] AI job id=ce09a2cd-64e0-4907-af94-d5a7fbfa9c58 music detection: 5 segments
+[2026-12-03 15:17:55,388: INFO/ForkPoolWorker-1] AI job id=ce09a2cd-64e0-4907-af94-d5a7fbfa9c58 timings download=0.161 extract=1.331 reserve=0.044 transcription=156.031 diarization=177.72 tagging=17.491 captions=0.021 save=0.167 total=352.966
+[2026-12-03 15:17:55,388: INFO/ForkPoolWorker-1] AI job id=ce09a2cd-64e0-4907-af94-d5a7fbfa9c58 done (600 s audio, 140 cues, lang=ko, faster-whisper-small)
+[2026-12-03 15:17:55,480: INFO/ForkPoolWorker-1] Task ai.process_job[cc2ed360-31e1-41ca-8b96-cf5413f69466] succeeded in 353.08658845600075s: 'needs-review'
+[2026-12-03 15:20:03,675: INFO/MainProcess] Task ai.process_job[a81e7012-ba54-46a3-8879-95023bf9463e] received
+[2026-12-03 15:20:19,031: INFO/ForkPoolWorker-1] Processing audio with duration 30:00.000
+[2026-12-03 15:20:55,057: INFO/ForkPoolWorker-1] VAD filter removed 16:35.680 of audio
+[2026-12-03 15:21:37,922: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.62
+[2026-12-03 15:35:36,108: INFO/ForkPoolWorker-1] AI job id=038c2b4c-4362-436d-b5ef-3bfe0ec48d73 diarization: 281 turns, 8 speakers in 465.8s
+[2026-12-03 15:36:24,255: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 3597 windows in 45.7s
+[2026-12-03 15:36:24,539: INFO/ForkPoolWorker-1] AI job id=038c2b4c-4362-436d-b5ef-3bfe0ec48d73 sound detection: 92 events
+[2026-12-03 15:36:24,556: INFO/ForkPoolWorker-1] AI job id=038c2b4c-4362-436d-b5ef-3bfe0ec48d73 music detection: 15 segments
+[2026-12-03 15:36:24,807: INFO/ForkPoolWorker-1] AI job id=038c2b4c-4362-436d-b5ef-3bfe0ec48d73 timings download=0.384 extract=3.081 reserve=0.12 transcription=463.208 diarization=466.101 tagging=48.44 captions=0.037 save=0.213 total=981.586
+[2026-12-03 15:36:24,808: INFO/ForkPoolWorker-1] AI job id=038c2b4c-4362-436d-b5ef-3bfe0ec48d73 done (1800 s audio, 327 cues, lang=ko, faster-whisper-small)
+[2026-12-03 15:36:24,984: INFO/ForkPoolWorker-1] Task ai.process_job[a81e7012-ba54-46a3-8879-95023bf9463e] succeeded in 981.8850697549997s: 'needs-review'
+[2026-12-03 15:37:53,392: INFO/MainProcess] Task ai.process_job[7a87c2d7-34dd-4559-b3ba-bf0fab28ab8b] received
+[2026-12-03 15:38:08,458: INFO/ForkPoolWorker-1] Processing audio with duration 01:00:00.000
+[2026-12-03 15:38:31,294: INFO/ForkPoolWorker-1] VAD filter removed 32:06.368 of audio
+[2026-12-03 15:39:28,492: INFO/ForkPoolWorker-1] Detected language 'ko' with probability 0.59
+[2026-12-03 16:04:48,142: INFO/ForkPoolWorker-1] AI job id=26b8657b-4755-4174-bc1c-304bfb2a1ae9 diarization: 573 turns, 7 speakers in 916.9s
+[2026-12-03 16:06:29,532: INFO/ForkPoolWorker-1] Audio tagging ced-tiny-int8: 7197 windows in 96.8s
+[2026-12-03 16:06:29,975: INFO/ForkPoolWorker-1] AI job id=26b8657b-4755-4174-bc1c-304bfb2a1ae9 sound detection: 192 events
+[2026-12-03 16:06:29,992: INFO/ForkPoolWorker-1] AI job id=26b8657b-4755-4174-bc1c-304bfb2a1ae9 music detection: 31 segments
+[2026-12-03 16:06:30,320: INFO/ForkPoolWorker-1] AI job id=26b8657b-4755-4174-bc1c-304bfb2a1ae9 timings download=0.834 extract=3.843 reserve=0.107 transcription=692.773 diarization=917.36 tagging=101.84 captions=0.049 save=0.279 total=1717.085
+[2026-12-03 16:06:30,321: INFO/ForkPoolWorker-1] AI job id=26b8657b-4755-4174-bc1c-304bfb2a1ae9 done (3600 s audio, 575 cues, lang=ko, faster-whisper-small)
+[2026-12-03 16:06:30,550: INFO/ForkPoolWorker-1] Task ai.process_job[7a87c2d7-34dd-4559-b3ba-bf0fab28ab8b] succeeded in 1717.4333677039995s: 'needs-review'

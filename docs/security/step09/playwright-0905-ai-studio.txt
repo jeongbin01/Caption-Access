@@ -1,0 +1,13 @@
+# ai-studio 스펙 단독(A→B→C) 2026-12-06T03:01:36Z, workers=1, 재시도 없음
+failed: GET /settings/captions net::ERR_ABORTED
+failed: GET /account net::ERR_ABORTED
+failed: GET /pricing net::ERR_ABORTED
+failed: GET /library net::ERR_ABORTED
+failed: GET /watch net::ERR_ABORTED
+failed: GET /studio net::ERR_ABORTED
+failed: GET /jobs net::ERR_ABORTED
+failed: GET /api/v1/ai/status net::ERR_ABORTED
+failed: GET /api/v1/ai/jobs net::ERR_ABORTED
+
+{"deleted": 5}
+  3 passed (2.1m)

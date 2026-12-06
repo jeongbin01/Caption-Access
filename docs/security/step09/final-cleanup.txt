@@ -1,0 +1,66 @@
+# 최종 정리 2026-12-05T17:08:07Z
+## 테스트 DB 테스트 계정 정리(e2e-ai-pw-*)
+{"deleted": 0}
+테스트 DB 남은 e2e-ai-* 계정: 44
+테스트 DB 활성 AI 작업: 0
+STEP 07 테스트 계정 삭제(테스트 DB): 44
+남은 e2e-ai-* : 0 / 전체 사용자: 1
+## ca-pw 정지(삭제 안 함)
+ca-pw
+ca-pw Exited (0) Less than a second ago
+## 개발 DB 읽기 전용 확인
+SET
+users | 2 | 0 | 2026-11-30 12:55:26.987769+00
+projects | 2 |  | 2026-12-02 12:34:55.7943+00
+media | 0 |  | 
+ai_jobs | 0 |  | 
+caption_cues | 0 |  | 
+auth_sessions created since 2026-12-05 11:00 UTC | 3 |  | 2026-12-05 11:54:20.84608+00
+caption_access|2|2|0|0|0
+## 개발 서버·API 2026-12-05T17:09:01Z
+http://localhost:3000/ -> 200 0.282235s
+http://localhost:3000/login -> 200 0.602794s
+http://localhost:3000/dashboard -> 200 0.531845s
+http://localhost:3000/studio -> 200 0.310214s/n보안 헤더(/):
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=63072000
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+http://127.0.0.1:8000/api/v1/health -> 200
+http://127.0.0.1:8000/api/v1/health/ready -> 200
+프로젝트 목록 API(로그인 없이): 401 (401 = 인증 필요로 정상 응답)
+## 브라우저 Console (Chromium, 로그인 없이) 2026-12-05T17:09:14Z
+/: Console 오류·실패 요청 없음
+/login: Console 오류·실패 요청 없음
+/dashboard: 
+  [http 401] http://localhost:8000/api/v1/auth/session
+  [error] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  [http 401] http://localhost:8000/api/v1/auth/refresh
+/library: 
+  [http 401] http://localhost:8000/api/v1/auth/session
+  [error] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  [http 401] http://localhost:8000/api/v1/auth/refresh
+/studio: 
+  [http 401] http://localhost:8000/api/v1/auth/session
+  [error] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  [http 401] http://localhost:8000/api/v1/auth/refresh
+/pricing: Console 오류·실패 요청 없음
+## 자원 2026-12-05T17:09:33Z
+caption-access-api-1 143.4MiB / 3.726GiB 4.36%
+caption-access-beat-1 114.2MiB / 3.726GiB 0.00%
+caption-access-worker-1 687.1MiB / 2.5GiB 0.10%
+caption-access-mailpit-1 24.77MiB / 3.726GiB 0.00%
+caption-access-postgres-1 58.65MiB / 3.726GiB 2.11%
+caption-access-redis-1 15.12MiB / 3.726GiB 0.79%
+api Up 18 minutes
+beat Up 18 minutes
+mailpit Up 18 minutes (healthy)
+postgres Up 19 minutes (healthy)
+redis Up 19 minutes (healthy)
+worker Up 18 minutes
+1 node online.
+beat 전송 횟수(30분): 5
+Windows 여유 RAM 1.22GB / 7.80GB
+C: 여유 21.3GB (세션 시작 때 26.9GB. 5.6GB 감소 원인은 따로 추적하지 않음. 참고 수치: .next 1.1GB, 페이지 파일 할당 12.7GB, Docker 디스크 13.7GB)
+caption-access_app-data caption-access_model-cache caption-access_postgres-data caption-access_redis-data 

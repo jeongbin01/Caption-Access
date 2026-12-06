@@ -1,0 +1,21 @@
+# 프론트엔드 재검사 2026-12-05T18:49:11Z
+## tsc
+exit=0
+## eslint (전체)
+C:\Caption-Access\e2e\.auth\ipv6.config.ts
+  7:1  warning  Assign object to a variable before exporting as module default  import/no-anonymous-default-export
+
+✖ 1 problem (0 errors, 1 warning)
+
+exit=0
+## vitest
+ Test Files  15 passed (15)
+      Tests  199 passed (199)
+## Next.js 운영 빌드 (.next-e2e, NEXT_PUBLIC_API_URL=http://localhost:8002)
+✓ Compiled successfully in 27.9s
+  Generating static pages using 7 workers (0/22) ...
+  Generating static pages using 7 workers (5/22) 
+  Generating static pages using 7 workers (10/22) 
+  Generating static pages using 7 workers (16/22) 
+✓ Generating static pages using 7 workers (22/22) in 12.3s
+exit=0

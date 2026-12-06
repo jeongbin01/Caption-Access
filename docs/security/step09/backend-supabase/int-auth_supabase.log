@@ -1,0 +1,8 @@
+# int-auth_supabase 시작 2026-12-05T19:06:54Z timeout=1500s args=tests/db/test_auth_supabase.py
+...............                                                          [100%]
+============================= slowest 5 durations ==============================
+5.48s call     tests/db/test_auth_supabase.py::test_signup_verification_through_supabase
+3.90s setup    tests/db/test_auth_supabase.py::test_signup_verification_through_supabase
+2.43s call     tests/db/test_auth_supabase.py::test_another_users_link_cannot_verify_this_account
+2.06s call     tests/db/test_auth_supabase.py::test_expired_links_are_refused
+1.76s call     tests/db/test_auth_supabase.py::test_password_reset_through_supabase_revokes_sessions_and_keeps_data

@@ -1,0 +1,43 @@
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local, .env
+✓ Running next.config.mjs took 81ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.4s
+  Skipping validation of types
+  Finished TypeScript config validation in 52ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/22) ...
+  Generating static pages using 7 workers (5/22) 
+  Generating static pages using 7 workers (10/22) 
+  Generating static pages using 7 workers (16/22) 
+✓ Generating static pages using 7 workers (22/22) in 6.2s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /account
+├ ○ /auth/verify-email
+├ ƒ /dashboard
+├ ƒ /jobs
+├ ƒ /library
+├ ƒ /login
+├ ○ /pricing
+├ ƒ /reset-password
+├ ○ /reset-password/update
+├ ƒ /settings/appearance
+├ ƒ /settings/captions
+├ ○ /signup
+├ ƒ /studio
+├ ƒ /studio/[id]
+├ ƒ /watch
+└ ƒ /watch/[id]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit=0

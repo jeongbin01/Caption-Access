@@ -1,0 +1,13 @@
+runs: 78 (13 pages x 3 viewports x signed out/in)
+  h1>=1: 78
+  main==1: 78
+  lang ko: 78
+  no overflow: 78
+  no unnamed controls: 78
+  no unlabeled inputs: 78
+  img alt: 78
+  focus ring on 6 Tab stops (desktop): 26
+residual console/network errors (excluding Vercel Analytics 404 and signed-out session 401): 0
+internal links checked: 17 non-200: {}
+slowest loads: [('mobile', '/', 11853), ('tablet', '/', 2180), ('desktop', '/', 1558)]
+focus sample: ['a:ring', 'a:ring', 'a:ring', 'a:ring', 'a:ring', 'a:ring']

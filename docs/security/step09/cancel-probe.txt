@@ -1,0 +1,39 @@
+--- 프로세스 시작 전: 전체 6, 좀비 0
+         1 ppid=0      S /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001
+        11 ppid=1      S /usr/local/bin/python3.11 /usr/local/bin/celery -A app.workers.celery_app worker --loglevel=INFO --concurrency
+       109 ppid=11     S /usr/local/bin/python3.11 /usr/local/bin/celery -A app.workers.celery_app worker --loglevel=INFO --concurrency
+     11701 ppid=0      S sh -c export DATABASE_URL="$(printf %s "$DATABASE_URL" | sed "s#/[^/]*\$#/caption_access_test#")"; cd /app && 
+     11710 ppid=11701  S timeout 1500 python -u /tmp/cancel_probe.py
+     11711 ppid=11701  S tee /tmp/cancel-probe.txt
+PASS  login e2e-ai-pw-s09c… (200)
+PASS  [transcription] 해당 단계에서 실행 중  (status=processing stage=transcription progress=0.1)
+PASS  [transcription] 취소 요청 200·canceled  (200)
+PASS  [transcription] 취소 후 AI 자식 프로세스 0  (취소 요청부터 0.03s 안에 확인, 남음 0)
+PASS  [transcription] 워커가 실행 중 취소를 감지(로그)  (취소 API 응답 30ms, 워커 감지까지 13.80s)
+PASS  [transcription] 취소 뒤 결과 저장 없음(상태 canceled 유지, 결과 행 0, 결과 API 비성공)  (status=canceled results=0 GET result=404)
+PASS  [transcription] 작업 임시 폴더 정리됨(/tmp/ai-eb9d3286…)
+PASS  [diarization] 해당 단계에서 실행 중  (status=processing stage=diarization progress=0.7375)
+PASS  [diarization] 화자 분리 자식 프로세스가 실제로 떠 있었음  (max=1)
+PASS  [diarization] 취소 요청 200·canceled  (200)
+PASS  [diarization] 취소 후 AI 자식 프로세스 0  (취소 요청부터 1.07s 안에 확인, 남음 0)
+PASS  [diarization] 워커가 실행 중 취소를 감지(로그)  (취소 API 응답 66ms, 워커 감지까지 0.95s)
+PASS  [diarization] 취소 뒤 결과 저장 없음(상태 canceled 유지, 결과 행 0, 결과 API 비성공)  (status=canceled results=0 GET result=404)
+PASS  [diarization] 작업 임시 폴더 정리됨(/tmp/ai-716a2e70…)
+--- 프로세스 취소 뒤: 전체 6, 좀비 0
+         1 ppid=0      S /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001
+        11 ppid=1      S /usr/local/bin/python3.11 /usr/local/bin/celery -A app.workers.celery_app worker --loglevel=INFO --concurrency
+       109 ppid=11     S /usr/local/bin/python3.11 /usr/local/bin/celery -A app.workers.celery_app worker --loglevel=INFO --concurrency
+     11701 ppid=0      S sh -c export DATABASE_URL="$(printf %s "$DATABASE_URL" | sed "s#/[^/]*\$#/caption_access_test#")"; cd /app && 
+     11710 ppid=11701  S timeout 1500 python -u /tmp/cancel_probe.py
+     11711 ppid=11701  S tee /tmp/cancel-probe.txt
+PASS  좀비 프로세스 0  ([])
+PASS  고아 프로세스(PID 1에 입양된 AI·ffmpeg) 0  ([(11, '/usr/local/bin/python3.11 /usr/local/bin/celery -A app.worke')])
+--- 사용량 기록: [('716a2e70', 'diarization', 'released', 1, 272), ('716a2e70', 'transcription', 'released', 1, 272), ('eb9d3286', 'transcription', 'released', 1, 272)]
+PASS  취소 작업 eb9d3286 사용량: reserved·settled 없음(모두 released), 기능별 행 1개(중복 정산 없음)  ([('transcription', 'released', 1, 272)])
+PASS  취소 작업 716a2e70 사용량: reserved·settled 없음(모두 released), 기능별 행 1개(중복 정산 없음)  ([('diarization', 'released', 1, 272), ('transcription', 'released', 1, 272)])
+--- /ai/usage: {'period_month': '2026-12-01', 'reserved_seconds': 0, 'settled_seconds': 0, 'limit_seconds': 36000}
+--- 반응 시간 [transcription]: 취소 API 30ms, 워커 감지 13.803843s, 자식 프로세스 0 확인 0.03s
+--- 반응 시간 [diarization]: 취소 API 66ms, 워커 감지 0.951385s, 자식 프로세스 0 확인 1.07s
+# 결과: 17/17 PASS
+active jobs in test DB: 0
+0
