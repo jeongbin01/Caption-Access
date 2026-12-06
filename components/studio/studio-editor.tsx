@@ -30,7 +30,7 @@ function useStudioShortcuts(openHelp: () => void) {
       const typing = isTyping(event.target)
       if (mod && event.code === "KeyZ") { event.preventDefault(); if (event.shiftKey) studioActions.redo(); else studioActions.undo(); return }
       if (mod && event.code === "KeyY") { event.preventDefault(); studioActions.redo(); return }
-      if (mod && event.code === "KeyS") { event.preventDefault(); toast.success(studioActions.saveNow() ? "저장했어요." : "저장하지 못했어요. 저장 공간을 확인해 주세요."); return }
+      if (mod && event.code === "KeyS") { event.preventDefault(); void studioActions.saveNow().then(ok => ok ? toast.success("저장했어요.") : toast.error("저장하지 못했어요. 저장 공간을 확인해 주세요.")); return }
 
       const { selectedId } = studioStore.getState()
       const cue = selectCues(studioStore.getState()).find(c => c.id === selectedId)
@@ -70,7 +70,7 @@ export function StudioEditor({ id }: { id: string }) {
   const medium = useMediaQuery("(min-width: 768px)")
 
   useEffect(() => {
-    studioActions.load(id)
+    void studioActions.load(id)
     return () => studioActions.unload()
   }, [id])
   useStudioShortcuts(() => setHelpOpen(true))

@@ -55,6 +55,7 @@ export function DashboardView() {
 
 function DashboardContent() {
   const { items } = useLibraryItems()
+  if (!items) return <Skeleton className="h-96 rounded-2xl" aria-label="불러오는 중" />
   const resume = continueWatching(items)
   const projects = items.filter((i): i is ProjectLibraryItem => i.kind === "project").sort((a, b) => b.updatedAt - a.updatedAt)
   const cueTotal = projects.reduce((sum, p) => sum + p.cueCount, 0)

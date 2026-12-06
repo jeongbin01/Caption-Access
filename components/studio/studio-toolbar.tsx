@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRef, useState } from "react"
-import { ArrowLeft, CircleAlert, CircleCheck, Download, EllipsisVertical, FileUp, Keyboard, Loader2, Pencil, Plus, Redo2, Sparkles, Undo2 } from "lucide-react"
+import { ArrowLeft, CircleAlert, CircleCheck, Cloud, HardDrive, Download, EllipsisVertical, FileUp, Keyboard, Loader2, Pencil, Plus, Redo2, Sparkles, Undo2 } from "lucide-react"
 import { toast } from "sonner"
 import { Kbd } from "@/components/common/kbd"
 import { Button } from "@/components/ui/button"
@@ -24,7 +24,8 @@ import { StudioShortcutsDialog } from "./studio-shortcuts"
 const STATUS = {
   saved: { label: "자동 저장됨", icon: <CircleCheck className="size-3.5" aria-hidden /> },
   pending: { label: "저장 중…", icon: <Loader2 className="size-3.5 animate-spin" aria-hidden /> },
-  error: { label: "저장 실패 · 저장 공간을 확인해 주세요", icon: <CircleAlert className="size-3.5 text-destructive" aria-hidden /> },
+  error: { label: "저장 실패", icon: <CircleAlert className="size-3.5 text-destructive" aria-hidden /> },
+  conflict: { label: "저장 보류 · 다른 곳에서 수정됨", icon: <CircleAlert className="size-3.5 text-destructive" aria-hidden /> },
 }
 
 export function exportCaptions(format: "srt" | "vtt" | "txt") {
@@ -43,6 +44,8 @@ export function exportCaptions(format: "srt" | "vtt" | "txt") {
 export function StudioToolbar() {
   const title = useStudio(s => s.project?.title ?? "")
   const status = useStudio(s => s.status)
+  const saveError = useStudio(s => s.saveError)
+  const location = useStudio(s => s.location)
   const canUndo = useStudio(s => s.history.past.length > 0)
   const canRedo = useStudio(s => s.history.future.length > 0)
   const count = useStudio(s => selectCues(s).length)
@@ -101,7 +104,10 @@ export function StudioToolbar() {
         </button>
       )}
 
-      <span role="status" aria-live="polite" className="hidden items-center gap-1 px-1.5 text-xs text-muted-foreground sm:inline-flex">{STATUS[status].icon} {STATUS[status].label}</span>
+      <span role="status" aria-live="polite" className="hidden items-center gap-1 px-1.5 text-xs text-muted-foreground sm:inline-flex">
+        {location === "cloud" ? <Cloud className="size-3.5" aria-label="계정에 저장" /> : location === "local" ? <HardDrive className="size-3.5" aria-label="이 브라우저에 저장" /> : null}
+        {STATUS[status].icon} {STATUS[status].label}{status === "error" && saveError ? ` · ${saveError.message}` : ""}
+      </span>
       <span className="flex-1" />
 
       {iconButton("실행 취소", "Ctrl+Z", () => studioActions.undo(), <Undo2 aria-hidden />, !canUndo)}
