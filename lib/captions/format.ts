@@ -10,7 +10,8 @@ const TIME = /(?:(\d{1,2}):)?(\d{1,2}):(\d{2})[.,](\d{1,3})/
 const TIMING_LINE = new RegExp(`${TIME.source}\\s*-->\\s*${TIME.source}`)
 
 function toSeconds(h: string | undefined, m: string, s: string, ms: string) {
-  return Number(h ?? 0) * 3600 + Number(m) * 60 + Number(s) + Number(ms.padEnd(3, "0")) / 1000
+  // Sum whole milliseconds first so "00:00:01,820" is exactly 1.82 (not 1.8199999999999998).
+  return (Number(h ?? 0) * 3_600_000 + Number(m) * 60_000 + Number(s) * 1000 + Number(ms.padEnd(3, "0"))) / 1000
 }
 
 export function formatTimestamp(seconds: number, separator: "," | "." = ".") {
@@ -41,14 +42,16 @@ export function spokenClock(seconds: number) {
 
 const stripTags = (text: string) =>
   text
-    .replace(/<\/?(?:b|i|u|c|ruby|rt|lang)(?:\.[^>\s]*)?(?:\s[^>]*)?>/gi, "")
+    // A tag never contains "<": stopping there keeps one pass linear (an unclosed "<b " repeated
+    // thousands of times made each "<" rescan to the end of the text).
+    .replace(/<\/?(?:b|i|u|c|ruby|rt|lang)(?:\.[^<>\s]*)?(?:\s[^<>]*)?>/gi, "")
     .replace(/<\d{2}:\d{2}[.:]\d{2,3}>/g, "")
     .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ")
 
 /** Detects speaker labels, [sound effects] and ♪ music ♪ in a cue's text. */
 export function classifyText(raw: string): Pick<Cue, "kind" | "speaker" | "text"> {
   const voice = /^<v(?:\.[^\s>]*)?\s+([^>]+)>([\s\S]*?)(?:<\/v>)?$/i.exec(raw.trim())
-  if (voice) return { kind: "dialogue", speaker: voice[1].trim(), text: stripTags(voice[2]).trim() }
+  if (voice) return { kind: "dialogue", speaker: stripTags(voice[1]).trim(), text: stripTags(voice[2]).trim() }
 
   const text = stripTags(raw).trim()
   const music = /^[♪♫]+\s*([\s\S]*?)\s*[♪♫]*$/.exec(text)
@@ -105,8 +108,20 @@ export function cueToPlainText(cue: Pick<Cue, "kind" | "speaker" | "text">, opti
   return cue.speaker && options.showSpeaker !== false ? `[${cue.speaker}] ${cue.text}` : cue.text
 }
 
+/**
+ * A cue as it goes into a file: a blank line ends a cue in SRT and WebVTT, so text keeps its line
+ * breaks but never an empty line, and a speaker name is one line. Otherwise one cue's text could
+ * add cues of its own to the exported file.
+ */
+function exportable(cue: Cue): Cue {
+  const lines = cue.text.replace(/\r\n?/g, "\n").split("\n").map(line => line.trimEnd()).filter(line => line.trim() !== "")
+  const speaker = cue.speaker?.replace(/\s+/g, " ").trim() || undefined
+  return { ...cue, text: lines.join("\n"), speaker }
+}
+
 export function toSrt(cues: Cue[]) {
   return cues
+    .map(exportable)
     .map((cue, index) => `${index + 1}\n${formatTimestamp(cue.start, ",")} --> ${formatTimestamp(cue.end, ",")}\n${cueToPlainText(cue)}`)
     .join("\n\n")
     .concat("\n")
@@ -115,7 +130,7 @@ export function toSrt(cues: Cue[]) {
 const escapeVtt = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/-->/g, "--&gt;")
 
 export function toVtt(cues: Cue[]) {
-  const body = cues.map(cue => {
+  const body = cues.map(exportable).map(cue => {
     const text = cue.kind === "dialogue" && cue.speaker ? `<v ${escapeVtt(cue.speaker)}>${escapeVtt(cue.text)}` : escapeVtt(cueToPlainText(cue))
     return `${formatTimestamp(cue.start)} --> ${formatTimestamp(cue.end)}\n${text}`
   })
