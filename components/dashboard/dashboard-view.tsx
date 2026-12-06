@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Skeleton } from "@/components/ui/skeleton"
 import { summarizeJobs } from "@/lib/ai/jobs"
 import { useCaptionJobs } from "@/lib/ai/use-caption-jobs"
+import { useAuthUser } from "@/lib/auth/use-auth-user"
 import { continueWatching, type ProjectLibraryItem } from "@/lib/library/items"
 
 const QUICK_ACTIONS = [
@@ -21,11 +22,14 @@ const QUICK_ACTIONS = [
 
 export function DashboardView() {
   const mounted = useMounted()
+  const session = useAuthUser()
+  // Signed-in users are greeted by name; no name while the session is still being checked.
+  const greeting = session.status === "signed-in" ? `반가워요, ${session.user.name}님` : session.status === "guest" ? "반가워요, 게스트님" : "반가워요"
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pt-4 pb-28 sm:px-6 lg:px-8 lg:pb-12">
       <header>
         <p className="text-xs font-semibold tracking-[0.14em] text-link uppercase">Dashboard</p>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">반가워요, 게스트님</h1>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{greeting}</h1>
         <p className="mt-1 text-sm text-muted-foreground">보던 영상과 작업을 이어서 해 보세요.</p>
       </header>
 
@@ -55,6 +59,7 @@ export function DashboardView() {
 
 function DashboardContent() {
   const { items } = useLibraryItems()
+  if (!items) return <Skeleton className="h-96 rounded-2xl" aria-label="불러오는 중" />
   const resume = continueWatching(items)
   const projects = items.filter((i): i is ProjectLibraryItem => i.kind === "project").sort((a, b) => b.updatedAt - a.updatedAt)
   const cueTotal = projects.reduce((sum, p) => sum + p.cueCount, 0)
@@ -109,18 +114,19 @@ function DashboardContent() {
 }
 
 function AiStatusCard() {
-  const { state, provider } = useCaptionJobs()
+  const { state, service } = useCaptionJobs()
+  const connected = service?.available ?? false
   const counts = state.status === "ready" ? summarizeJobs(state.jobs) : null
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-          {provider.connected ? <Sparkles className="size-4 text-link" aria-hidden /> : <CircleOff className="size-4 text-muted-foreground" aria-hidden />}
+          {connected ? <Sparkles className="size-4 text-link" aria-hidden /> : <CircleOff className="size-4 text-muted-foreground" aria-hidden />}
           AI 작업
-          <Badge variant={provider.connected ? "default" : "outline"}>{provider.connected ? "연결됨" : "미연결"}</Badge>
+          <Badge variant={connected ? "default" : "outline"}>{connected ? "연결됨" : "준비 중"}</Badge>
         </CardTitle>
         <CardDescription>
-          {state.status === "not-connected" && "AI 자막 서비스가 아직 연결되지 않았어요."}
+          {state.status === "not-connected" && "로그인하면 AI 작업 상태를 볼 수 있어요."}
           {state.status === "loading" && "작업을 불러오는 중이에요."}
           {state.status === "error" && "작업 목록을 불러오지 못했어요."}
           {counts && `진행 중 ${counts.active} · 검토 필요 ${counts.review}`}

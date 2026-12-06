@@ -16,7 +16,8 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { findDemoMedia } from "@/lib/demo/media"
 import { queryLibrary, type DemoLibraryItem, type LibraryFilter, type LibrarySort, type ProjectLibraryItem } from "@/lib/library/items"
 import { newCueId } from "@/lib/studio/editor"
-import { createProject, deleteProject, saveProject } from "@/lib/studio/projects"
+import { createProject } from "@/lib/studio/projects"
+import { getProjectRepository } from "@/lib/studio/repository"
 import { useLibraryItems, useMounted } from "./use-library"
 
 const SORT_OPTIONS: { value: LibrarySort; label: string }[] = [
@@ -43,7 +44,8 @@ export function LibraryView() {
 
 function LibraryContent() {
   const router = useRouter()
-  const { items, refresh } = useLibraryItems()
+  const { items: loaded, refresh } = useLibraryItems()
+  const items = loaded ?? []
   const [filter, setFilter] = useState<LibraryFilter>("all")
   const [search, setSearch] = useState("")
   const [sort, setSort] = useState<LibrarySort>("recent")
@@ -55,13 +57,23 @@ function LibraryContent() {
   const projectCount = items.filter(i => i.kind === "project").length
   const demoCount = items.length - projectCount
 
-  const editDemo = (item: DemoLibraryItem) => {
+  const removeProject = async (id: string) => {
+    const result = await getProjectRepository().remove(id)
+    if (!result.ok) return void toast.error(result.error.message)
+    await refresh()
+    toast.success("프로젝트를 삭제했어요.")
+  }
+
+  const editDemo = async (item: DemoLibraryItem) => {
     const media = findDemoMedia(item.id)
     if (!media) return
     const project = createProject({ title: `${media.title} 자막 (샘플 초안)`, media: { kind: "demo", id: media.id }, cues: media.tracks[0].cues.map(cue => ({ ...cue, id: newCueId() })), language: media.tracks[0].language })
-    if (!saveProject(project, media.title)) return void toast.error("프로젝트를 저장할 공간이 부족해요. 사용하지 않는 프로젝트를 삭제해 주세요.")
+    const result = await getProjectRepository().save(project, { demoTitle: media.title })
+    if (!result.ok) return void toast.error(result.error.message)
     router.push(`/studio/${project.id}`)
   }
+
+  if (!loaded) return <Skeleton className="h-96 rounded-2xl" aria-label="라이브러리를 불러오는 중" />
 
   return (
     <>
@@ -112,7 +124,7 @@ function LibraryContent() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map(item => (
             <li key={`${item.kind}-${item.id}`} className="flex">
-              {item.kind === "demo" ? <DemoCard item={item} onEdit={() => editDemo(item)} /> : <ProjectCard item={item} onDelete={() => setDeleting(item)} />}
+              {item.kind === "demo" ? <DemoCard item={item} onEdit={() => void editDemo(item)} /> : <ProjectCard item={item} onDelete={() => setDeleting(item)} />}
             </li>
           ))}
         </ul>
@@ -131,7 +143,7 @@ function LibraryContent() {
           </DialogHeader>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" />}>취소</DialogClose>
-            <Button variant="destructive" onClick={() => { if (deleting) { deleteProject(deleting.id); refresh(); toast.success("프로젝트를 삭제했어요.") } setDeleting(null) }}>
+            <Button variant="destructive" onClick={() => { if (deleting) void removeProject(deleting.id); setDeleting(null) }}>
               <Trash2 aria-hidden /> 삭제
             </Button>
           </DialogFooter>

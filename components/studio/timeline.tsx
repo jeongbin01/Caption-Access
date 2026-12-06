@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils"
 const ZOOM_MIN = 8
 const ZOOM_MAX = 240
 const TICK_STEPS = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300]
-const LANE_HEIGHT = 44
+const LANE_HEIGHT = 38
 
 type Drag = { id: string; mode: "move" | "start" | "end"; originX: number; delta: number; moved: boolean }
 
@@ -116,7 +116,8 @@ export function Timeline({ simple = false, className }: { simple?: boolean; clas
     return { left: start * z, width: Math.max(simple ? 2 : 6, (end - start) * z), start, end }
   }
 
-  const lanes: { id: "dialogue" | "sound"; label: string }[] = [{ id: "dialogue", label: "대사" }, { id: "sound", label: "효과음·음악" }]
+  // One lane per kind, so speech, a sound effect and music at the same moment stay visible side by side.
+  const lanes: { id: Cue["kind"]; label: string }[] = [{ id: "dialogue", label: "대사" }, { id: "effect", label: "효과음" }, { id: "music", label: "음악" }]
 
   return (
     <div className={cn("flex min-h-0 min-w-0 flex-col rounded-xl border border-border bg-card", className)}>
@@ -138,7 +139,7 @@ export function Timeline({ simple = false, className }: { simple?: boolean; clas
           </div>
         )}
         <div ref={scrollRef} className="relative min-w-0 flex-1 overflow-x-auto overflow-y-hidden" aria-label="자막 타임라인" role="group" tabIndex={0}>
-          <div className="relative" style={{ width, height: simple ? 32 : 24 + LANE_HEIGHT * 2 }}>
+          <div className="relative" style={{ width, height: simple ? 32 : 24 + LANE_HEIGHT * lanes.length }}>
             {!simple && (
               <div className="absolute inset-x-0 top-0 h-6 cursor-pointer border-b border-border" onPointerDown={seekFromEvent} aria-hidden>
                 {ticks.map(t => (
@@ -149,11 +150,11 @@ export function Timeline({ simple = false, className }: { simple?: boolean; clas
             {lanes.map((lane, laneIndex) => (
               <div
                 key={lane.id}
-                className={cn("absolute inset-x-0", !simple && laneIndex === 0 && "border-b border-border/60")}
+                className={cn("absolute inset-x-0", !simple && laneIndex < lanes.length - 1 && "border-b border-border/60")}
                 style={simple ? { top: 4, height: 24 } : { top: 24 + laneIndex * LANE_HEIGHT, height: LANE_HEIGHT }}
                 onPointerDown={seekFromEvent}
               >
-                {visible.filter(c => (lane.id === "dialogue") === (c.kind === "dialogue")).map(cue => (
+                {visible.filter(c => c.kind === lane.id).map(cue => (
                   <TimelineBlock
                     key={cue.id}
                     cue={cue}

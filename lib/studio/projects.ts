@@ -36,7 +36,8 @@ export const projectSchema = z.object({
 export type StudioProject = z.infer<typeof projectSchema>
 
 const summarySchema = z.object({ id: z.string(), title: z.string(), updatedAt: z.number(), cueCount: z.number(), mediaLabel: z.string() })
-export type ProjectSummary = z.infer<typeof summarySchema>
+/** `location` is set by the hybrid repository (signed in); it is never stored. */
+export type ProjectSummary = z.infer<typeof summarySchema> & { location?: "local" | "cloud" }
 const indexSchema = z.object({
   version: z.literal(1),
   projects: z.array(z.unknown()).transform(list => list.flatMap(item => { const parsed = summarySchema.safeParse(item); return parsed.success ? [parsed.data] : [] })),

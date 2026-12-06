@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { player, playheadStore, selectCues, studioActions, studioStore, useStudio } from "@/lib/studio/store"
 import { insertCue } from "./add-cue"
+import { AiReviewPanel } from "./ai-review-panel"
 import { CueInspector } from "./cue-inspector"
 import { SegmentList } from "./segment-list"
 import { StudioShortcutsDialog } from "./studio-shortcuts"
@@ -30,7 +31,7 @@ function useStudioShortcuts(openHelp: () => void) {
       const typing = isTyping(event.target)
       if (mod && event.code === "KeyZ") { event.preventDefault(); if (event.shiftKey) studioActions.redo(); else studioActions.undo(); return }
       if (mod && event.code === "KeyY") { event.preventDefault(); studioActions.redo(); return }
-      if (mod && event.code === "KeyS") { event.preventDefault(); toast.success(studioActions.saveNow() ? "저장했어요." : "저장하지 못했어요. 저장 공간을 확인해 주세요."); return }
+      if (mod && event.code === "KeyS") { event.preventDefault(); void studioActions.saveNow().then(ok => ok ? toast.success("저장했어요.") : toast.error("저장하지 못했어요. 저장 공간을 확인해 주세요.")); return }
 
       const { selectedId } = studioStore.getState()
       const cue = selectCues(studioStore.getState()).find(c => c.id === selectedId)
@@ -70,7 +71,7 @@ export function StudioEditor({ id }: { id: string }) {
   const medium = useMediaQuery("(min-width: 768px)")
 
   useEffect(() => {
-    studioActions.load(id)
+    void studioActions.load(id)
     return () => studioActions.unload()
   }, [id])
   useStudioShortcuts(() => setHelpOpen(true))
@@ -101,10 +102,12 @@ export function StudioEditor({ id }: { id: string }) {
         {includeList && <TabsTrigger value="list">자막 목록</TabsTrigger>}
         <TabsTrigger value="edit">속성</TabsTrigger>
         <TabsTrigger value="style">스타일</TabsTrigger>
+        <TabsTrigger value="ai">AI 자막</TabsTrigger>
       </TabsList>
       {includeList && <TabsContent value="list" className="min-h-0 flex-1"><SegmentList className="h-full" onPick={() => !wide && !medium && setTab("edit")} /></TabsContent>}
       <TabsContent value="edit" className="min-h-0 flex-1"><CueInspector className="h-full" /></TabsContent>
       <TabsContent value="style" className="min-h-0 flex-1"><StudioStylePanel className="h-full" /></TabsContent>
+      <TabsContent value="ai" className="min-h-0 flex-1"><AiReviewPanel className="h-full" /></TabsContent>
     </Tabs>
   )
 

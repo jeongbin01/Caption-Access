@@ -1,18 +1,20 @@
 "use client"
 
 import Link from "next/link"
-import { AlertCircle, CheckCircle2, CircleOff, Clock3, Eye, Loader2, RotateCw, Sparkles, XCircle } from "lucide-react"
+import { useState } from "react"
+import { AlertCircle, CheckCircle2, CircleOff, Clock3, Eye, Loader2, RotateCw, Sparkles, X, XCircle } from "lucide-react"
+import { toast } from "sonner"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { JOB_FLOW, featureLabels, jobGroup, jobProgressLabel, sortJobs, summarizeJobs } from "@/lib/ai/jobs"
+import { JOB_FLOW, featureLabels, formatSeconds, isActiveJob, jobGroup, jobProgressLabel, sortJobs, summarizeJobs } from "@/lib/ai/jobs"
 import { JOB_STATUS_LABEL, type CaptionJob, type CaptionJobStatus } from "@/lib/ai/types"
 import { useCaptionJobs } from "@/lib/ai/use-caption-jobs"
 import { cn } from "@/lib/utils"
 
 export function JobsView() {
-  const { state, retry, provider } = useCaptionJobs()
+  const { state, retry, service, signedIn, cancelJob, retryJob } = useCaptionJobs()
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 pt-4 pb-28 sm:px-6 lg:px-8 lg:pb-12">
@@ -22,7 +24,7 @@ export function JobsView() {
         <p className="mt-1 text-sm text-muted-foreground">AI 자막 요청의 진행 상황을 확인해요.</p>
       </header>
 
-      <ConnectionCard connected={provider.connected} name={provider.name} />
+      <ConnectionCard connected={service?.available ?? false} name={service?.provider ?? ""} signedIn={signedIn} />
 
       <section aria-labelledby="jobs-heading" aria-busy={state.status === "loading"} className="flex flex-col gap-3">
         <h2 id="jobs-heading" className="text-lg font-semibold">내 작업</h2>
@@ -33,7 +35,7 @@ export function JobsView() {
           </div>
         )}
         {state.status === "not-connected" && (
-          <EmptyState icon={<CircleOff aria-hidden />} title="표시할 작업이 없어요" description="AI 서비스가 연결되면 요청한 작업이 여기에 표시돼요." />
+          <EmptyState icon={<CircleOff aria-hidden />} title="표시할 작업이 없어요" description="로그인하면 계정에서 요청한 AI 작업이 여기에 표시돼요." action={<Button variant="outline" nativeButton={false} render={<Link href="/login" />}>로그인</Button>} />
         )}
         {state.status === "error" && (
           <div role="alert" className="flex flex-col items-start gap-3 rounded-2xl border border-destructive/40 bg-destructive/5 p-5 sm:flex-row sm:items-center">
@@ -48,7 +50,7 @@ export function JobsView() {
         {state.status === "ready" && (state.jobs.length === 0 ? (
           <EmptyState icon={<Sparkles aria-hidden />} title="아직 요청한 작업이 없어요" description="스튜디오에서 AI 자막 생성을 요청해 보세요." action={<Button nativeButton={false} render={<Link href="/studio" />}>스튜디오로 가기</Button>} />
         ) : (
-          <JobList jobs={state.jobs} />
+          <JobList jobs={state.jobs} onCancel={cancelJob} onRetry={retryJob} />
         ))}
       </section>
 
@@ -74,16 +76,16 @@ export function JobsView() {
   )
 }
 
-function ConnectionCard({ connected, name }: { connected: boolean; name: string }) {
+function ConnectionCard({ connected, name, signedIn }: { connected: boolean; name: string; signedIn: boolean }) {
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2">
           {connected ? <CheckCircle2 className="size-4 text-link" aria-hidden /> : <CircleOff className="size-4 text-muted-foreground" aria-hidden />}
           AI 자막 서비스
-          <Badge variant={connected ? "default" : "outline"}>{connected ? "연결됨" : "미연결"}</Badge>
+          <Badge variant={connected ? "default" : "outline"}>{connected ? "연결됨" : "준비 중"}</Badge>
         </CardTitle>
-        <CardDescription>{connected ? `${name}에 연결돼 있어요.` : "음성 인식 서버가 아직 연결되지 않아 요청할 수 없어요."}</CardDescription>
+        <CardDescription>{connected ? `${name}에 연결돼 있어요.` : signedIn ? "음성 인식 모델이 아직 준비 중이라 요청할 수 없어요. 업로드와 작업 관리는 미리 준비돼 있어요." : "음성 인식 서버가 아직 연결되지 않아 요청할 수 없어요."}</CardDescription>
       </CardHeader>
       {!connected && (
         <CardContent className="flex flex-wrap gap-2">
@@ -95,7 +97,9 @@ function ConnectionCard({ connected, name }: { connected: boolean; name: string 
   )
 }
 
-function JobList({ jobs }: { jobs: CaptionJob[] }) {
+type JobAction = (id: string) => Promise<string | null>
+
+function JobList({ jobs, onCancel, onRetry }: { jobs: CaptionJob[]; onCancel: JobAction; onRetry: JobAction }) {
   const counts = summarizeJobs(jobs)
   return (
     <>
@@ -103,14 +107,23 @@ function JobList({ jobs }: { jobs: CaptionJob[] }) {
         진행 중 <strong className="text-foreground tabular-nums">{counts.active}</strong> · 검토 필요 <strong className="text-foreground tabular-nums">{counts.review}</strong> · 종료 <strong className="text-foreground tabular-nums">{counts.done}</strong>
       </p>
       <ul className="flex flex-col gap-3">
-        {sortJobs(jobs).map(job => <JobRow key={job.id} job={job} />)}
+        {sortJobs(jobs).map(job => <JobRow key={job.id} job={job} onCancel={onCancel} onRetry={onRetry} />)}
       </ul>
     </>
   )
 }
 
-function JobRow({ job }: { job: CaptionJob }) {
+function JobRow({ job, onCancel, onRetry }: { job: CaptionJob; onCancel: JobAction; onRetry: JobAction }) {
   const group = jobGroup(job.status)
+  const [busy, setBusy] = useState(false)
+  const run = async (action: JobAction, done: string) => {
+    setBusy(true)
+    const error = await action(job.id)
+    setBusy(false)
+    if (error) toast.error(error)
+    else toast.success(done)
+  }
+  const canRetry = (job.status === "failed" || job.status === "canceled") && (job.attempts ?? 0) < (job.maxAttempts ?? 1)
   const measurable = (job.status === "uploading" || job.status === "processing") && typeof job.progress === "number"
   return (
     <li className={cn("flex flex-col gap-3 rounded-2xl border bg-card p-4", group === "review" ? "border-ring" : "border-border")}>
@@ -132,7 +145,9 @@ function JobRow({ job }: { job: CaptionJob }) {
       <div className="flex flex-wrap items-center gap-2">
         {job.status === "needs-review" && <Button size="sm" nativeButton={false} render={<Link href={`/studio/${job.projectId}`} />}><Eye aria-hidden /> 검토하기</Button>}
         <Button size="sm" variant="ghost" nativeButton={false} render={<Link href={`/studio/${job.projectId}`} />}>프로젝트 열기</Button>
-        {typeof job.billedMinutes === "number" && <span className="ml-auto text-xs text-muted-foreground tabular-nums">사용량 {job.billedMinutes}분</span>}
+        {isActiveJob(job) && <Button size="sm" variant="outline" disabled={busy} onClick={() => void run(onCancel, "작업을 취소했어요.")}><X aria-hidden /> 취소</Button>}
+        {canRetry && <Button size="sm" variant="outline" disabled={busy} onClick={() => void run(onRetry, "작업을 다시 요청했어요.")}><RotateCw aria-hidden /> 다시 시도</Button>}
+        {typeof job.billedSeconds === "number" && <span className="ml-auto text-xs text-muted-foreground tabular-nums">사용량 {formatSeconds(job.billedSeconds)}</span>}
       </div>
     </li>
   )

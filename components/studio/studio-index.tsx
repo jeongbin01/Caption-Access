@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useId, useRef, useState, useSyncExternalStore } from "react"
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { Clapperboard, FilePlus2, FileText, FileVideo2, LockKeyhole, Sparkles, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { Badge } from "@/components/ui/badge"
@@ -17,7 +17,8 @@ import { DEMO_MEDIA, findDemoMedia } from "@/lib/demo/media"
 import { MAX_SUBTITLE_BYTES, SUBTITLE_ACCEPT } from "@/lib/player/local-media"
 import { newCueId } from "@/lib/studio/editor"
 import { setPendingMedia } from "@/lib/studio/pending-media"
-import { createProject, deleteProject, listProjects, saveProject, type ProjectSummary, type StudioProject } from "@/lib/studio/projects"
+import { createProject, type ProjectSummary, type StudioProject } from "@/lib/studio/projects"
+import { getProjectRepository } from "@/lib/studio/repository"
 
 const noopSubscribe = () => () => {}
 
@@ -37,24 +38,46 @@ export function StudioIndex() {
 
 function StudioHome() {
   const router = useRouter()
-  const [projects, setProjects] = useState<ProjectSummary[]>(() => listProjects())
+  const [projects, setProjects] = useState<ProjectSummary[] | null>(null)
+  const refresh = useCallback(() => getProjectRepository().list().then(result => {
+    if (result.ok) return setProjects(result.value)
+    setProjects([])
+    toast.error(result.error.message)
+  }), [])
+  useEffect(() => {
+    let active = true
+    getProjectRepository().list().then(result => {
+      if (!active) return
+      setProjects(result.ok ? result.value : [])
+      if (!result.ok) toast.error(result.error.message)
+    })
+    return () => { active = false }
+  }, [])
   const [deleting, setDeleting] = useState<ProjectSummary | null>(null)
   const [demoId, setDemoId] = useState(DEMO_MEDIA[0].id)
   const subRef = useRef<HTMLInputElement>(null)
   const videoRef = useRef<HTMLInputElement>(null)
   const demoSelectId = useId()
 
-  const open = (project: StudioProject, file?: File) => {
+  const open = async (project: StudioProject, file?: File) => {
     const demoTitle = project.media.kind === "demo" ? findDemoMedia(project.media.id)?.title : undefined
-    if (!saveProject(project, demoTitle)) return void toast.error("프로젝트를 저장할 공간이 부족해요. 사용하지 않는 프로젝트를 삭제해 주세요.")
+    const result = await getProjectRepository().save(project, { demoTitle })
+    if (!result.ok) return void toast.error(result.error.message)
     if (file) setPendingMedia(project.id, file)
     router.push(`/studio/${project.id}`)
+  }
+
+  const removeProject = async (id: string) => {
+    const result = await getProjectRepository().remove(id)
+    if (!result.ok) return void toast.error(result.error.message)
+    await refresh()
+    toast.success("프로젝트를 삭제했어요.")
   }
 
   const fromDemo = (withDraft: boolean) => {
     const media = findDemoMedia(demoId)!
     const cues = withDraft ? media.tracks[0].cues.map(cue => ({ ...cue, id: newCueId() })) : []
-    open(createProject({ title: `${media.title} 자막${withDraft ? " (샘플 초안)" : ""}`, media: { kind: "demo", id: media.id }, cues, language: media.tracks[0].language }))
+    void open(createProject({ title: `${media.title} 자막${withDraft ? " (샘플 초안)" : ""}`, media: { kind: "demo", id: media.id }, cues, language: media.tracks[0].language }))
   }
 
   const fromSubtitle = async (file?: File) => {
@@ -64,13 +87,13 @@ function StudioHome() {
     const result = parseSubtitles(await file.text(), lower.endsWith(".vtt") ? "vtt" : lower.endsWith(".srt") ? "srt" : undefined)
     if (!result.cues.length) return void toast.error(result.warnings.at(-1) ?? "자막을 읽지 못했어요.")
     if (result.warnings.length) toast.warning(result.warnings[0])
-    open(createProject({ title: file.name.replace(/\.[^.]+$/, ""), media: { kind: "none" }, cues: result.cues }))
+    void open(createProject({ title: file.name.replace(/\.[^.]+$/, ""), media: { kind: "none" }, cues: result.cues }))
   }
 
   const fromVideo = (file?: File) => {
     if (!file) return
     if (!file.type.startsWith("video/")) return void toast.error("동영상 파일을 선택해 주세요.")
-    open(createProject({ title: file.name.replace(/\.[^.]+$/, ""), media: { kind: "local", name: file.name, size: file.size } }), file)
+    void open(createProject({ title: file.name.replace(/\.[^.]+$/, ""), media: { kind: "local", name: file.name, size: file.size } }), file)
   }
 
   return (
@@ -96,7 +119,7 @@ function StudioHome() {
             </div>
           </StartCard>
           <StartCard icon={<FilePlus2 aria-hidden />} title="빈 프로젝트" description="자막부터 쓰고 영상은 나중에 연결해요.">
-            <Button variant="outline" className="w-full" onClick={() => open(createProject({ title: "새 자막 프로젝트", media: { kind: "none" } }))}>만들기</Button>
+            <Button variant="outline" className="w-full" onClick={() => void open(createProject({ title: "새 자막 프로젝트", media: { kind: "none" } }))}>만들기</Button>
           </StartCard>
         </div>
         <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
@@ -109,10 +132,12 @@ function StudioHome() {
 
       <section aria-labelledby="projects-heading" className="flex flex-col gap-3">
         <div className="flex items-end justify-between gap-3">
-          <h2 id="projects-heading" className="text-lg font-semibold">내 프로젝트 <span className="text-sm font-normal text-muted-foreground tabular-nums">{projects.length}</span></h2>
+          <h2 id="projects-heading" className="text-lg font-semibold">내 프로젝트 <span className="text-sm font-normal text-muted-foreground tabular-nums">{projects?.length}</span></h2>
           <p className="flex items-center gap-1 text-xs text-muted-foreground"><LockKeyhole className="size-3.5" aria-hidden /> 이 브라우저에만 저장돼요</p>
         </div>
-        {projects.length === 0 ? (
+        {projects === null ? (
+          <Skeleton className="h-28 rounded-2xl" aria-label="프로젝트 목록을 불러오는 중" />
+        ) : projects.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">아직 프로젝트가 없어요. 위에서 시작 방법을 골라 보세요.</p>
         ) : (
           <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -141,7 +166,7 @@ function StudioHome() {
           </DialogHeader>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" />}>취소</DialogClose>
-            <Button variant="destructive" onClick={() => { if (deleting) { deleteProject(deleting.id); setProjects(listProjects()); toast.success("프로젝트를 삭제했어요.") } setDeleting(null) }}>
+            <Button variant="destructive" onClick={() => { if (deleting) void removeProject(deleting.id); setDeleting(null) }}>
               <Trash2 aria-hidden /> 삭제
             </Button>
           </DialogFooter>
