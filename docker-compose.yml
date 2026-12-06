@@ -1,0 +1,182 @@
+# Local development stack for the Caption Access backend.
+#   docker compose up -d --build          # api + worker + postgres + redis
+#   docker compose run --rm api alembic upgrade head
+# The Next.js frontend still runs on the host with `pnpm dev`.
+# DB credentials come from .env (gitignored); copy .env.example to .env first.
+
+x-backend-env: &backend-env
+  APP_ENV: development
+  LOG_LEVEL: INFO
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:?set POSTGRES_USER in .env}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-caption_access}
+  REDIS_URL: redis://redis:6379/0
+  CORS_ORIGINS: http://localhost:3000
+  DOCS_ENABLED: "true"
+  # Local development: no login/signup/email request limits. Set RATE_LIMIT_ENABLED=true in .env to test them.
+  RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-false}
+  # Self-hosted auth. The signing key comes from .env (gitignored).
+  JWT_SECRET_KEY: ${JWT_SECRET_KEY:?set JWT_SECRET_KEY in .env}
+  APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+  # Email (docs/email.md). MAIL_PROVIDER: smtp (real SMTP below) | mailpit (local inbox, start it with
+  # COMPOSE_PROFILES=mailpit) | outbox (.eml files). Empty: smtp when SMTP_HOST is set, otherwise outbox.
+  # A failing SMTP server is never replaced by the dev inbox. Same settings reach the api and the worker.
+  MAIL_PROVIDER: ${MAIL_PROVIDER:-}
+  MAILPIT_HOST: mailpit
+  MAILPIT_PORT: "1025"
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+  SMTP_SSL: ${SMTP_SSL:-false}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-}
+  SMTP_FROM_NAME: ${SMTP_FROM_NAME:-Caption Access}
+  SMTP_REPLY_TO: ${SMTP_REPLY_TO:-}
+  # Production sends through the worker with retries; set true here to try that path locally.
+  MAIL_VIA_WORKER: ${MAIL_VIA_WORKER:-false}
+  MAIL_OUTBOX_DIR: /data/mail-outbox
+  # Verification/reset emails from an existing Supabase project's Auth (docs/email.md): supabase | mail.
+  # Publishable key only. Built-in Supabase email reaches only the project's team members, 2/hour.
+  AUTH_EMAIL_PROVIDER: ${AUTH_EMAIL_PROVIDER:-mail}
+  SUPABASE_URL: ${SUPABASE_URL:-}
+  SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:-}
+  # Uploaded media: the app-data volume locally; set STORAGE_PROVIDER=s3 + S3_* in .env for object storage.
+  STORAGE_PROVIDER: ${STORAGE_PROVIDER:-local}
+  STORAGE_PATH: /data/storage
+  S3_BUCKET: ${S3_BUCKET:-}
+  S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+  S3_REGION: ${S3_REGION:-}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+  MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-500}
+  # Local AI (docs/AI_SYSTEM.md). Models are read from the model-cache volume; download once with
+  #   docker compose exec worker python -m app.ai.models download
+  AI_PROVIDER: ${AI_PROVIDER:-whisper}
+  AI_MODEL_DIR: /models
+  # Longest media one AI job accepts (30 min; see docs/STEP_07_REPORT.md).
+  AI_MAX_MEDIA_SECONDS: ${AI_MAX_MEDIA_SECONDS:-1800}
+  WHISPER_MODEL: ${WHISPER_MODEL:-small}
+  WHISPER_DEVICE: ${WHISPER_DEVICE:-cpu}
+  WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
+  WHISPER_CPU_THREADS: ${WHISPER_CPU_THREADS:-4}
+  # Speaker diarization (sherpa-onnx). DIARIZATION_EMBEDDING=3dspeaker-eres2net-base (Apache-2.0) is the
+  # production default; wespeaker-resnet34 follows VoxCeleb research terms and is for comparison only.
+  DIARIZATION_PROVIDER: ${DIARIZATION_PROVIDER:-sherpa-onnx}
+  DIARIZATION_EMBEDDING: ${DIARIZATION_EMBEDDING:-3dspeaker-eres2net-base}
+  DIARIZATION_THRESHOLD: ${DIARIZATION_THRESHOLD:-0.6}
+  DIARIZATION_THREADS: ${DIARIZATION_THREADS:-2}
+  # Sound-event captions: CED-tiny (Apache-2.0) on the sherpa-onnx runtime. none = off.
+  SOUND_PROVIDER: ${SOUND_PROVIDER:-ced-tiny}
+  SOUND_THRESHOLD: ${SOUND_THRESHOLD:-0.2}
+  SOUND_REVIEW_BELOW: ${SOUND_REVIEW_BELOW:-0.45}
+  # Music captions reuse the sound model's scores (same run, no extra model). Off when SOUND_PROVIDER=none.
+  MUSIC_THRESHOLD: ${MUSIC_THRESHOLD:-0.3}
+  MUSIC_REVIEW_BELOW: ${MUSIC_REVIEW_BELOW:-0.5}
+  MUSIC_MIN_SECONDS: ${MUSIC_MIN_SECONDS:-3}
+  MUSIC_MERGE_GAP: ${MUSIC_MERGE_GAP:-1.5}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-caption_access}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-15432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Legacy bootstrap that migrations 0001-0002 need on a fresh volume (roles, auth schema). First init only.
+      - ./backend/db/local-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Optional local inbox (http://localhost:8025): COMPOSE_PROFILES=mailpit in .env + MAIL_PROVIDER=mailpit.
+  # Not needed when real SMTP is configured.
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles: ["mailpit"]
+    ports:
+      - "127.0.0.1:8025:8025"
+    environment:
+      MP_MAX_MESSAGES: 500
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      target: dev
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    environment: *backend-env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - app-data:/data
+      - model-cache:/models:ro
+      - ./backend/app:/app/app
+      - ./backend/alembic:/app/alembic
+      - ./backend/tests:/app/tests
+      - ./backend/db:/app/db:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ./backend
+      target: dev
+    command: ["celery", "-A", "app.workers.celery_app", "worker", "--loglevel=INFO", "--concurrency=1"]
+    environment: *backend-env
+    # One job at a time; the model stays loaded between jobs. Caps memory so AI can't starve the DB.
+    mem_limit: 2560m
+    volumes:
+      - app-data:/data
+      - model-cache:/models
+      - ./backend/app:/app/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # Scheduler for periodic jobs (hourly media retention purge). Runs no tasks itself.
+  beat:
+    build:
+      context: ./backend
+      target: dev
+    command: ["celery", "-A", "app.workers.celery_app", "beat", "--loglevel=INFO", "--schedule", "/tmp/celerybeat-schedule"]
+    environment: *backend-env
+    volumes:
+      - ./backend/app:/app/app
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  redis-data:
+  # Uploaded media and generated files (storage step) and the dev mail outbox.
+  app-data:
+  # Downloaded AI model files (faster-whisper etc.), shared read-only with the api.
+  model-cache:
