@@ -90,5 +90,3 @@ export const notConnectedAuth: AuthProvider = {
   refreshSession: () => Promise.resolve(false),
   signOutLocally: () => Promise.resolve(),
 }
-
-export const auth: AuthProvider = notConnectedAuth

@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { CircleOff, CreditCard, Download, HardDrive, LogIn, ReceiptText, Trash2, UserRound } from "lucide-react"
 import { toast } from "sonner"
+import { SignedInProfileCard } from "@/components/account/signed-in-profile"
 import { useMounted } from "@/components/library/use-library"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -11,7 +12,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 import { clearAppData, exportAppData, formatBytes, summarizeAppData } from "@/lib/account/local-data"
-import { auth } from "@/lib/auth/schema"
+import { auth } from "@/lib/auth/provider"
+import { useAuthUser } from "@/lib/auth/use-auth-user"
 import { billing, findPlan, formatKrw } from "@/lib/billing/plans"
 import { downloadText } from "@/lib/download"
 
@@ -32,11 +34,13 @@ export function AccountView() {
 }
 
 function ProfileCard() {
+  const session = useAuthUser()
+  if (session.status === "signed-in") return <SignedInProfileCard user={session.user} />
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2"><UserRound className="size-4 text-link" aria-hidden /> 프로필 <Badge variant="outline">게스트</Badge></CardTitle>
-        <CardDescription>{auth.connected ? "로그인하면 여러 기기에서 설정을 이어서 쓸 수 있어요." : "로그인 서비스 연결 전이라 게스트로 이용 중이에요."}</CardDescription>
+        <CardDescription>{auth.connected ? "게스트로 이용 중이에요. 프로젝트는 아직 이 브라우저에만 저장돼요." : "로그인 서비스 연결 전이라 게스트로 이용 중이에요."}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-wrap gap-2">
         <Button variant="outline" nativeButton={false} render={<Link href="/login" />}><LogIn aria-hidden /> 로그인</Button>
