@@ -1,0 +1,26 @@
+# Playwright 전체 2026-12-06T03:03:54Z, workers=1, 재시도 없음, 운영 빌드 :3100 + 격리 백엔드 ca-pw(테스트 DB, AUTH_EMAIL_PROVIDER=mail)
+failed: GET /studio net::ERR_ABORTED
+failed: GET /api/v1/ai/status net::ERR_ABORTED
+failed: GET /api/v1/ai/jobs net::ERR_ABORTED
+failed: GET /jobs net::ERR_ABORTED
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+  ✓   7 [chromium] › e2e\auth.spec.ts:221:3 › accounts and email › profile name is saved; account deletion needs the email and password (7.8s)
+  ✓   8 [chromium] › e2e\errors.spec.ts:31:3 › errors and recovery › duplicate request, dropped connection, cancel and retry (1.2m)
+  ✓   9 [chromium] › e2e\errors.spec.ts:60:3 › errors and recovery › a failing save keeps the existing captions (521ms)
+  ✓  10 [chromium] › e2e\errors.spec.ts:72:3 › errors and recovery › an expired signed link is renewed (1.1s)
+  ✓  11 [chromium] › e2e\errors.spec.ts:86:3 › errors and recovery › another user cannot open the project or its AI result (5.3s)
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /settings/appearance net::ERR_ABORTED
+failed: GET /settings/captions net::ERR_ABORTED
+failed: GET /account net::ERR_ABORTED
+failed: GET /pricing net::ERR_ABORTED
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+  ✓  12 [chromium] › e2e\errors.spec.ts:99:3 › errors and recovery › an expired session shows the signed-out state (959ms)
+damaged media log: console: Failed to load resource: the server responded with a status of 404 (Not Found) | console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled. | failed: GET /_vercel/insights/script.js net::ERR_ABORTED | failed: GET /api/v1/projects net::ERR_ABORTED | failed: GET /library net::ERR_ABORTED | failed: GET /watch net::ERR_ABORTED | failed: GET /studio net::ERR_ABORTED | failed: GET /jobs net::ERR_ABORTED | console: Failed to load resource: the server responded with a status of 404 (Not Found) | console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled. | failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+  ✓  13 [chromium] › e2e\errors.spec.ts:107:1 › damaged media fails clearly (10.8s)
+  ✓  14 [chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked (11.6s)
+  14 passed (4.3m)

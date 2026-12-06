@@ -1,0 +1,8 @@
+# int-auth_link 시작 2026-12-05T16:56:56Z timeout=1500s args=tests/db/test_auth_link.py
+....                                                                     [100%]
+============================= slowest 5 durations ==============================
+0.39s setup    tests/db/test_auth_link.py::test_deleting_user_removes_all_their_data
+0.03s call     tests/db/test_auth_link.py::test_deleting_user_removes_all_their_data
+0.01s call     tests/db/test_auth_link.py::test_deleting_project_keeps_media_row_for_purge
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)

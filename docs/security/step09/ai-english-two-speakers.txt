@@ -1,0 +1,28 @@
+jobs: 77b79b79-d42b-4b0b-81de-1da4ae4c7f7b ffad4331-e188-4375-8cf4-19f6962da280 f95368eb-31aa-4b86-b66e-420c5faa74be
+job 77b79b79 status=needs-review media_seconds=11 kind=cues lang=en items=3 provider=whisper model=faster-whisper-small
+  cues=3 kinds={'dialogue': 3} speakers={None: 3}
+  invalid start/end=0 beyond media=0 empty=0 sorted=True duplicates=0 same-speaker/same-track overlaps=0
+  span 0.00s .. 9.68s
+     0.00-  1.32 dialogue             Welcome to Caption Access.
+     2.49-  5.15 dialogue             This short recording checks English speech recognition.
+     6.06-  9.68 dialogue             Captions help everyone follow the story, even without sound.
+job ffad4331 status=needs-review media_seconds=11 kind=cues lang=en items=3 provider=whisper model=faster-whisper-small
+  cues=3 kinds={'dialogue': 3} speakers={None: 3}
+  invalid start/end=0 beyond media=0 empty=0 sorted=True duplicates=0 same-speaker/same-track overlaps=0
+  span 0.00s .. 9.68s
+     0.00-  1.32 dialogue             Welcome to Caption Access.
+     2.49-  5.15 dialogue             This short recording checks English speech recognition.
+     6.06-  9.68 dialogue             Captions help everyone follow the story, even without sound.
+job f95368eb status=needs-review media_seconds=20 kind=cues lang=ko items=5 provider=whisper model=faster-whisper-small
+  cues=5 kinds={'dialogue': 5} speakers={'SPEAKER_01': 5}
+  invalid start/end=0 beyond media=0 empty=0 sorted=True duplicates=0 same-speaker/same-track overlaps=0
+  span 2.15s .. 18.14s
+     2.15-  3.19 dialogue  SPEAKER_01 안녕하세요.
+     4.38-  6.06 dialogue  SPEAKER_01 저는 두 번째 화자입니다.
+     7.05-  8.71 dialogue  SPEAKER_01 오늘 회의를 시작하겠습니다.
+    12.76- 13.80 dialogue  SPEAKER_01 좋습니다.
+    14.80- 18.14 dialogue  SPEAKER_01 자막의 화자 이름이 제대로 표시되는지 확인해 주세요.
+usage 77b79b79 transcription 11 settled
+usage f95368eb diarization 20 settled
+usage f95368eb transcription 20 settled
+usage ffad4331 transcription 11 settled

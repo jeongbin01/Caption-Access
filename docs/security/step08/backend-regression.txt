@@ -1,0 +1,10 @@
+# STEP 08 backend regression (api container, 2026-12-05)
+# line1: unit (DB/Redis disabled)  line2: RUN_INTEGRATION=1 on caption_access_test + Redis db 5  line3-5: ruff
+217 passed, 164 skipped, 1 warning in 2454.56s (0:40:54)
+376 passed, 5 skipped, 1 warning in 173.93s (0:02:53)
+All checks passed!
+
+4 files would be reformatted, 125 files already formatted
+
+[exited with code 0]
+# after ruff format of 4 STEP 08 files: ruff check pass, 129 files formatted; affected tests rerun -> see rerun-after-format.txt

@@ -1,0 +1,233 @@
+
+Running 10 tests using 1 worker
+
+[1/10] [chromium] › e2e\ai-studio.spec.ts:37:3 › AI CC in the studio › A. full AI analysis from the browser
+[chromium] › e2e\ai-studio.spec.ts:37:3 › AI CC in the studio › A. full AI analysis from the browser
+stages shown: 대기 중처리 순서를 기다리고 있어요. → 분석 요청 준비 → 음성 인식 중 → 화자 분리 중 → 검토 필요
+progress shown: 0, 10, 67, 70, 80, 84
+
+summary: {"음성":6,"화자":1,"효과음":2,"음악":2}
+
+[2/10] [chromium] › e2e\ai-studio.spec.ts:75:3 › AI CC in the studio › B. review, edit, apply, duplicate guard, undo/redo
+[3/10] [chromium] › e2e\ai-studio.spec.ts:154:3 › AI CC in the studio › C. save, reload, sign out/in, export and re-import
+[chromium] › e2e\ai-studio.spec.ts:154:3 › AI CC in the studio › C. save, reload, sign out/in, export and re-import
+console/network log (41):
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.117.woff2 net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.118.woff2 net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.111.woff2 net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /api/v1/projects net::ERR_ABORTED
+failed: GET /library net::ERR_ABORTED
+failed: GET /watch net::ERR_ABORTED
+failed: GET /studio net::ERR_ABORTED
+failed: GET /jobs net::ERR_ABORTED
+failed: GET /watch net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /settings/captions net::ERR_ABORTED
+failed: GET /account net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /api/v1/projects net::ERR_ABORTED
+failed: GET /library net::ERR_ABORTED
+failed: GET /watch net::ERR_ABORTED
+failed: GET /studio net::ERR_ABORTED
+failed: GET /jobs net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+
+[4/10] [chromium] › e2e\errors.spec.ts:31:3 › errors and recovery › duplicate request, dropped connection, cancel and retry
+[chromium] › e2e\errors.spec.ts:31:3 › errors and recovery › duplicate request, dropped connection, cancel and retry
+console/network log (19):
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.117.woff2 net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+failed: GET /s/notosanskr/v40/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.115.woff2 net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /library net::ERR_ABORTED
+failed: GET /watch net::ERR_ABORTED
+failed: GET /studio net::ERR_ABORTED
+failed: GET /jobs net::ERR_ABORTED
+failed: GET /library net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 409 (Conflict)
+failed: POST /api/v1/ai/jobs/ee46fd79-95ee-4882-871e-66984df72d17/cancel net::ERR_CONNECTION_FAILED
+console: Failed to load resource: net::ERR_CONNECTION_FAILED
+
+fixtures: e2e\.fixtures
+
+  1) [chromium] › e2e\errors.spec.ts:31:3 › errors and recovery › duplicate request, dropped connection, cancel and retry 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: 'AI 자막' }).getByLabel('최근 AI 분석 작업')
+    Expected substring: "취소됨"
+    Received string:    "검토 필요"
+    Timeout: 15000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: 'AI 자막' }).getByLabel('최근 AI 분석 작업') with timeout 15000ms
+      - waiting for getByRole('region', { name: 'AI 자막' }).getByLabel('최근 AI 분석 작업')
+        7 × locator resolved to <div aria-label="최근 AI 분석 작업" class="flex flex-col gap-1.5 rounded-lg border border-border p-2.5 text-xs">…</div>
+          - unexpected value "음성 인식 중10%x 취소"
+        8 × locator resolved to <div aria-label="최근 AI 분석 작업" class="flex flex-col gap-1.5 rounded-lg border border-border p-2.5 text-xs">…</div>
+          - unexpected value "화자 분리 중67%x 취소"
+        4 × locator resolved to <div aria-label="최근 AI 분석 작업" class="flex flex-col gap-1.5 rounded-lg border border-border p-2.5 text-xs">…</div>
+          - unexpected value "화자 분리 중69%x 취소"
+        4 × locator resolved to <div aria-label="최근 AI 분석 작업" class="flex flex-col gap-1.5 rounded-lg border border-border p-2.5 text-xs">…</div>
+          - unexpected value "화자 분리 중77%x 취소"
+        4 × locator resolved to <div aria-label="최근 AI 분석 작업" class="flex flex-col gap-1.5 rounded-lg border border-border p-2.5 text-xs">…</div>
+          - unexpected value "화자 분리 중82%x 취소"
+        6 × locator resolved to <div aria-label="최근 AI 분석 작업" class="flex flex-col gap-1.5 rounded-lg border border-border p-2.5 text-xs">…</div>
+          - unexpected value "검토 필요"
+
+
+      50 |     if (await card.getByRole("button", { name: "취소" }).isVisible()) {
+      51 |       await card.getByRole("button", { name: "취소" }).click()
+    > 52 |       await expect(card).toContainText("취소됨")
+         |                          ^
+      53 |       await card.getByRole("button", { name: "다시 시도" }).click()
+      54 |       await expect(card).not.toContainText("취소됨")
+      55 |     }
+        at C:\Caption-Access\e2e\errors.spec.ts:52:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\error-context.md
+
+    Error Context: test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\error-context.md
+
+    Error Context: test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/10] [chromium] › e2e\errors.spec.ts:60:3 › errors and recovery › a failing save keeps the existing captions
+[6/10] [chromium] › e2e\errors.spec.ts:72:3 › errors and recovery › an expired signed link is renewed
+[7/10] [chromium] › e2e\errors.spec.ts:86:3 › errors and recovery › another user cannot open the project or its AI result
+[8/10] [chromium] › e2e\errors.spec.ts:99:3 › errors and recovery › an expired session shows the signed-out state
+[9/10] [chromium] › e2e\errors.spec.ts:107:1 › damaged media fails clearly
+[chromium] › e2e\errors.spec.ts:107:1 › damaged media fails clearly
+fixtures: e2e\.fixtures
+
+  2) [chromium] › e2e\errors.spec.ts:107:1 › damaged media fails clearly ───────────────────────────
+
+    Test timeout of 480000ms exceeded.
+
+    Error: page.waitForURL: Test timeout of 480000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation to "**/dashboard" until "load"
+    ============================================================
+
+       at helpers.ts:30
+
+      28 |   await page.getByLabel("비밀번호", { exact: true }).fill(PASSWORD)
+      29 |   await page.getByRole("button", { name: "로그인", exact: true }).click()
+    > 30 |   await page.waitForURL("**/dashboard")
+         |              ^
+      31 | }
+      32 |
+      33 | /** New project from a local video (the file stays in the browser until it is uploaded). */
+        at login (C:\Caption-Access\e2e\helpers.ts:30:14)
+        at C:\Caption-Access\e2e\errors.spec.ts:109:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\errors-damaged-media-fails-clearly-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\errors-damaged-media-fails-clearly-chromium\error-context.md
+
+    Error Context: test-results\errors-damaged-media-fails-clearly-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\errors-damaged-media-fails-clearly-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\errors-damaged-media-fails-clearly-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[10/10] [chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked
+[chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked
+
+
+fixtures: e2e\.fixtures
+
+  3) [chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked ─────────
+
+    Test timeout of 480000ms exceeded.
+
+    Error: page.waitForURL: Test timeout of 480000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation to "**/dashboard" until "load"
+      navigated to "http://localhost:3100/login?email=e2e-ai-pw-e400a426%40example.com&password=***
+    ============================================================
+
+       at helpers.ts:30
+
+      28 |   await page.getByLabel("비밀번호", { exact: true }).fill(PASSWORD)
+      29 |   await page.getByRole("button", { name: "로그인", exact: true }).click()
+    > 30 |   await page.waitForURL("**/dashboard")
+         |              ^
+      31 | }
+      32 |
+      33 | /** New project from a local video (the file stays in the browser until it is uploaded). */
+        at login (C:\Caption-Access\e2e\helpers.ts:30:14)
+        at C:\Caption-Access\e2e\errors.spec.ts:135:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\error-context.md
+
+    Error Context: test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+{"deleted": 5}
+  3 failed
+    [chromium] › e2e\errors.spec.ts:31:3 › errors and recovery › duplicate request, dropped connection, cancel and retry 
+    [chromium] › e2e\errors.spec.ts:107:1 › damaged media fails clearly ────────────────────────────
+    [chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked ──────────
+  4 did not run
+  3 passed (18.0m)

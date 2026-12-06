@@ -1,0 +1,8 @@
+# 12:17:42 ruff check
+All checks passed!
+# ruff format --check
+134 files already formatted
+# 12:18:03 pytest RUN_INTEGRATION=1 (ca-pw, test DB caption_access_test, Redis db 5)
+exit=0  (주의: 이 exit는 tail의 값. pytest는 내부 timeout 1400초에 걸려 요약 없이 중단됨 → 무효, 재실행)
+# 12:41:31 done
+# 12:42:39 pytest RUN_INTEGRATION=1 재실행 (ca-pw, test DB, Redis db 5, 내부 timeout 3600초, 전체 로그 /tmp/s09-int.log)

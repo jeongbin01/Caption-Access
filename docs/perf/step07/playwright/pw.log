@@ -1,0 +1,249 @@
+
+Running 10 tests using 1 worker
+
+[1/10] [chromium] › e2e\ai-studio.spec.ts:37:3 › AI CC in the studio › A. full AI analysis from the browser
+[chromium] › e2e\ai-studio.spec.ts:37:3 › AI CC in the studio › A. full AI analysis from the browser
+console/network log (20):
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET / net::ERR_ABORTED
+failed: GET /pricing net::ERR_ABORTED
+failed: GET /login net::ERR_ABORTED
+failed: GET /dashboard net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /api/v1/projects net::ERR_ABORTED
+failed: GET /library net::ERR_ABORTED
+failed: GET /watch net::ERR_ABORTED
+failed: GET /studio net::ERR_ABORTED
+failed: GET /jobs net::ERR_ABORTED
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: GET /api/v1/me net::ERR_CONNECTION_REFUSED
+console: Failed to load resource: net::ERR_CONNECTION_REFUSED
+
+  1) [chromium] › e2e\ai-studio.spec.ts:37:3 › AI CC in the studio › A. full AI analysis from the browser 
+
+    Test timeout of 480000ms exceeded.
+
+    Error: locator.waitFor: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('button', { name: '동의하고 올리기' }).or(locator('[data-sonner-toast]').filter({ hasText: /계정에 저장했어요/ }).last()).first() to be visible
+
+
+       at helpers.ts:49
+
+      47 |   await page.getByRole("button", { name: `연결된 ‘${name}’ 올리기` }).click()
+      48 |   const consent = page.getByRole("button", { name: "동의하고 올리기" })
+    > 49 |   await consent.or(toast(page, /계정에 저장했어요/)).first().waitFor()
+         |                                                      ^
+      50 |   if (await consent.isVisible()) await consent.click()
+      51 |   await expect(toast(page, /계정에 저장했어요/)).toBeVisible({ timeout: 60_000 })
+      52 |   await page.keyboard.press("Escape")
+        at uploadConnected (C:\Caption-Access\e2e\helpers.ts:49:54)
+        at C:\Caption-Access\e2e\ai-studio.spec.ts:50:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ai-studio-AI-CC-in-the-stu-6ae60-I-analysis-from-the-browser-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\ai-studio-AI-CC-in-the-stu-6ae60-I-analysis-from-the-browser-chromium\error-context.md
+
+    Error Context: test-results\ai-studio-AI-CC-in-the-stu-6ae60-I-analysis-from-the-browser-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ai-studio-AI-CC-in-the-stu-6ae60-I-analysis-from-the-browser-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\ai-studio-AI-CC-in-the-stu-6ae60-I-analysis-from-the-browser-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[2/10] [chromium] › e2e\ai-studio.spec.ts:75:3 › AI CC in the studio › B. review, edit, apply, duplicate guard, undo/redo
+[3/10] [chromium] › e2e\ai-studio.spec.ts:154:3 › AI CC in the studio › C. save, reload, sign out/in, export and re-import
+[4/10] [chromium] › e2e\errors.spec.ts:31:3 › errors and recovery › duplicate request, dropped connection, cancel and retry
+[chromium] › e2e\errors.spec.ts:31:3 › errors and recovery › duplicate request, dropped connection, cancel and retry
+console/network log (5):
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+console: Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.
+failed: GET /_vercel/insights/script.js net::ERR_ABORTED
+failed: POST /api/v1/auth/login net::ERR_CONNECTION_REFUSED
+console: Failed to load resource: net::ERR_CONNECTION_REFUSED
+
+fixtures: e2e\.fixtures
+
+  2) [chromium] › e2e\errors.spec.ts:31:3 › errors and recovery › duplicate request, dropped connection, cancel and retry 
+
+    "beforeAll" hook timeout of 480000ms exceeded.
+
+      16 |   let projectId = ""
+      17 |
+    > 18 |   test.beforeAll(async ({ browser }) => {
+         |        ^
+      19 |     context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "ko-KR" })
+      20 |     page = await context.newPage()
+      21 |     log = watch(page)
+        at C:\Caption-Access\e2e\errors.spec.ts:18:8
+
+    Error: page.waitForURL: Target page, context or browser has been closed
+    =========================== logs ===========================
+    waiting for navigation to "**/dashboard" until "load"
+    ============================================================
+
+       at helpers.ts:30
+
+      28 |   await page.getByLabel("비밀번호", { exact: true }).fill(PASSWORD)
+      29 |   await page.getByRole("button", { name: "로그인", exact: true }).click()
+    > 30 |   await page.waitForURL("**/dashboard")
+         |              ^
+      31 | }
+      32 |
+      33 | /** New project from a local video (the file stays in the browser until it is uploaded). */
+        at login (C:\Caption-Access\e2e\helpers.ts:30:14)
+        at C:\Caption-Access\e2e\errors.spec.ts:22:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\error-context.md
+
+    Error Context: test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\error-context.md
+
+    Error Context: test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\errors-errors-and-recovery-4fe75-connection-cancel-and-retry-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/10] [chromium] › e2e\errors.spec.ts:60:3 › errors and recovery › a failing save keeps the existing captions
+[6/10] [chromium] › e2e\errors.spec.ts:72:3 › errors and recovery › an expired signed link is renewed
+[7/10] [chromium] › e2e\errors.spec.ts:86:3 › errors and recovery › another user cannot open the project or its AI result
+[8/10] [chromium] › e2e\errors.spec.ts:99:3 › errors and recovery › an expired session shows the signed-out state
+[9/10] [chromium] › e2e\errors.spec.ts:107:1 › damaged media fails clearly
+[chromium] › e2e\errors.spec.ts:107:1 › damaged media fails clearly
+fixtures: e2e\.fixtures
+
+  3) [chromium] › e2e\errors.spec.ts:107:1 › damaged media fails clearly ───────────────────────────
+
+    Test timeout of 480000ms exceeded.
+
+    Error: locator.click: Test timeout of 480000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Users\<user>\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\<user>\AppData\Local\Temp\playwright_chromiumdev_profile-3zgp0U --remote-debugging-pipe --no-startup-window
+    <launched> pid=21952
+    [pid=21952][err] [1205/024122.212:ERROR:net\socket\tcp_socket_win.cc:1148] connect failed: 10014
+    [pid=21952][err] [1205/024122.214:ERROR:net\socket\tcp_socket_win.cc:1148] connect failed: 10014
+    [pid=21952][err] [1205/024122.999:ERROR:net\socket\tcp_socket_win.cc:1148] connect failed: 10014
+    [pid=21952][err] [1205/024123.013:INFO:CONSOLE:1] "[Vercel Web Analytics] Failed to load script from /_vercel/insights/script.js. Be sure to enable Web Analytics for your project and deploy again. See https://vercel.com/docs/analytics/quickstart for more information.", source: http://localhost:3100/_next/static/chunks/3z8_p05h_m-pi.js (1)
+    [pid=21952][err] [1205/024129.803:INFO:CONSOLE:0] "Refused to execute script from 'http://localhost:3100/_vercel/insights/script.js' because its MIME type ('text/plain') is not executable, and strict MIME type checking is enabled.", source: http://localhost:3100/studio (0)
+    [pid=21952][err] [1205/024129.859:INFO:CONSOLE:1] "[Vercel Web Analytics] Failed to load script from /_vercel/insights/script.js. Be sure to enable Web Analytics for your project and deploy again. See https://vercel.com/docs/analytics/quickstart for more information.", source: http://localhost:3100/_next/static/chunks/3z8_p05h_m-pi.js (1)
+    [pid=21952][err] [1205/024137.074:ERROR:net\socket\tcp_socket_win.cc:1148] connect failed: 10014
+    [pid=21952] <gracefully close start>
+    Call log:
+      - waiting for getByRole('dialog', { name: 'AI 자막 생성 요청' }).getByRole('button', { name: '전체 CC 자막 분석 선택' })
+        - locator resolved to <button disabled tabindex="0" type="button" data-disabled="" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center border bg-clip-padding font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-inva…>…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        880 × waiting for element to be visible, enabled and stable
+            - element is not enabled
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+       at helpers.ts:66
+
+      64 |   const dialog = page.getByRole("dialog", { name: "AI 자막 생성 요청" })
+      65 |   await dialog.getByLabel("음성 언어").selectOption(language)
+    > 66 |   await dialog.getByRole("button", { name: "전체 CC 자막 분석 선택" }).click()
+         |                                                                ^
+      67 |   await dialog.getByRole("button", { name: "요청하기" }).click()
+      68 |   await expect(dialog).toBeHidden()
+      69 |   return panel
+        at requestFullCc (C:\Caption-Access\e2e\helpers.ts:66:64)
+        at C:\Caption-Access\e2e\errors.spec.ts:123:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\errors-damaged-media-fails-clearly-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\errors-damaged-media-fails-clearly-chromium\error-context.md
+
+    Error Context: test-results\errors-damaged-media-fails-clearly-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\errors-damaged-media-fails-clearly-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\errors-damaged-media-fails-clearly-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[10/10] [chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked
+[chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked
+
+
+fixtures: e2e\.fixtures
+
+  4) [chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked ─────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3100/login
+    Call log:
+      - navigating to "http://localhost:3100/login", waiting until "load"
+
+
+       at helpers.ts:26
+
+      24 |
+      25 | export async function login(page: Page, email: string) {
+    > 26 |   await page.goto("/login")
+         |              ^
+      27 |   await page.getByLabel("이메일").fill(email)
+      28 |   await page.getByLabel("비밀번호", { exact: true }).fill(PASSWORD)
+      29 |   await page.getByRole("button", { name: "로그인", exact: true }).click()
+        at login (C:\Caption-Access\e2e\helpers.ts:26:14)
+        at C:\Caption-Access\e2e\errors.spec.ts:135:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\error-context.md
+
+    Error Context: test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\errors-monthly-limit-reached-the-request-is-blocked-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+{"deleted": 5}
+  4 failed
+    [chromium] › e2e\ai-studio.spec.ts:37:3 › AI CC in the studio › A. full AI analysis from the browser 
+    [chromium] › e2e\errors.spec.ts:31:3 › errors and recovery › duplicate request, dropped connection, cancel and retry 
+    [chromium] › e2e\errors.spec.ts:107:1 › damaged media fails clearly ────────────────────────────
+    [chromium] › e2e\errors.spec.ts:132:1 › monthly limit reached: the request is blocked ──────────
+  6 did not run

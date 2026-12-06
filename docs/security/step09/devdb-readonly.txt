@@ -1,0 +1,7 @@
+SET
+users | 2 | 0 | 2026-11-30 12:55:26.987769+00
+projects | 2 |  | 2026-12-02 12:34:55.7943+00
+media | 0 |  | 
+ai_jobs | 0 |  | 
+caption_cues | 0 |  | 
+auth_sessions created since 2026-12-05 11:00 UTC | 3 |  | 2026-12-05 11:54:20.84608+00

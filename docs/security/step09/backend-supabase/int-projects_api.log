@@ -1,0 +1,8 @@
+# int-projects_api 시작 2026-12-05T19:04:42Z timeout=1500s args=tests/db/test_projects_api.py
+.........................                                                [100%]
+============================= slowest 5 durations ==============================
+6.28s call     tests/db/test_projects_api.py::test_three_thousand_cues
+0.97s setup    tests/db/test_projects_api.py::test_create_with_client_id_and_cues_roundtrip
+0.93s call     tests/db/test_projects_api.py::test_create_is_idempotent_for_same_id
+0.88s call     tests/db/test_projects_api.py::test_other_user_gets_404_everywhere
+0.87s call     tests/db/test_projects_api.py::test_patch_cannot_upsert_and_delete_same_cue

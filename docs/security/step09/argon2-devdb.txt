@@ -1,0 +1,4 @@
+SET
+users | password_changed_at
+users | password_hash
+$argon2id$ | 2

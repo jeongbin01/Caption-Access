@@ -1,0 +1,45 @@
+# unit 시작 2026-12-05T18:49:11Z timeout=3000s args=tests
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 16%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 33%]
+sssssssssssssssssssssssssssssss......................................... [ 50%]
+................................ssss.................................... [ 67%]
+........................................................................ [ 84%]
+...................................................................      [100%]
+=============================== warnings summary ===============================
+tests/test_security.py::test_rejects_alg_none_and_other_algorithms
+  /usr/local/lib/python3.11/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 51 bytes long, which is below the minimum recommended length of 64 bytes for SHA512. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 5 durations ==============================
+522.27s call     tests/test_diarization_process.py::test_child_process_gives_the_in_process_result
+7.86s call     tests/test_captions.py::test_whisper_unavailable_without_model
+6.00s call     tests/test_errors.py::test_validation_error_lists_fields_without_echoing_input
+5.38s call     tests/test_config.py::test_docs_can_be_disabled
+5.03s call     tests/test_ai_audio.py::test_forged_short_duration_is_measured_by_decoded_audio
+=========================== short test summary info ============================
+SKIPPED [33] tests/db/test_ai_jobs.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [14] tests/db/test_auth_api.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [6] tests/db/test_auth_emails.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [4] tests/db/test_auth_link.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [15] tests/db/test_auth_supabase.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [7] tests/db/test_constraints.py:29: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [13] tests/db/test_constraints.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [3] tests/db/test_constraints.py:74: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [2] tests/db/test_csrf_sweep.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [2] tests/db/test_data_lifecycle.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [1] tests/db/test_idor_sweep.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [8] tests/db/test_me_db.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [3] tests/db/test_me_db.py:49: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [7] tests/db/test_media_api.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [5] tests/db/test_migration_safety.py: RUN_SCRATCH_DB=1 이 아니면 건너뜀 (DB 생성/삭제)
+SKIPPED [14] tests/db/test_projects_api.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [11] tests/db/test_projects_api.py:94: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [10] tests/db/test_rls.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [9] tests/db/test_schema.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [4] tests/db/test_settings_api.py: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [4] tests/db/test_settings_api.py:73: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [1] tests/test_integration_services.py:18: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [1] tests/test_integration_services.py:24: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [1] tests/test_integration_services.py:30: RUN_INTEGRATION=1 이 아니면 건너뜀
+SKIPPED [1] tests/test_integration_services.py:38: RUN_INTEGRATION=1 이 아니면 건너뜀

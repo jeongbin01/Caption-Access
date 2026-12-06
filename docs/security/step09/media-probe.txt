@@ -1,0 +1,9 @@
+PASS project created from a local video and saved to the account (1085ms) :: id in list: true
+PASS audio upload (WAV) with consent and progress, then listed (1858ms) :: listed with play/delete controls
+PASS upload cancel while sending (upload throttled to 16 KB/s) (4212ms) :: nothing stored after cancel
+PASS disguised file (text named .mp4) is refused with a message (454ms) :: 지원하지 않는 파일 형식이에요. MP3·WAV·M4A·AAC·OGG·FLAC·WebM 오디오나 MP4·MOV·WebM 영상을 올려 주세요.
+PASS audio playback and seek through the signed link (Range) (2029ms) :: {"src":"/api/v1/media","duration":14,"played":1.428698,"target":7,"after":7.009893,"error":null,"rangeResponses206":3}
+PASS signed link: headers, tampered signature refused (76ms) :: {"range":206,"tampered":403,"nosniff":"nosniff","csp":"default-src 'none'; sandbox","referrer":"no-referrer"}
+PASS project rename, detail and re-open after reload (1497ms) :: renamed title visible in the library; studio re-opens
+PASS media delete from the dialog (1520ms) :: media after delete: 404
+PASS project delete; another request for it is 404 (93ms) :: delete 204, then 404

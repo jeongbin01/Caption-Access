@@ -1,0 +1,40 @@
+# 09-02 infra 2026-12-05T11:15:04Z
+compose config: OK
+api Up 16 hours
+beat Up 14 hours
+mailpit Up 16 hours (healthy)
+postgres Up 16 hours (healthy)
+redis Up 16 hours (healthy)
+worker Up 14 hours
+http://127.0.0.1:8000/api/v1/health -> 200 0.345534s
+http://127.0.0.1:8000/api/v1/health/ready -> 200 0.202161s
+http://[::1]:3000/ -> 200 1.517185s
+http://127.0.0.1:3000/ -> 200 0.475576s
+http://localhost:3000/ -> 200 0.496757s
+pg_isready: ok
+redis: PONG
+1 node online.
+'name': 'celery' 
+ "max-concurrency": 1,
+ "prefetch_count": 1,
+beat schedule:
+  media-purge-expired media.purge_expired 3600
+  ai-recover-stale ai.recover_stale 300
+[2026-12-05 11:04:29,707: INFO/MainProcess] Scheduler: Sending due task ai-recover-stale (ai.recover_stale)
+[2026-12-05 11:09:29,788: INFO/MainProcess] Scheduler: Sending due task ai-recover-stale (ai.recover_stale)
+[2026-12-05 11:10:27,151: INFO/MainProcess] Scheduler: Sending due task media-purge-expired (media.purge_expir
+[2026-12-05 11:14:29,868: INFO/MainProcess] Scheduler: Sending due task ai-recover-stale (ai.recover_stale)
+Task media.purge_expired succeeded in 0.08857709900075861 {'skipped': False, 'purged': 0, 'failed': 0, 'protected': 0, 'batches': 1}
+Task ai.recover_stale succeeded in 0.12563228700128093 {'skipped': False, 'requeued': 0, 'failed': 0, 'resent': 0}
+--- models
+whisper small: ready /models/whisper/models--Systran--faster-whisper-small/snapshots/536b0662742c02347bc0e980a01041f333bce120
+diarization segmentation (pyannote 3.0, MIT): ready /models/diarization/sherpa-onnx-pyannote-segmentation-3-0/model.onnx (6.0 MB, sha256 220ad67ca923bef2…)
+diarization embedding 3dspeaker-eres2net-base [active] (Apache-2.0 (ModelScope iic/speech_eres2net_base_sv_zh-cn_3dspeaker_16k)): ready /models/diarization/3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx (39.6 MB, sha256 f1ee61be04000b50…)
+diarization embedding wespeaker-resnet34 (Follows the VoxCeleb dataset terms (CC BY 4.0, 'for research purposes'): unclear for commercial use): ready /models/diarization/wespeaker_en_voxceleb_resnet34_LM.onnx (26.5 MB, sha256 e9848563da86f263…)
+sound events ced-tiny int8 (Apache-2.0, mispeech/ced-tiny): ready /models/sound/sherpa-onnx-ced-tiny-audio-tagging-2024-04-19/model.int8.onnx (6.1 MB, sha256 73aa22e783115f6a…)
+--- storage
+provider local path exists True writable True
+owners 3
+--- limits
+worker mem_limit=2684354560 user=appuser
+AI_MAX_MEDIA_SECONDS 1800 MAX_UPLOAD_MB 500 ORT_DISABLE_TELEMETRY(after app.ai import) 1

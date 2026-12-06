@@ -1,0 +1,19 @@
+00:19:56 send-task-7ed30c41-86c6-4ea6-bf56-ab48073a7760
+edd78fa3-23a7-449b-ba60-c803ea59563b
+00:21:43 restart-worker
+00:21:52 recover-stale
+Recovered 1 stale AI job(s): 1 requeued, 0 failed
+{'skipped': False, 'requeued': 1, 'failed': 0}
+00:29:11 stop-redis
+00:29:38 start-redis
+00:33:14 recover-stale
+{'skipped': False, 'requeued': 0, 'failed': 0}
+mv: cannot stat './flags/recover-now.request': No such file or directory
+01:00:31 recover-now
+mv: cannot stat './flags/recover-now.request': No such file or directory
+01:00:32 recover-now
+mv: cannot stat './flags/hide-file.request': No such file or directory
+01:11:54 hide-file
+01:11:54 hide-file
+mv: cannot stat '/perf/storage/7f8439fc-f22c-4419-9555-b0530d56e064/93156fac-395c-477d-a689-c7b945dca820.m4a': No such file or directory
+01:11:58 unhide-file

@@ -1,0 +1,31 @@
+--- 프로세스 시작 전: 전체 5, 좀비 0
+         1 ppid=0      S /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001
+        11 ppid=1      S /usr/local/bin/python3.11 /usr/local/bin/celery -A app.workers.celery_app worker --loglevel=INFO --concurrency
+       109 ppid=11     S /usr/local/bin/python3.11 /usr/local/bin/celery -A app.workers.celery_app worker --loglevel=INFO --concurrency
+     10536 ppid=0      S sh -c export DATABASE_URL="$(printf %s "$DATABASE_URL" | sed "s#/[^/]*\$#/caption_access_test#")"; cd /app && 
+     10545 ppid=10536  S timeout 1500 python /tmp/cancel_probe.py
+PASS  login e2e-ai-pw-s09c… (200)
+FAIL  [transcription] 해당 단계에서 실행 중  (status=processing stage=preparing progress=0.0)
+PASS  [transcription] 취소 요청 200·canceled  (200)
+PASS  [transcription] 취소 후 AI 자식 프로세스 0  (0.0s 뒤, 남음 0)
+PASS  [transcription] 워커가 실행 중 취소를 감지(로그)
+PASS  [transcription] 작업 임시 폴더 정리됨(/tmp/ai-19b477d5…)
+FAIL  [diarization] 해당 단계에서 실행 중  (status=processing stage=preparing progress=0.0)
+FAIL  [diarization] 화자 분리 자식 프로세스가 실제로 떠 있었음  (max=0)
+PASS  [diarization] 취소 요청 200·canceled  (200)
+PASS  [diarization] 취소 후 AI 자식 프로세스 0  (0.0s 뒤, 남음 0)
+PASS  [diarization] 워커가 실행 중 취소를 감지(로그)
+PASS  [diarization] 작업 임시 폴더 정리됨(/tmp/ai-5089ccf9…)
+--- 프로세스 취소 뒤: 전체 5, 좀비 0
+         1 ppid=0      S /usr/local/bin/python3.11 /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8001
+        11 ppid=1      S /usr/local/bin/python3.11 /usr/local/bin/celery -A app.workers.celery_app worker --loglevel=INFO --concurrency
+       109 ppid=11     S /usr/local/bin/python3.11 /usr/local/bin/celery -A app.workers.celery_app worker --loglevel=INFO --concurrency
+     10536 ppid=0      S sh -c export DATABASE_URL="$(printf %s "$DATABASE_URL" | sed "s#/[^/]*\$#/caption_access_test#")"; cd /app && 
+     10545 ppid=10536  S timeout 1500 python /tmp/cancel_probe.py
+PASS  좀비 프로세스 0  ([])
+PASS  고아 프로세스(PID 1에 입양된 AI·ffmpeg) 0  ([(11, '/usr/local/bin/python3.11 /usr/local/bin/celery -A app.worke')])
+--- 사용량 기록: [('19b477d5', 'transcription', 'released', 1, 272), ('5089ccf9', 'diarization', 'released', 1, 272), ('5089ccf9', 'transcription', 'released', 1, 272)]
+PASS  취소 작업 19b477d5 사용량: reserved·settled 없음(모두 released), 기능별 행 1개(중복 정산 없음)  ([('transcription', 'released', 1, 272)])
+PASS  취소 작업 5089ccf9 사용량: reserved·settled 없음(모두 released), 기능별 행 1개(중복 정산 없음)  ([('diarization', 'released', 1, 272), ('transcription', 'released', 1, 272)])
+--- /ai/usage: {'period_month': '2026-12-01', 'reserved_seconds': 0, 'settled_seconds': 0, 'limit_seconds': 36000}
+# 결과: 12/15 PASS, 실패: ['[transcription] 해당 단계에서 실행 중', '[diarization] 해당 단계에서 실행 중', '[diarization] 화자 분리 자식 프로세스가 실제로 떠 있었음']

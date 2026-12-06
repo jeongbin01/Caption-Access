@@ -1,0 +1,39 @@
+2026-12-05 11:27:20,937 WARNING [0ce65aa314604ab5a6af1bb58e5cd945] app.security: Rate limiting is disabled (RATE_LIMIT_ENABLED=false); development only
+2026-12-05 11:27:21,262 INFO [0ce65aa314604ab5a6af1bb58e5cd945] app.security: Account created user_id=33de8321-3a9a-40b0-9b93-c626ba4b4d84
+2026-12-05 11:27:21,269 INFO [-] httpx2: HTTP Request: POST http://testserver/api/v1/auth/register "HTTP/1.1 202 Accepted"
+2026-12-05 11:27:21,741 ERROR [0ce65aa314604ab5a6af1bb58e5cd945] app.mail: Email delivery failed via smtp.naver.com (authentication failed, transient=False)
+2026-12-05 11:27:24,775 INFO [-] httpx2: HTTP Request: POST http://testserver/api/v1/auth/resend-verification "HTTP/1.1 202 Accepted"
+2026-12-05 11:27:25,031 ERROR [3c26c21cfa7144b2b35cca96ab25cfe1] app.mail: Email delivery failed via smtp.naver.com (authentication failed, transient=False)
+2026-12-05 11:27:25,066 INFO [-] httpx2: HTTP Request: POST http://testserver/api/v1/auth/verify-email "HTTP/1.1 400 Bad Request"
+2026-12-05 11:27:25,080 INFO [66388124e2b346a38514844c623661c2] app.security: Email verified user_id=33de8321-3a9a-40b0-9b93-c626ba4b4d84
+2026-12-05 11:27:25,098 INFO [-] httpx2: HTTP Request: POST http://testserver/api/v1/auth/verify-email "HTTP/1.1 204 No Content"
+2026-12-05 11:27:25,111 INFO [-] httpx2: HTTP Request: POST http://testserver/api/v1/auth/verify-email "HTTP/1.1 400 Bad Request"
+2026-12-05 11:27:28,138 INFO [f408aa26529647898757e836009f9078] app.security: Password reset requested user_id=33de8321-3a9a-40b0-9b93-c626ba4b4d84
+2026-12-05 11:27:28,156 INFO [-] httpx2: HTTP Request: POST http://testserver/api/v1/auth/forgot-password "HTTP/1.1 202 Accepted"
+2026-12-05 11:27:28,441 ERROR [f408aa26529647898757e836009f9078] app.mail: Email delivery failed via smtp.naver.com (authentication failed, transient=False)
+2026-12-05 11:27:28,684 INFO [5b3968913dd04e87a9106e873a0528e2] app.security: Password reset completed; all sessions revoked user_id=33de8321-3a9a-40b0-9b93-c626ba4b4d84
+2026-12-05 11:27:28,702 INFO [-] httpx2: HTTP Request: POST http://testserver/api/v1/auth/reset-password "HTTP/1.1 204 No Content"
+2026-12-05 11:27:28,724 INFO [-] httpx2: HTTP Request: POST http://testserver/api/v1/auth/reset-password "HTTP/1.1 400 Bad Request"
+2026-12-05 11:27:29,010 WARNING [91a9b548516648b2af98e388ac06ebb8] app.security: Login failed user_id=33de8321-3a9a-40b0-9b93-c626ba4b4d84
+2026-12-05 11:27:29,012 INFO [-] httpx2: HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 401 Unauthorized"
+2026-12-05 11:27:29,370 INFO [c815aab4e245493eb9241df89d226719] app.security: Login succeeded user_id=33de8321-3a9a-40b0-9b93-c626ba4b4d84
+2026-12-05 11:27:29,402 INFO [-] httpx2: HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 200 OK"
+SMTP host=smtp.naver.com port=587 ssl=False starttls=True link base=http://localhost:3100
+register: 202
+resend: 202
+verify old link: 400
+verify new link: 204
+verify new link again: 400
+forgot: 202
+reset: 204
+reset again: 400
+login old password: 401
+login new password: 200
+test account removed: 1
+SMTP-FAILED authentication failed transient=False: [Caption Access] 이메일 주소를 인증해 주세요
+SMTP-FAILED authentication failed transient=False: [Caption Access] 인증 메일을 다시 보내 드려요
+SMTP-FAILED authentication failed transient=False: [Caption Access] 비밀번호 재설정 안내
+kept-local: [Caption Access] 비밀번호가 변경되었어요
+mail 1: type=multipart/alternative from-name='Caption Access' html=3761B text=351B remote-img=False viewport=True expiry=True not-you=True
+mail 2: type=multipart/alternative from-name='Caption Access' html=3746B text=343B remote-img=False viewport=True expiry=True not-you=True
+mail 3: type=multipart/alternative from-name='Caption Access' html=3761B text=350B remote-img=False viewport=True expiry=True not-you=True

@@ -1,0 +1,16 @@
+JOB 42effc4c-a646-45e5-88f2-f067df7f18f5 needs-review
+job 42effc4c status=needs-review media_seconds=23 kind=cues lang=ko items=7 provider=whisper model=faster-whisper-small
+  cues=7 kinds={'dialogue': 7} speakers={'SPEAKER_01': 3, 'SPEAKER_02': 4}
+  invalid start/end=0 beyond media=0 empty=0 sorted=True duplicates=0 same-speaker/same-track overlaps=0
+  span 0.00s .. 21.48s
+     0.00-  2.80 dialogue  SPEAKER_01 오늘 회의 안권은 자막품질 점검입니다.
+     3.73-  5.75 dialogue  SPEAKER_01 먼저 결과부터 말씀드릴게요.
+     6.64-  8.10 dialogue  SPEAKER_02 네, 좋습니다.
+     9.15- 11.55 dialogue  SPEAKER_02 저는 화자 구분 결과가 궁금합니다.
+    12.45- 14.81 dialogue  SPEAKER_02 음성 인식은 대부분 정확했고,
+    15.35- 17.21 dialogue  SPEAKER_01 효과음도 잘 표시되었습니다.
+    18.24- 21.48 dialogue  SPEAKER_02 그렇다면 다음 주에 다시 한 번 확인해 보겠습니다.
+usage 42effc4c diarization 23 settled
+usage 42effc4c transcription 23 settled
+diarization stage: {'model': 'pyannote-segmentation-3.0+3dspeaker-eres2net-base', 'turns': 9, 'status': 'ok', 'seconds': 8.76, 'provider': 'sherpa-onnx', 'speakers': 2, 'overlap_cues': 1, 'uncertain_cues': 2}
+quality: {'speaker_uncertain': 2, 'overlapping_speech': 1}

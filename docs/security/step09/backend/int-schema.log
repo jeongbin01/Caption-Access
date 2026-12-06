@@ -1,0 +1,8 @@
+# int-schema 시작 2026-12-05T16:55:28Z timeout=1500s args=tests/db/test_schema.py
+.........                                                                [100%]
+============================= slowest 5 durations ==============================
+0.21s call     tests/db/test_schema.py::test_models_match_migrated_database
+0.19s setup    tests/db/test_schema.py::test_all_tables_exist_with_rls
+0.05s call     tests/db/test_schema.py::test_anon_has_no_table_privileges
+0.02s call     tests/db/test_schema.py::test_all_tables_exist_with_rls
+0.02s call     tests/db/test_schema.py::test_every_table_has_own_row_policies

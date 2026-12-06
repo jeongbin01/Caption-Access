@@ -1,0 +1,19 @@
+unit PASS rc=0 690s | 6.00s call     tests/test_errors.py::test_validation_error_lists_fields_without_echoing_input
+int-services PASS rc=0 30s | 0.08s call     tests/test_integration_services.py::test_db_session_rolls_back_on_error
+int-schema PASS rc=0 31s | 
+int-constraints PASS rc=0 33s | 
+int-rls PASS rc=0 29s | 
+int-migration_safety PASS rc=0 36s | 
+int-me_db PASS rc=0 35s | 
+int-settings_api PASS rc=0 38s | 
+int-projects_api PASS rc=0 42s | 
+int-media_api PASS rc=0 25s | 
+int-auth_api PASS rc=0 29s | 
+int-auth_emails PASS rc=0 17s | 
+int-auth_link PASS rc=0 14s | 
+int-auth_supabase PASS rc=0 81s | 
+int-ai_jobs PASS rc=0 67s | 1.64s setup    tests/db/test_ai_jobs.py::test_broker_failure_marks_job_failed
+int-idor_sweep PASS rc=0 18s | 
+int-csrf_sweep PASS rc=0 18s | 
+int-data_lifecycle PASS rc=0 17s | 
+done 2026-12-05T19:10:17Z

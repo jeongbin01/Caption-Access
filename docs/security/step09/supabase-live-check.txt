@@ -1,0 +1,16 @@
+# 실제 연결 점검 2026-12-05T18:26:53Z (메일 발송 없음)
+ready: 200
+api AUTH_EMAIL_PROVIDER= supabase MAIL_PROVIDER= mailpit ref= nhuf…ubtp 키지문= f8957af6
+worker AUTH_EMAIL_PROVIDER= supabase MAIL_PROVIDER= mailpit ref= nhuf…ubtp 키지문= f8957af6
+auth health 200 v2.199.0
+email 가입 True 가입 막힘 False autoconfirm False
+가짜 code 교환 404 flow_state_not_found
+1 node online.
+## 실제 개발 API 차단 확인
+프로젝트 목록(로그인 없이): 401
+verify-email, rid만: 400
+verify-email, 없는 rid+code: 400
+reset-password, access token 형태: 400
+reset-password, Authorization Bearer만: 400
+개발 DB 사용자/프로젝트 수: 
+개발 DB 사용자·프로젝트 수: 2 2 
