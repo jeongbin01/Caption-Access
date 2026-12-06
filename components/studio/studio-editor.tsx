@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { player, playheadStore, selectCues, studioActions, studioStore, useStudio } from "@/lib/studio/store"
 import { insertCue } from "./add-cue"
+import { AiReviewPanel } from "./ai-review-panel"
 import { CueInspector } from "./cue-inspector"
 import { SegmentList } from "./segment-list"
 import { StudioShortcutsDialog } from "./studio-shortcuts"
@@ -101,10 +102,12 @@ export function StudioEditor({ id }: { id: string }) {
         {includeList && <TabsTrigger value="list">자막 목록</TabsTrigger>}
         <TabsTrigger value="edit">속성</TabsTrigger>
         <TabsTrigger value="style">스타일</TabsTrigger>
+        <TabsTrigger value="ai">AI 자막</TabsTrigger>
       </TabsList>
       {includeList && <TabsContent value="list" className="min-h-0 flex-1"><SegmentList className="h-full" onPick={() => !wide && !medium && setTab("edit")} /></TabsContent>}
       <TabsContent value="edit" className="min-h-0 flex-1"><CueInspector className="h-full" /></TabsContent>
       <TabsContent value="style" className="min-h-0 flex-1"><StudioStylePanel className="h-full" /></TabsContent>
+      <TabsContent value="ai" className="min-h-0 flex-1"><AiReviewPanel className="h-full" /></TabsContent>
     </Tabs>
   )
 
