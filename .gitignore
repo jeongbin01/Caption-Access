@@ -25,3 +25,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# python backend
+__pycache__/
+*.py[cod]
+/backend/.venv/
+/backend/.pytest_cache/
+/backend/.ruff_cache/
+/backend/*.egg-info/
+/backend/.data/
+
+# Playwright browser E2E
+/.next-e2e/
+/test-results/
+/playwright-report/
+/e2e/.auth/
+/e2e/.fixtures/
